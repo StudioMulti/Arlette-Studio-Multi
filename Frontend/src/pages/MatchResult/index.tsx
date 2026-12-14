@@ -20,7 +20,7 @@ export default function MatchResult() {
 
   return (
       <Container>
-        <BackButton to="/noden" label="Terug" />
+        <BackButton label="Terug" />
         <h1>Uw persoonlijke match</h1>
 
         <ErrorText>{error}</ErrorText>

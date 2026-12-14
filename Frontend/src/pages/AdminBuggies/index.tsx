@@ -62,7 +62,7 @@ export default function AdminBuggies() {
     <div>
       {dialog}
       <Container>
-        <PageHeading title="Overzicht buggy’s" backTo="/admin" />
+        <PageHeading title="Overzicht buggy’s" back />
 
         <div className={s.layout}>
           <aside className={s.panel}>

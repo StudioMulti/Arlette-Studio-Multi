@@ -35,7 +35,7 @@ export default function BuggyEdit() {
     return (
       <div>
         <Container>
-          <BackButton to="/admin/buggies" label="Terug" />
+          <BackButton label="Terug" />
           <p className={s.message}>Buggy laden…</p>
         </Container>
       </div>

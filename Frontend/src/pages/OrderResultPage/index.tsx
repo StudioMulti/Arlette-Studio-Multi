@@ -62,7 +62,7 @@ function Failure({ error }: { error: string }) {
       <p className={s.detail}>{error}</p>
       <div className={s.actions}>
         <Link className={`btn ${s.wide}`} to="/winkelwagen">Naar winkelwagen</Link>
-        <BackButton to="/catalogus" label="Terug" />
+        <BackButton label="Terug" />
       </div>
     </section>
   );

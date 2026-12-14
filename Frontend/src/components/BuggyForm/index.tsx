@@ -256,7 +256,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
       {dialog}
       <Container>
         <div className={s.back}>
-          <BackButton label="Terug" to={backTo} />
+          <BackButton label="Terug" />
         </div>
         {mode === "edit" && <h1 className={s.title}>Buggy ID: {buggy?.code}</h1>}
 

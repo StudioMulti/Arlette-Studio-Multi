@@ -46,7 +46,7 @@ export default function BuggyPassport() {
   if (loading || typesLoading || !buggy) {
     return (
       <Container>
-        <BackButton to={`/admin/buggies/${buggyId}`} label="Terug" />
+        <BackButton label="Terug" />
         <p className={s.message}>Paspoort laden…</p>
       </Container>
     );

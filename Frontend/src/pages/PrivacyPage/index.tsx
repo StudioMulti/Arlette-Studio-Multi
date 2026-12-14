@@ -16,7 +16,6 @@ function Fill({value}: { value: string }) {
 export default function PrivacyPage() {
     // Back goes to the previous page in the app. Opened in a new tab (the cart links
     // here with target="_blank") there is no app history, so fall back to start.
-    const hasHistory = (window.history.state?.idx ?? 0) > 0;
 
     return (
         <div className={s.page}>
@@ -32,7 +31,7 @@ export default function PrivacyPage() {
                 <Container>
                     <article className={s.article}>
                         <div className={s.back}>
-                            <BackButton label="Terug" to={hasHistory ? undefined : "/"}/>
+                            <BackButton label="Terug" />
                         </div>
                         <h1>Privacyverklaring</h1>
                         <p className={s.lead}>

@@ -108,7 +108,7 @@ export default function AdminVolunteers() {
     <div>
       {dialog}
       <Container>
-        <PageHeading title="Overzicht accounts" backTo="/admin" />
+        <PageHeading title="Overzicht accounts" back />
 
         <SegmentedControl
           className={s.filter}

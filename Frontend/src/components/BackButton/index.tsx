@@ -1,22 +1,20 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import s from "./style.module.css";
 
 interface Props {
   label?: string;
-  /** Explicit target; when omitted, goes back in history. */
-  to?: string;
 }
 
-/** "Back Btn" — arrow plus label ("Terug" / "Teruggaan"). */
-export default function BackButton({ label = "Teruggaan", to }: Props) {
+/**
+ * "Back Btn" — arrow plus label ("Terug" / "Teruggaan"). Goes back in history;
+ * hidden when the page was opened directly (no earlier page in this app).
+ */
+export default function BackButton({ label = "Teruggaan" }: Props) {
   const navigate = useNavigate();
+  // The first entry of a session has key "default"
+  if (useLocation().key === "default") return null;
 
-  return to ? (
-    <Link className={s.back} to={to}>
-      <span className={s.arrow} aria-hidden="true">←</span>
-      {label}
-    </Link>
-  ) : (
+  return (
     <button className={s.back} type="button" onClick={() => navigate(-1)}>
       <span className={s.arrow} aria-hidden="true">←</span>
       {label}

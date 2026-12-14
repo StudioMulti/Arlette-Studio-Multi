@@ -185,7 +185,7 @@ export default function AdminWebsite() {
         <div className={s.layout}>
         <nav className={s.sideNav} aria-label="Onderdelen van deze pagina">
           {/* In the sticky menu, so it stays reachable while scrolling */}
-          <BackButton label="Terug" to="/admin" />
+          <BackButton label="Terug" />
           <ul>
             {SECTIONS.map(({ id, label }) => (
               <li key={id}>

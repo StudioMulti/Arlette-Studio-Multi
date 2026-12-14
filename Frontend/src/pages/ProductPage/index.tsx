@@ -60,7 +60,7 @@ export default function ProductPage() {
     if (loading || !buggy) {
         return (
             <Container>
-                <BackButton to="/catalogus" label="Terug"/>
+                <BackButton label="Terug" />
                 <p className={s.message} role="status">Buggy laden…</p>
             </Container>
         );
@@ -97,7 +97,7 @@ function BuggyDetail({buggy, settings, compatible, related}: DetailProps) {
         <>
             <Container>
                 <div className={s.back}>
-                    <BackButton to="/catalogus" label="Terug"/>
+                    <BackButton label="Terug" />
                 </div>
 
                 <div className={s.layout}>

@@ -4,17 +4,18 @@ import s from "./style.module.css";
 
 interface Props {
   title: string;
-  backTo?: string;
+  /** Show a back button (goes back in history). */
+  back?: boolean;
   backLabel?: string;
   /** Optional subtitle under the title. */
   children?: ReactNode;
 }
 
 /** Back button left, page title centred. */
-export default function PageHeading({ title, backTo, backLabel = "Terug", children }: Props) {
+export default function PageHeading({ title, back, backLabel = "Terug", children }: Props) {
   return (
     <header className={s.heading}>
-      <div>{backTo && <BackButton label={backLabel} to={backTo} />}</div>
+      <div>{back && <BackButton label={backLabel} />}</div>
       <div className={s.text}>
         <h1>{title}</h1>
         {children}

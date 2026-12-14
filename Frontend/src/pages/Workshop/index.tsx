@@ -137,7 +137,7 @@ export default function Workshop() {
         <div>
             {dialog}
             <Container>
-                <PageHeading title="Werkplaats" backTo="/admin">
+                <PageHeading title="Werkplaats" back>
                     <p>Nieuwe buggy&rsquo;s binnennemen, reservaties klaarzetten, buggy&rsquo;s meegeven, terugnemen en inspecteren.</p>
                 </PageHeading>
 
