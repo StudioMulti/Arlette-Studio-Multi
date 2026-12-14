@@ -21,7 +21,7 @@ const TILES: { id: TileId; label: string; statuses: BuggyStatus[]; to?: string; 
   { id: "gereserveerd", label: "Reservaties", statuses: ["gereserveerd"], to: "/admin/werkplaats?tab=reservaties" },
   { id: "uitgeleend", label: "Uitgeleend", statuses: ["uitgeleend"], adminOnly: true },
   { id: "te_herstellen", label: "Te herstellen", statuses: ["te_herstellen"], to: "/admin/werkplaats?tab=onderhoud" },
-  { id: "in_reparatie", label: "In onderhoud", statuses: ["in_reparatie"], to: "/admin/werkplaats?tab=onderhoud" },
+  { id: "in_reparatie", label: "Onderhoud", statuses: ["in_reparatie"], to: "/admin/werkplaats?tab=onderhoud" },
   { id: "beschikbaar", label: "Beschikbaar", statuses: ["beschikbaar"] },
 ];
 /** The repair list's select: both repair statuses read as Onderhoud, the difference stays visible. */

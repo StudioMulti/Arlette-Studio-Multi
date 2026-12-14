@@ -52,7 +52,7 @@ export default function Warnings({ isAdmin }: { isAdmin: boolean }) {
               Ja
             </button>
             <Link className={`btnSmall ${s.warningOff}`} to="/admin/website">
-              Nee, pas aan
+              Pas aan
             </Link>
           </div>
           <ErrorText className={s.warningError}>{error}</ErrorText>
