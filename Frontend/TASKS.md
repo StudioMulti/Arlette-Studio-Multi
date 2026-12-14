@@ -405,7 +405,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [x] "Buiten gebruik stellen" dialog (image 32, 600:15551): fine for a technieker (propose). For an admin it should be the direct "Buiten gebruik" action, not a proposal. Done: the admin's button says "Buiten gebruik stellen" instead of "Voorstellen"; the buggy lands in Buiten gebruik as before.
 - [x] 🔗 Buiten gebruik tab (image 33, 600:15554): "Houden, terug naar onderhoud" is wrong when the buggy came from inspectie. Label it after where it goes back to.
 - [ ] Onderhoud tab (image 34, 600:15557): option to see how many buggies are in circulation / beschikbaar.
-- [ ] **Designer (J G):** search bar on the Onderhoud tab too? (image 35, 600:15560)
+- [ ] **Open question (Kiara asks @J G):** search bar on the Onderhoud tab too? (image 35, 600:15560)
 
 **Overzicht accounts (image 36–37, 600:15563 / 600:15566)**
 - [x] Filter tabs (copy only): "Technieker" → "Medewerker", "Vrijwilliger" → "Babytheek".
@@ -418,7 +418,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [ ] Side menu (image 44, 600:15587): put the "Terug" button in the (sticky) side menu list, so it stays reachable while scrolling.
 - [x] Types (image 39, 600:15572): 🔗 afkorting (prefix) can optionally be filled in when adding a type.
 - [x] Types (image 39): confirm dialog/warning before "Verwijderen". A type or brand still in use now explains why it can't go instead of a greyed-out button.
-- [ ] Checklist paspoort (image 39): padding back (block sits tight against the type cards); **designer (J G)** finds it unclear, wait for their input.
+- [ ] Checklist paspoort (image 39): padding back (block sits tight against the type cards). Kiara also wrote "onduidelijk @J G" here: unclear what is meant, ask Kiara.
 - [ ] Checklist paspoort (image 40, 600:15575): check the spacing between "Toevoegen" and "Opslaan/Annuleren".
 - [ ] 🔗 Kenmerken (image 41, 600:15578): remove the whole section; kenmerken go away everywhere on the website (BuggyForm, product page, catalogue filter, FeatureManager). The "Wat zijn uw noden?" wizard becomes an extension of the existing catalogue filters (sets the same URL filter params and opens the catalogue), so the match result page and `/api/match` go too.
 - [ ] "Wijzigingen negeren" button (image 42, 600:15581): needs a background colour (beige).
