@@ -190,7 +190,14 @@ export default function AdminWebsite() {
           <ul>
             {SECTIONS.map(({ id, label }) => (
               <li key={id}>
-                <a href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+                <a
+                  href={`#${id}`}
+                  // Scroll without a history entry: a hash entry would make "Terug" step through sections and hide it
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  aria-current={active === id ? "location" : undefined}>
                   {label}
                 </a>
               </li>
