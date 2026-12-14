@@ -14,8 +14,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
-  /* "Terug" (48px + gap) sits above the first heading (2rem under the content top), so "Instellingen" lines up with it */
-  margin-top: calc(-48px - 1.5rem + 2.25rem);
+  /* "Instellingen" lines up with the first content heading */
+  margin-top: 2.25rem;
 
   ul {
     list-style: none;
@@ -46,6 +46,20 @@
   }
 }
 
+/* Spans both columns: "Terug" over the menu, title over the content */
+.heading {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: 10vh 0 1rem 0;
+
+  h1 {
+    font-size: clamp(44px, 5vw, 70px);
+    line-height: 1.15;
+  }
+}
+
 .content {
   min-width: 0;
 }
@@ -72,6 +86,11 @@
   .layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+
+  .heading {
+    gap: 1rem;
+    padding-bottom: 2rem;
   }
 
   /* Menu becomes a sticky row of links */
