@@ -1,4 +1,4 @@
-import { useState, type SyntheticEvent } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { assetUrl } from "@/api/client";
 import {
@@ -29,7 +29,7 @@ import ErrorText from "@/components/ErrorText";
 import SubmitButton from "@/components/SubmitButton";
 import { useApi } from "@/hooks/useApi";
 import { useFormSubmit } from "@/hooks/useFormSubmit";
-import { useImagePicker } from "@/hooks/useImagePicker";
+import { IMAGE_ACCEPT, useImagePicker } from "@/hooks/useImagePicker";
 import { useLeaveGuard } from "@/hooks/useUnsavedChanges";
 import { useAuth } from "@/context/AuthContext";
 import { errorFields, errorMessage } from "@/lib/errors";
@@ -49,6 +49,9 @@ import s from "./style.module.css";
 // const RENTAL_MONTHS = [1, 3, 6, 12];
 const COLORS = Object.keys(colorLabels) as BuggyColor[];
 const SEAT_TYPES = Object.keys(seatTypeLabels) as SeatType[];
+// Same limit as the backend's upload middleware, checked here so a photo picked in add mode can't fail after saving
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
 // Extra photo slots next to the main photo
 const SLOTS = 5;
 
@@ -91,8 +94,8 @@ interface Props {
 
 /**
  * One form for "Nieuwe buggy toevoegen" (add) and EditBuggy (edit).
- * Images can only be uploaded after the buggy exists, so in add mode the
- * album is read-only and images are managed on the edit page afterwards.
+ * Images can only be uploaded once the buggy exists, so in add mode the picked
+ * photos wait in the browser and are uploaded right after the buggy is created.
  */
 export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Props) {
   const navigate = useNavigate();
@@ -111,6 +114,17 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   const [newBrand, setNewBrand] = useState("");
   const [brandError, setBrandError] = useState<string | null>(null);
   const [images, setImages] = useState<string[]>(buggy?.images ?? []);
+  // Add mode: photos picked before the buggy exists, previewed from object URLs
+  const [pending, setPending] = useState<{ file: File; url: string }[]>([]);
+  const pendingRef = useRef(pending);
+  useEffect(() => {
+    pendingRef.current = pending;
+  }, [pending]);
+  // Free the previews when leaving the page
+  useEffect(() => () => pendingRef.current.forEach((p) => URL.revokeObjectURL(p.url)), []);
+  const shownImages = buggy ? images : pending.map((p) => p.url);
+  // Add mode: photos that failed to upload after creating, mentioned in the popup
+  const [failedUploads, setFailedUploads] = useState(0);
   const [customBrand, setCustomBrand] = useState(false);
   const { saving, generalError, setGeneralError, fieldErrors, submit: save } = useFormSubmit();
   const [saved, setSaved] = useState(false);
@@ -130,7 +144,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   // What counts as unchanged: the buggy as last saved here, else as loaded (or the empty form)
   const [savedInput, setSavedInput] = useState<BuggyInput | null>(null);
   const initialKey = JSON.stringify(savedInput ?? (buggy ? toInput(buggy) : emptyInput));
-  const dirty = JSON.stringify(input) !== initialKey;
+  const dirty = JSON.stringify(input) !== initialKey || pending.length > 0;
 
   const set = (update: Partial<BuggyInput>): void => {
     setInput((prev) => ({ ...prev, ...update }));
@@ -190,8 +204,19 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
     const payload: BuggyInput = { ...input, model: input.name };
     await save(async () => {
       if (mode === "add") {
+        let result = await createBuggy(payload);
+        // Now that it has an id, upload the photos picked meanwhile, in order; one failing doesn't stop the rest
+        let failed = 0;
+        for (const { file } of pending) {
+          try {
+            result = await uploadBuggyImage(result.id, file);
+          } catch {
+            failed++;
+          }
+        }
+        setFailedUploads(failed);
         // Confirm in a popup; the user picks the list or the new buggy's edit page
-        setCreated(await createBuggy(payload));
+        setCreated(result);
         return;
       }
       const updated = await updateBuggy(buggy!.id, payload);
@@ -203,8 +228,17 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   };
 
   const uploadImage = async (file: File): Promise<void> => {
-    if (!buggy) return;
     setGeneralError(null);
+    if (!buggy) {
+      if (!IMAGE_ACCEPT.split(",").includes(file.type)) {
+        setGeneralError("Alleen jpg, png of webp toegestaan");
+      } else if (file.size > MAX_IMAGE_BYTES) {
+        setGeneralError("Afbeelding mag maximaal 5 MB zijn");
+      } else {
+        setPending((prev) => [...prev, { file, url: URL.createObjectURL(file) }]);
+      }
+      return;
+    }
     try {
       const updated = await uploadBuggyImage(buggy.id, file);
       setImages(updated.images);
@@ -215,8 +249,12 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   const picker = useImagePicker((file) => void uploadImage(file));
 
   const removeImage = async (index: number): Promise<void> => {
-    if (!buggy) return;
     setGeneralError(null);
+    if (!buggy) {
+      URL.revokeObjectURL(pending[index].url);
+      setPending((prev) => prev.filter((_, i) => i !== index));
+      return;
+    }
     try {
       const updated = await deleteBuggyImage(buggy.id, index);
       setImages(updated.images);
@@ -255,14 +293,14 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
           <div className={s.column}>
             <div className={s.photos}>
               <div className={s.mainPhoto}>
-                {images[0] ? (
-                  <PhotoTile src={images[0]} alt={`${input.name || "Buggy"} 1`} onDelete={() => void removeImage(0)} />
+                {shownImages[0] ? (
+                  <PhotoTile src={shownImages[0]} alt={`${input.name || "Buggy"} 1`} onDelete={() => void removeImage(0)} />
                 ) : (
                   <PhotoPlaceholder className={s.placeholder} label="Geen foto" />
                 )}
               </div>
               {Array.from({ length: SLOTS }, (_, i) => {
-                const src = images[i + 1];
+                const src = shownImages[i + 1];
                 if (src) {
                   return (
                     <div key={i} className={s.slot}>
@@ -271,14 +309,13 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
                   );
                 }
                 // First free slot is the upload button
-                if (i === Math.max(images.length - 1, 0)) {
+                if (i === Math.max(shownImages.length - 1, 0)) {
                   return (
                     <button
                       key={i}
                       type="button"
                       className={`${s.slot} ${s.empty} ${s.add}`}
-                      disabled={!buggy}
-                      title={buggy ? "Afbeelding toevoegen" : "Sla de buggy eerst op"}
+                      title="Afbeelding toevoegen"
                       aria-label="Afbeelding toevoegen"
                       onClick={() => picker.open()}
                     >
@@ -526,6 +563,12 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
             <p>
               {created.brand} {created.name} is toegevoegd met code <strong>{created.code}</strong>.
             </p>
+            {failedUploads > 0 && (
+              <p className={s.fieldError} role="alert">
+                {failedUploads === 1 ? "1 foto kon" : `${failedUploads} foto's konden`} niet geüpload worden. Voeg ze toe via
+                &quot;Buggy bewerken&quot;.
+              </p>
+            )}
             <div className={s.createdActions}>
               <button className="btn" type="button" autoFocus onClick={() => navigate(`/admin/buggies/${created.id}`)}>
                 Buggy bewerken
