@@ -41,6 +41,8 @@
 
 .thumb {
   flex: 0 0 9rem;
+  /* Firefox leaves flex-basis out of the card's min-content width, so the fields overflowed */
+  min-width: 9rem;
 }
 
 .body {
