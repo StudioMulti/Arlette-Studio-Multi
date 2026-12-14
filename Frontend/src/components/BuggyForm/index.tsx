@@ -33,7 +33,7 @@ import SubmitButton from "@/components/SubmitButton";
 import { useApi } from "@/hooks/useApi";
 import { useFormSubmit } from "@/hooks/useFormSubmit";
 import { useImagePicker } from "@/hooks/useImagePicker";
-import { DISCARD, useConfirm } from "@/hooks/useConfirm";
+import { useLeaveGuard } from "@/hooks/useUnsavedChanges";
 import { useAuth } from "@/context/AuthContext";
 import { errorFields, errorMessage } from "@/lib/errors";
 import { byName, compareNl } from "@/lib/list";
@@ -104,7 +104,6 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   // Opened from the werkplaats: "Terug" and "Annuleren" go back to that tab
   const from = (useLocation().state as { from?: unknown } | null)?.from;
   const backTo = typeof from === "string" && from.startsWith("/admin/") ? from : "/admin/buggies";
-  const { confirm, dialog } = useConfirm();
   // A technieker can't set prices, add brands or delete buggies (the backend enforces it too)
   const isAdmin = useAuth().user?.role === "admin";
   const [input, setInput] = useState<BuggyInput>(
@@ -134,7 +133,9 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
     if (input.pricePerDay === prevMinimum) setInput({ ...input, pricePerDay: minimumPrice });
   }
 
-  const initialKey = JSON.stringify(buggy ? toInput(buggy) : emptyInput);
+  // What counts as unchanged: the buggy as last saved here, else as loaded (or the empty form)
+  const [savedInput, setSavedInput] = useState<BuggyInput | null>(null);
+  const initialKey = JSON.stringify(savedInput ?? (buggy ? toInput(buggy) : emptyInput));
   const dirty = JSON.stringify(input) !== initialKey;
 
   const set = (update: Partial<BuggyInput>): void => {
@@ -193,6 +194,9 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
 
   // Add mode: the buggy just created, shown in the confirmation popup
   const [created, setCreated] = useState<Buggy | null>(null);
+  // Leaving with unsaved edits asks first (Terug, links, browser back; reload/close gets the browser's warning).
+  // Not once the buggy is created: the popup's buttons leave on purpose.
+  const { dialog, leave } = useLeaveGuard(dirty && !created);
 
   const submit = async (e: SyntheticEvent): Promise<void> => {
     e.preventDefault();
@@ -207,6 +211,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
       }
       const updated = await updateBuggy(buggy!.id, payload);
       setInput(toInput(updated));
+      setSavedInput(toInput(updated));
       setSaved(true);
       onSaved?.();
     });
@@ -240,14 +245,15 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
     setConfirmingDelete(false);
     try {
       await deleteBuggy(buggy.id);
+      leave(); // deleted: unsaved edits no longer matter
       navigate("/admin/buggies");
     } catch (err) {
       setGeneralError(errorMessage(err));
     }
   };
 
-  const cancel = async (): Promise<void> => {
-    if (dirty && !(await confirm(DISCARD))) return;
+  // Unsaved edits: the leave guard asks first
+  const cancel = (): void => {
     navigate(backTo);
   };
 
@@ -579,7 +585,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
                 </button>
               )}
               {mode === "add" && (
-                <button className={`btn btnOutline ${s.action}`} type="button" onClick={() => void cancel()}>
+                <button className={`btn btnOutline ${s.action}`} type="button" onClick={cancel}>
                   Annuleren
                 </button>
               )}

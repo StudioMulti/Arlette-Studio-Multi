@@ -3,6 +3,7 @@ import { useApi } from "@/hooks/useApi";
 import { useOnChange } from "@/hooks/useOnChange";
 import { useRun } from "@/hooks/useRun";
 import { useConfirm } from "@/hooks/useConfirm";
+import { useReportUnsaved } from "@/hooks/useUnsavedChanges";
 import { removeById, replaceById, sortByName } from "@/lib/list";
 import { errorFields, errorMessage } from "@/lib/errors";
 import s from "./style.module.css";
@@ -88,6 +89,13 @@ export default function NamedListManager<T extends Item>({
   };
   const addProblem = codeProblem(newShort);
   const editProblem = editing ? codeProblem(editing.short, editing.id) : null;
+
+  // A rename in progress that differs from what is stored
+  const editedItem = editing && items?.find((item) => item.id === editing.id);
+  useReportUnsaved(
+    !!editing && !!editedItem &&
+      (editing.name !== editedItem.name || (!!code?.editable && editing.short !== code.read(editedItem))),
+  );
 
   const { run, error } = useRun((err) => {
     const fields = errorFields(err);
