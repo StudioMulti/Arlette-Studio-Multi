@@ -420,7 +420,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [x] Types (image 39): confirm dialog/warning before "Verwijderen". A type or brand still in use now explains why it can't go instead of a greyed-out button.
 - [ ] Checklist paspoort (image 39): padding back (block sits tight against the type cards). Kiara also wrote "onduidelijk @J G" here: unclear what is meant, ask Kiara.
 - [ ] Checklist paspoort (image 40, 600:15575): check the spacing between "Toevoegen" and "Opslaan/Annuleren".
-- [ ] 🔗 Kenmerken (image 41, 600:15578): remove the whole section; kenmerken go away everywhere on the website (BuggyForm, product page, catalogue filter, FeatureManager). The "Wat zijn uw noden?" wizard becomes an extension of the existing catalogue filters (sets the same URL filter params and opens the catalogue), so the match result page and `/api/match` go too.
+- [ ] 🔗 Kenmerken (image 41, 600:15578): remove the whole section; kenmerken go away everywhere on the website (BuggyForm, product page, catalogue filter, FeatureManager). The needs wizard becomes **Build your buggy (BYB)**, designed in Figma section "byb" (333:14962): pick one or more buggy types, "Toon mijn keuzes", then results per type + "Bekijk ook". It is an extension of the catalogue filters (sets the type filter), so `/api/match` goes.
 - [ ] "Wijzigingen negeren" button (image 42, 600:15581): needs a background colour (beige).
 - [ ] Image 43 (600:15584): Kiara checks it later against Notion. Nothing to do yet.
 
