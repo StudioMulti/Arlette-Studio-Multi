@@ -291,6 +291,10 @@ a.tile {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+
+  >h2 {
+    font-size: 18px;
+  }
 }
 
 .warning {

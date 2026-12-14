@@ -40,7 +40,8 @@ export default function Warnings({ isAdmin }: { isAdmin: boolean }) {
   if (!priceDue && !noColour.length && !incomplete.length) return null;
 
   return (
-    <section className={s.warnings} aria-label="Waarschuwingen">
+    <section className={s.warnings} aria-labelledby="warnings-title">
+      <h2 id="warnings-title">Bekijk dringend</h2>
       {priceDue && settings.data && (
         <div className={s.warning} role="status">
           <p>
