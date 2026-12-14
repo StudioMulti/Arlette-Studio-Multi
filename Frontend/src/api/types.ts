@@ -23,7 +23,6 @@ export type BuggyStatus =
   | "afgeschreven"      // scrapped, deleted SCRAPPED_RETENTION_DAYS after scrappedAt
   | "intake";           // new, not checked yet: every new buggy starts here (same inspection as te_inspecteren)
 
-export type FeatureId = number;      // id from GET /api/features
 
 /** Contract `BuggyTypeName`: one of GET /api/buggy-types (admin-managed). Defaults: plooibuggy, onderstel, draagmand, zitje. */
 export type BuggyType = string;
@@ -46,12 +45,10 @@ export interface Buggy {
   zone: string;               // "1A"
   maxWeightKg: number;        // 15
   maxRentalMonths: number;    // 12 => frontend renders "Tot 12 maanden"
-  features: FeatureId[];      // sorted ids
   compatibleWith: number[];   // "past met": buggy ids, kept mutual by the backend
   pricePerDay?: number;       // euro per dag; left out for a technieker
   description: string;        // free text, "" = none
   images: string[];           // absolute-path URLs, e.g. "/api/uploads/abc.jpg"; [] = no image yet
-  isNew: boolean;             // "Nieuw!" badge, otherwise "Pre-loved"
   needsRepair: boolean;       // werkplaats: repair still to do
   needsCleaning: boolean;     // werkplaats: cleaning still to do
   repairDone: boolean;        // werkplaats: repair done in onderhoud (false if never needed)
@@ -172,20 +169,6 @@ export interface BuggyTypeEntry {
   parts: string[];            // passport checklist rows, in print order
 }
 
-export interface FeatureCategory { id: number; name: string; featureCount: number }  // "draagmand", "wielen", ...
-
-/** POST/PUT /api/features body. */
-export type FeatureInput = { categoryId: number; label: string; info?: string };
-
-export interface Feature {           // a buggy feature = an option in the "Wat zijn uw noden?" wizard
-  id: FeatureId;
-  label: string;              // "Opvouwbaar"
-  info: string;               // explanation text shown in the panel, "" = none
-  categoryId: number;
-  category: string;           // category name: "draagmand" | "wielen" | ...
-  buggyCount: number;
-}
-
 /** POST /api/login body — one of the two login forms. */
 export type LoginBody =
   | { role: StaffRole; email: string; password: string }   // admin and technieker share this login
@@ -221,11 +204,6 @@ export interface InspectionInput {
   needsCleaning: boolean;
   proposeScrap?: boolean;
   scrapReason?: string;       // required with proposeScrap
-}
-
-export interface MatchResult {
-  match: Buggy | null;
-  alsoSee: Buggy[];
 }
 
 // One buggy in the cart, as sent to POST /api/orders

@@ -9,7 +9,7 @@ interface Props {
 
 /**
  * Catalogue card ("BuggyCard" / "BuggyCardNieuw" in Figma — one component).
- * Badge: "Tijdelijk uitgeleend" when lent out, otherwise from `isNew`.
+ * Dimmed when lent out.
  */
 export default function BuggyCard({ buggy }: Props) {
   const lent = buggy.status === "uitgeleend";

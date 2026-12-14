@@ -98,7 +98,7 @@
   border-radius: 999px;
 }
 
-/* Other months and days that can't be picked */
+/* Days that can't be picked */
 .outside {
   color: var(--calendar-muted-txt);
 }
@@ -121,12 +121,17 @@
   background-color: var(--calendar-range-bg);
 }
 
-/* The band starts halfway the dot */
+/* The band's ends are round caps around the dot */
 .rangeStart {
-  background: linear-gradient(to right, transparent 50%, var(--calendar-range-bg) 50%);
+  border-radius: 50% 0 0 50%;
 }
 
-.selected .num {
+.rangeEnd {
+  border-radius: 0 50% 50% 0;
+}
+
+.selected .num,
+.rangeEnd .num {
   background-color: var(--calendar-selected-bg);
   color: var(--calendar-selected-txt);
   font-weight: 700;

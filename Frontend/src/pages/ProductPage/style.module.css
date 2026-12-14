@@ -17,6 +17,8 @@
 .title {
   grid-column: 1 / 3;
   grid-row: 1;
+  /* extra breathing room between title and photo/details */
+  margin-bottom: 15px;
 }
 
 .info {
@@ -62,15 +64,19 @@
 
 /* Buffer disclaimer above the buttons: small print */
 .notice {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   opacity: 0.8;
+}
+
+.notice strong {
+  font-size: 1rem;
 }
 
 /* "Vanaf €7/maand": plain text above the fold-outs */
 .price {
   padding-bottom: 1rem;
-  font-size: 1.1rem;
+  font-size: 20px;
 }
 
 /* Middle column: "Specificaties" / "Omschrijving" fold-outs.
@@ -180,14 +186,15 @@
   gap: 0.4rem;
   margin: 0;
 
-  div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+  /* Label and value as running text: a long value starts beside its label and wraps below it */
+  dt,
+  dd {
+    display: inline;
   }
 
   dt {
     font-weight: 600;
+    margin-right: 0.4rem;
   }
 
   dd {
@@ -223,7 +230,7 @@
 
   li {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.9rem;
   }
 }
@@ -257,7 +264,7 @@ img.check {
   flex-direction: column;
   gap: 0.9rem;
 
-  h2 {
+  > h3 {
     font-size: 1.5rem;
     font-weight: 600;
   }
@@ -269,44 +276,77 @@ img.check {
   gap: 0.35rem;
 
   select {
-    height: 38px;
-    padding: 0 0.5rem;
+    width: 12rem;
+    height: 36px;
+    padding: 0 0.4rem;
+    border: 2px solid var(--accent-pink);
+    border-radius: 4px;
+    background: transparent;
   }
 }
 
-/* "Gewenste pickup": small title above the calendar */
+/* "Ophaaldatum": field that opens the calendar */
 .pickup {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 
-  h3 {
-    font-size: 1rem;
-    font-weight: 400;
+  /* Same look as the "Huurperiode" heading */
+  label {
+    font-size: 1.5rem;
+    font-weight: 600;
   }
 }
 
-.periodSummary {
-  font-size: 0.9rem;
+/* Calendar floats over the content below the field */
+.calendarPopup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  width: min(100%, 22rem);
+  margin-top: 0.35rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+.dateField {
+  width: 12rem;
+  height: 36px;
+  padding: 0 0.6rem;
+  border: 2px solid var(--accent-pink);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dateIcon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
 }
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0.75rem;
   padding-top: 0.75rem;
 }
 
 /* Side by side; wraps under each other when the column gets too narrow */
 .action {
-  flex: 1 1 9rem;
+  /* Standard .btn height and type; only wider so the label fits */
   width: auto;
-  min-height: 56px;
-  height: auto;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  line-height: 1.2;
-  scale: 1;
+  min-width: 16rem;
 }
 
 /* Live region around .added: no box of its own, so no extra gap while empty */
@@ -325,7 +365,7 @@ img.check {
 }
 
 /* "Past met" inside Omschrijving */
-.features {
+.compatible {
   h3 {
     font-size: 1.1rem;
     font-weight: 600;
@@ -342,10 +382,10 @@ img.check {
 
   li {
     padding: 0.3rem 0.7rem;
-    border: 2px solid var(--feature-tag);
+    border: 2px solid var(--compatible-tag);
     border-radius: 999px;
     font-size: 0.75rem;
-    color: var(--feature-tag);
+    color: var(--compatible-tag);
   }
 
   a {

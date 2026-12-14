@@ -8,7 +8,6 @@ import {
   deleteBuggyImage,
   getBrands,
   getBuggyTypes,
-  getFeatures,
   getSettings,
   updateBuggy,
   uploadBuggyImage,
@@ -18,13 +17,11 @@ import type {
   BuggyColor,
   BuggyInput,
   BuggyStatus,
-  FeatureId,
   SeatType,
 } from "@/api/types";
 import BackButton from "@/components/BackButton";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import Container from "@/components/Container";
-import FeatureCheckbox from "@/components/FeatureCheckbox";
 import FormField from "@/components/FormField";
 import { PhotoPlaceholder } from "@/components/Icons";
 import Modal from "@/components/Modal";
@@ -67,11 +64,9 @@ const EMPTY_INPUT: BuggyInput = {
   zone: "",
   maxWeightKg: 15,
   maxRentalMonths: 12,
-  features: [],
   compatibleWith: [],
   pricePerDay: 0,
   description: "",
-  isNew: false,
 };
 
 /** The editable part of a buggy, in EMPTY_INPUT's key order (so dirty-checking is stable). */
@@ -111,7 +106,6 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   );
   const { data: brandList } = useApi(getBrands, []);
   const { data: typeList } = useApi(getBuggyTypes, []);
-  const { data: featureList } = useApi(getFeatures, []);
   const { data: settings } = useApi(getSettings, []);
   const [addedBrands, setAddedBrands] = useState<string[]>([]);
   const [newBrand, setNewBrand] = useState("");
@@ -141,15 +135,6 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   const set = (update: Partial<BuggyInput>): void => {
     setInput((prev) => ({ ...prev, ...update }));
     setSaved(false);
-  };
-
-  // Sorted ids, like the backend returns them, so saving an unchanged form is not "dirty".
-  const toggleFeature = (id: FeatureId, checked: boolean): void => {
-    set({
-      features: checked
-        ? [...input.features, id].sort((a, b) => a - b)
-        : input.features.filter((other) => other !== id),
-    });
   };
 
   const toggleCompatible = (id: number, checked: boolean): void => {
@@ -304,29 +289,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
                 return <div key={i} className={`${s.slot} ${s.empty}`} aria-hidden="true" />;
               })}
               {picker.input}
-            </div>
-            {/*<fieldset className={s.section}>*/}
-            {/*  <legend>Max. Huurtijd</legend>*/}
-            {/*  <div className={s.pills}>*/}
-            {/*    {RENTAL_MONTHS.map((months) => (*/}
-            {/*      <label key={months} className={s.pill}>*/}
-            {/*        <input*/}
-            {/*          type="radio"*/}
-            {/*          name="rentalMonths"*/}
-            {/*          checked={input.maxRentalMonths === months}*/}
-            {/*          onChange={() => set({ maxRentalMonths: months })}*/}
-            {/*        />*/}
-            {/*        <span>{months === 12 ? "1 jr." : `${months} ma.`}</span>*/}
-            {/*      </label>*/}
-            {/*    ))}*/}
-            {/*  </div>*/}
-            {/*  {fieldErrors.maxRentalMonths && (*/}
-            {/*    <p className={s.fieldError} role="alert">*/}
-            {/*      {fieldErrors.maxRentalMonths}*/}
-            {/*    </p>*/}
-            {/*  )}*/}
-            {/*</fieldset>*/}
-            {/* Prices are for admins: a technieker never gets them from the backend */}
+            </div>            {/* Prices are for admins: a technieker never gets them from the backend */}
             {isAdmin && (
               <FormField
                 label="Prijs per dag (€)"
@@ -339,22 +302,6 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
                 onChange={(e) => set({ pricePerDay: Number(e.target.value) })}
               />
             )}
-            <fieldset className={s.section}>
-              <legend>Kenmerken buggy</legend>
-              {featureList?.length === 0 && <p className={s.albumNote}>Nog geen kenmerken. Een admin voegt ze toe bij &ldquo;Overzicht website&rdquo;.</p>}
-              <div className={s.pills}>
-                {(featureList ?? []).map((feature) => (
-                  <FeatureCheckbox
-                    key={feature.id}
-                    chip
-                    label={feature.label}
-                    checked={input.features.includes(feature.id)}
-                    onChange={(checked) => toggleFeature(feature.id, checked)}
-                  />
-                ))}
-              </div>
-              <ErrorText className={s.fieldError}>{fieldErrors.features}</ErrorText>
-            </fieldset>
           </div>
 
           <div className={s.column}>
@@ -541,30 +488,6 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
               />
               <ErrorText className={s.fieldError} id="description-error">{fieldErrors.description}</ErrorText>
             </div>
-
-            {/*<fieldset className={s.section}>*/}
-            {/*  <legend>Badge</legend>*/}
-            {/*<div className={s.badgeRow} role="radiogroup" aria-label="Badge">*/}
-            {/*  <label>*/}
-            {/*    <input*/}
-            {/*      type="radio"*/}
-            {/*      name="isNew"*/}
-            {/*      checked={!input.isNew}*/}
-            {/*      onChange={() => set({ isNew: false })}*/}
-            {/*    />*/}
-            {/*    Pre-Loved*/}
-            {/*  </label>*/}
-            {/*  <label>*/}
-            {/*    <input*/}
-            {/*      type="radio"*/}
-            {/*      name="isNew"*/}
-            {/*      checked={input.isNew}*/}
-            {/*      onChange={() => set({ isNew: true })}*/}
-            {/*    />*/}
-            {/*    Nieuw!*/}
-            {/*  </label>*/}
-            {/*</div>*/}
-            {/*</fieldset>*/}
 
             <ErrorText className={s.message}>{generalError}</ErrorText>
             <div className={s.status} role="status">

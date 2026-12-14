@@ -51,7 +51,7 @@ Content-Type: application/json
 GET {{api}}/dashboard
 
 ### List buggies (filters)
-GET {{api}}/buggies?q=maxi&status=beschikbaar&features=1,2&includeLent=true
+GET {{api}}/buggies?q=maxi&status=beschikbaar&includeLent=true
 
 ### Get buggy
 GET {{api}}/buggies/1
@@ -72,7 +72,6 @@ Content-Type: application/json
   "zone": "1A",
   "maxWeightKg": 22,
   "maxRentalMonths": 12,
-  "features": [1, 2],
   "compatibleWith": [],
   "pricePerDay": 0.5,
   "isNew": true
@@ -91,7 +90,6 @@ Content-Type: application/json
   "zone": "1A",
   "maxWeightKg": 22,
   "maxRentalMonths": 12,
-  "features": [1, 2],
   "compatibleWith": [],
   "pricePerDay": 0.5,
   "isNew": false
@@ -114,24 +112,6 @@ Content-Type: image/jpeg
 ### Delete buggy image
 DELETE {{api}}/buggies/1/images/0
 
-### Feature categories
-GET {{api}}/feature-categories
-
-### Create feature category
-POST {{api}}/feature-categories
-Content-Type: application/json
-
-{ "name": "wielen" }
-
-### Features
-GET {{api}}/features
-
-### Create feature
-POST {{api}}/features
-Content-Type: application/json
-
-{ "categoryId": 1, "label": "Geschikt voor zandstrand", "info": "Grote wielen die ook over zand rijden." }
-
 ### Buggy types (with passport checklist: subtitle + parts)
 GET {{api}}/buggy-types
 
@@ -140,12 +120,6 @@ PUT {{api}}/buggy-types/1/checklist
 Content-Type: application/json
 
 { "subtitle": "ééndelige buggy", "parts": ["Frame", "Handvaten", "Voorwielen", "Achterwielen", "Rem"] }
-
-### Match (wizard)
-POST {{api}}/match
-Content-Type: application/json
-
-{ "features": [1, 3] }
 
 ### Volunteers
 GET {{api}}/volunteers

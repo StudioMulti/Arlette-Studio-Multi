@@ -7,7 +7,7 @@ const admin = request.agent(app);
 
 const buggy = (type, brand) => ({
   name: 'Test', model: 'T1', type, brand, status: 'beschikbaar', zone: '1A', maxWeightKg: 22,
-  maxRentalMonths: 12, features: [], compatibleWith: [], pricePerDay: 0, isNew: false,
+  maxRentalMonths: 12, compatibleWith: [], pricePerDay: 0,
 });
 
 before(async () => {

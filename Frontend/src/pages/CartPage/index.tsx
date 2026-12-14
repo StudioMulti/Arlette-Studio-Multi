@@ -138,8 +138,8 @@ export default function CartPage() {
               <ul className={s.periods}>
                 {cart.items.map((item, i) => (
                   <li key={item.buggyId}>
-                    <span><i>{item.name}</i></span>
-                    <span>
+                    <span className={s.itemName}>{item.name}</span>
+                    <span className={s.itemCalc}>
                       {formatEuros(prices[i].total / (periods[i].months || 1))} × {periods[i].months} = {formatEuros(prices[i].total)}
                     </span>
                   </li>
@@ -215,9 +215,8 @@ export default function CartPage() {
         {confirming && (
           <ConfirmDialog
             icon={false}
-            text="U staat op het punt een bestelling te plaatsen. Weet u zeker dat u wilt doorgaan?"
+            text={"U staat op het punt een bestelling te plaatsen.\nWeet u zeker dat u wilt doorgaan?"}
             confirmLabel="Bestelling afronden"
-            cancelLabel="Nog niet"
             onConfirm={() => void placeOrder()}
             onCancel={() => setConfirming(false)}
           />

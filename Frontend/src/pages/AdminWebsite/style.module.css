@@ -31,11 +31,15 @@
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+    /* Track line along the items; the current one is marked pink on it */
+    border-left: 2px solid var(--divider);
   }
 
   ul a {
     display: block;
-    padding: 0.35rem 0;
+    margin-left: -2px;
+    padding: 0.35rem 0 0.35rem 1rem;
+    border-left: 2px solid transparent;
     color: inherit;
     text-decoration: none;
     opacity: 0.7;
@@ -47,6 +51,7 @@
   }
 
   a[aria-current] {
+    border-left-color: var(--accent-pink);
     color: var(--accent-pink);
     font-weight: 600;
     opacity: 1;
@@ -150,11 +155,13 @@
     ul {
       flex-direction: row;
       gap: 1rem;
+      border-left: none;
     }
 
     ul a {
       margin-left: 0;
       padding: 0.35rem 0;
+      border-left: none;
       border-bottom: 2px solid transparent;
       white-space: nowrap;
     }
@@ -404,65 +411,12 @@
   }
 }
 
-/* "Kenmerken": one block per category */
-.category {
-  padding-bottom: 2rem;
-
-  h3 {
-    font-size: 1.3rem;
-    font-weight: 600;
-    text-transform: capitalize;
-  }
+/* Editing a row: the name gets the room, the short code stays narrow */
+.brandList li .shortInput {
+  flex: 0 0 4rem;
+  max-width: 4rem;
 }
 
-.categoryHead {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-bottom: 0.75rem;
-
-  button {
-    background: none;
-    border: none;
-    padding: 0;
-    color: inherit;
-    font: inherit;
-    font-size: 0.85rem;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-
-  button:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-}
-
-.brandList li.featureItem {
-  flex-wrap: wrap;
-
-  textarea {
-    flex: 1 1 100%;
-  }
-}
-
-.featureButtons {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.featureAdd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding-bottom: 1rem;
-
-  input {
-    flex: 1;
-    min-width: 12rem;
-    max-width: 320px;
-  }
-}
 
 /* Babytheken: three fields per entry, so one entry per row */
 .babytheekList {

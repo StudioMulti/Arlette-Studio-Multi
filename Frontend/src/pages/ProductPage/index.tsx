@@ -1,6 +1,6 @@
 import {Link, useParams} from "react-router-dom";
-import {getBuggy, getCompatibleBuggies, getFeatures, getRelatedBuggies, getSettings} from "@/api";
-import type {Buggy, Feature, Settings} from "@/api/types";
+import {getBuggy, getCompatibleBuggies, getRelatedBuggies, getSettings} from "@/api";
+import type {Buggy, Settings} from "@/api/types";
 import BuggyCard from "@/components/BuggyCard";
 import BuggyFrame from "@/components/BuggyFrame";
 import BackButton from "@/components/BackButton";
@@ -42,7 +42,6 @@ export default function ProductPage() {
         [buggyId, valid],
     );
     const {data: settings} = useApi(getSettings, []);
-    const {data: features} = useApi(getFeatures, []);
 
     if (errorKind === "notFound") {
         return (
@@ -71,7 +70,6 @@ export default function ProductPage() {
             key={buggy.id}
             buggy={buggy}
             settings={settings}
-            features={features}
             compatible={compatible}
             related={related}
         />
@@ -81,15 +79,12 @@ export default function ProductPage() {
 interface DetailProps {
     buggy: Buggy;
     settings: Settings | null;
-    features: Feature[] | null;
     compatible: Buggy[] | null;
     related: Buggy[] | null;
 }
 
 function BuggyDetail({buggy, settings, compatible, related}: DetailProps) {
     const bufferDays = settings?.bufferDays ?? 0;
-    // Used by the commented-out "Kenmerken Buggy" block below; add `features` back to the props above when re-enabling.
-    // const buggyFeatures = features?.filter((feature) => buggy.features.includes(feature.id)) ?? [];
     const form = useRentalForm(buggy, settings);
 
     // The page's <main> comes from AppShell (App.tsx)
@@ -118,11 +113,11 @@ function BuggyDetail({buggy, settings, compatible, related}: DetailProps) {
 
                     <section className={s.info} aria-label={`${buggy.name} details`}>
                         {buggy.pricePerDay !== undefined && buggy.pricePerDay > 0 && (
-                            <p className={s.price}>{monthlyFromLabel(buggy.pricePerDay)}</p>
+                            <h4 className={s.price}>{monthlyFromLabel(buggy.pricePerDay)}</h4>
                         )}
                         <Accordion title="Specificaties">
                             <dl className={s.specs}>
-                                {buggySpecs(buggy).map(([label, value]) => (
+                                {buggySpecs(buggy, form.monthOptions.at(-1) ?? 0).map(([label, value]) => (
                                     <div key={label}>
                                         <dt>{label}:</dt>
                                         <dd>{value}</dd>
@@ -133,7 +128,7 @@ function BuggyDetail({buggy, settings, compatible, related}: DetailProps) {
                         <Accordion title="Omschrijving">
                             {buggy.description && <p className={s.description}>{buggy.description}</p>}
                             {compatible && compatible.length > 0 && (
-                                <section className={s.features}>
+                                <section className={s.compatible}>
                                     <h3>Past met</h3>
                                     <ul>
                                         {compatible.map((other) => (
@@ -151,17 +146,6 @@ function BuggyDetail({buggy, settings, compatible, related}: DetailProps) {
                             </p>
                         </Accordion>
                         <Promises/>
-                        {/* TODO: re-enable "Kenmerken Buggy" once the design is confirmed (built to the December 2026 design). */}
-                        {/*{buggyFeatures.length > 0 && (*/}
-                        {/*    <section className={s.features}>*/}
-                        {/*        <h2>Kenmerken Buggy</h2>*/}
-                        {/*        <ul>*/}
-                        {/*            {buggyFeatures.map((feature) => (*/}
-                        {/*                <li key={feature.id}>{feature.label}</li>*/}
-                        {/*            ))}*/}
-                        {/*        </ul>*/}
-                        {/*    </section>*/}
-                        {/*)}*/}
                     </section>
 
                     <section className={s.rental} aria-label="Huurperiode kiezen">

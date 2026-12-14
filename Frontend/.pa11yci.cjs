@@ -30,8 +30,6 @@ const login = [
 
 const authed = [
   "/catalogus",
-  "/noden",
-  "/noden/resultaat",
   buggyId && `/buggy/${buggyId}`,
   "/winkelwagen",
   "/winkelwagen/bevestiging",

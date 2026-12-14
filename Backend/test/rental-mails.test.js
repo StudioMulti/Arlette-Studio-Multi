@@ -17,7 +17,7 @@ const advance = (id, status) => tech.patch(`/api/rentals/${id}/status`).send({ s
 async function rentOne() {
   const buggy = (await createLendable(admin, {
     name: 'Mail', model: 'T1', type: 'plooibuggy', brand: 'Thule', status: 'beschikbaar', zone: '1A',
-    maxWeightKg: 22, maxRentalMonths: 12, features: [], compatibleWith: [], pricePerDay: 1, isNew: false,
+    maxWeightKg: 22, maxRentalMonths: 12, compatibleWith: [], pricePerDay: 1,
   })).body;
   outbox.length = 0;
   const order = await volunteer.post('/api/orders').send({

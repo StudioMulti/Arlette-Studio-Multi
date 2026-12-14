@@ -15,9 +15,6 @@ import {
     type ListFilterKey,
 } from "@/lib/filters";
 import {colorLabels, colorSwatches, publicStatusLabels, statusLabels} from "@/lib/labels";
-// The "Kenmerken" (features) filter is switched off for now (see below).
-// import { getFeatures } from "@/api";
-// import FeatureCheckbox from "@/components/FeatureCheckbox";
 import SidebarFilter from "@/components/SidebarFilter";
 import { compareNl } from "@/lib/list";
 import s from "./style.module.css";
@@ -71,7 +68,6 @@ export default function FilterPanel({
     // Read once: after that the user opens and closes "Meer filters" themself.
     const [moreOpen, setMoreOpen] = useState(() => !!(filters.brands?.length || filters.colors?.length));
     const moreId = useId();
-    // const { data: features } = useApi(getFeatures, []);
 
     const statuses = STATUSES[role];
     const labels = showRepairDetail ? statusLabels : publicStatusLabels;
@@ -103,7 +99,7 @@ export default function FilterPanel({
     /** A section of checkboxes whose values are option ids. */
     const listSection = (
         title: string,
-        key: Exclude<ListFilterKey, "status" | "features">,
+        key: Exclude<ListFilterKey, "status">,
         options: (FilterOption & { swatch?: string })[],
     ) => {
         const selected = filters[key] ?? [];
@@ -146,7 +142,7 @@ export default function FilterPanel({
                 <button type="button" className={s.reset} onClick={onReset} aria-label="Filters wissen">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"
                          strokeLinecap="round" aria-hidden="true">
-                        <path d="M3 4h18l-7 9v7l-4-2v-5z"/>
+                        <path d="M3 4h18l-7 9v7l-4-2v-5z" fill="currentColor"/>
                         <path d="m17 15 5 5m0-5-5 5"/>
                     </svg>
                 </button>
@@ -231,22 +227,6 @@ export default function FilterPanel({
                 )}
 
 
-                {/* "Kenmerken" filter: switched off for now. Merk and kleur now live in "Meer filters" above.
-        <details className={s.more}>
-          <summary>Meer filters</summary>
-
-          <fieldset className={s.group} aria-label="Kenmerken">
-            {features?.map((feature) => (
-              <FeatureCheckbox
-                key={feature.id}
-                label={feature.label}
-                checked={(filters.features ?? []).includes(feature.id)}
-                onChange={() => onToggleValue("features", feature.id)}
-              />
-            ))}
-          </fieldset>
-        </details>
-        */}
             </div>
         </form>
     );

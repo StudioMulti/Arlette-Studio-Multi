@@ -59,8 +59,6 @@ interface StaffRental {
   email?: string; months?: number | null; days?: number | null; pricePerDay?: number | null; price?: number | null; // admin only
 }
 
-type FeatureId = number;      // id from GET /api/features
-
 type BuggyTypeName = string;  // must be in GET /api/buggy-types; defaults "plooibuggy" | "onderstel" | "draagmand" | "zitje"
 type BuggyColor = "beige" | "blauw" | "bruin" | "grijs" | "groen" | "oranje" | "multi";
 type SeatType = "tegen_rijrichting" | "met_rijrichting" | "omkeerbaar";
@@ -79,7 +77,6 @@ interface Buggy {
   zone: string;               // "1A"
   maxWeightKg: number;        // 15
   maxRentalMonths: number;    // 12 => frontend renders "Tot 1 jaar"
-  features: FeatureId[];      // sorted ids
   compatibleWith: number[];   // "past met" buggy ids; mutual (saving A updates B's list too)
   pricePerDay?: number;       // euro per dag, >= settings.minimumPrice. Left out for a technieker
   description: string;        // "" = none
@@ -153,16 +150,6 @@ interface Theme {             // "Website-Kleuren", all hex "#RRGGBB"
 interface DashboardStats {
   accounts?: Record<Role, number>;            // admins only: number of accounts per role
   buggies: Record<BuggyStatus, number>;       // every status, 0 if none
-}
-
-interface FeatureCategory { id: number; name: string; featureCount: number }  // "draagmand", "wielen", ...
-interface Feature {           // a buggy feature = an option in the "Wat zijn uw noden?" wizard
-  id: number;
-  label: string;              // "Geschikt voor zandstrand"
-  info: string;               // explanation text shown in the panel
-  categoryId: number;
-  category: string;           // "wielen"
-  buggyCount: number;
 }
 
 interface RentalRequest {
@@ -243,13 +230,6 @@ interface Order {
 | DELETE | `/api/buggies/:id` | admin | – | `204` |
 | POST | `/api/buggies/:id/images` | admin, technieker | multipart, field `image` (jpg/png/webp, ≤5MB) | `Buggy` (updated `images`) |
 | DELETE | `/api/buggies/:id/images/:index` | admin, technieker | – | `Buggy` |
-| GET | `/api/feature-categories` | any | – | `FeatureCategory[]` |
-| POST/PUT | `/api/feature-categories(/:id)` | admin | `{ name }` | `FeatureCategory` (400 if name taken) |
-| DELETE | `/api/feature-categories/:id` | admin | – | `204` (409 while it has features) |
-| GET | `/api/features` | any | – | `Feature[]` (by category, then id) |
-| POST/PUT | `/api/features(/:id)` | admin | `{ categoryId, label, info? }` | `Feature` (400 if label taken in that category) |
-| DELETE | `/api/features/:id` | admin | – | `204` (also unlinks it from every buggy) |
-| POST | `/api/match` | any | `{ "features": FeatureId[] }` | `{ "match": Buggy \| null, "alsoSee": Buggy[] }` |
 | POST | `/api/rentals` | vrijwilliger/admin (reserves the buggy) | `RentalRequest` | `201` `{ "id": number, ...RentalRequest }`. Legacy, the UI uses `/api/orders` |
 | POST | `/api/orders` | vrijwilliger/admin | `OrderRequest` | `201` `Order`; every buggy becomes `gereserveerd`. Item errors are keyed `fields["items.<i>.<field>"]` (e.g. `items.0.startDate`); `fields.items` when the list is empty |
 | GET | `/api/rentals` | admin, technieker | – query `status` (comma separated `RentalStatus`; default: gereserveerd, klaar, opgehaald, terug) | `StaffRental[]` (soonest start first) |
@@ -271,7 +251,7 @@ interface Order {
 | DELETE | `/api/admins/:id` | admin | – | `204`. 404 unless admin/technieker; 409 for yourself. Sessions go with it; their rentals and orders keep `volunteer_id = NULL` |
 
 **`GET /api/buggies` query params** (all optional, combinable):
-`q` (search name, brand, model, code, intake ID, or `#id`) · `status` (`BuggyStatus`, repeatable) · `features` (comma separated `FeatureId`, buggy must have all) · `zone` · `all=true` (staff only: every status, for the admin buggy list; otherwise only `beschikbaar` is returned) · `isNew=true|false`.
+`q` (search name, brand, model, code, intake ID, or `#id`) · `status` (`BuggyStatus`, repeatable) · `zone` · `all=true` (staff only: every status, for the admin buggy list; otherwise only `beschikbaar` is returned) · `isNew=true|false`.
 
 > Filter labels "Aantal kinderen", "Leeftijd en gewicht", "Onderdeel" exist in Figma but have no data model yet → **TODO: decide with designers**. Until decided, frontend shows them disabled, backend ignores them.
 
@@ -322,9 +302,8 @@ Until an endpoint is done, the frontend uses mock data **shaped exactly like the
 - [x] `BuggyCardAdmin` ("BuggyCardAdm"): name, brand, Status, Zone, Max Gewicht, Max Uitleentijd, edit button.
 - [x] `VolunteerCard` ("Vrijwilliger"): photo, Naam, Achternaam, Gemeente, edit + delete.
 - [x] `FilterPanel` ("filters"): Beschikbaarheid, Aantal kinderen, Leeftijd en gewicht, Onderdeel, "Uitgeleende buggy's tonen?" toggle, "Meer filters". Filter state lives in the URL search params. Show only the filters the contract supports; keep the rest disabled (see contract TODO).
-- [x] `FeatureCheckbox` list with labels from `GET /api/features` (`BuggyStatus` labels live in `src/lib/labels.ts`).
 - [x] `ImageAlbum` ("Album V2"): shows `images`, upload button, delete per image. Empty state = the frame without the image.
-- [x] `CtaBanner` ("Group 136" / "Klaar voor het volgende avontuur? – Klik hier"): opens the needs wizard.
+- [x] `CtaBanner` ("Group 136" / "Klaar voor het volgende avontuur? – Klik hier").
 - [x] Helper `formatRentalMonths(12) → "Tot 1 jaar"`.
 
 ### 2. Vrijwilliger flow (section "Flow Vrijwilliger (Post-Pitch)" + "feedback maaike")
@@ -335,18 +314,14 @@ Where the two sections differ, use **"Flow Vrijwilliger feedback maaike"** (newe
 | `/login` | Login, Vrijwilliger tab: code input | 208:12939 | `POST /api/login` |
 | `/catalogus` | Catalogue: CTA banner, "Kiesmoeite?", filters, grid of BuggyCards | 333:15003, 302:15540 | `GET /api/buggies` |
 | `/catalogus` with filter open | Filter states 1–3 | 208:12805, 208:12842, 214:18757 | query params |
-| `/noden` | Wizard "Wat zijn uw noden?": click on a part of the buggy → info panel + "Ik wil graag…" options (veel ruimte / meer ondersteuning / veel wandelen / korte afstanden) | 208:12581 … 208:12753 | `GET /api/features` |
-| `/noden/resultaat` | "Uw persoonlijke match" + "Bekijk ook" | 333:15389, 208:12776 | `POST /api/match` |
-| `/buggy/:id` | ProductPageForm: details, features, "Zie ook", rental form (Contactnaam, E-mail, Telefoonnummer, Gewenste Startdatum), buffer warning "Opgelet: … 15 dagen …" | 333:15689 | `GET /api/buggies/:id`, `/related`, `GET /api/settings` |
+| `/buggy/:id` | ProductPageForm: details, "Zie ook", rental form (Contactnaam, E-mail, Telefoonnummer, Gewenste Startdatum), buffer warning "Opgelet: … 15 dagen …" | 333:15689 | `GET /api/buggies/:id`, `/related`, `GET /api/settings` |
 | `/winkelwagen` | Cart ("mijn lijst"): buggies with start date + period, Overzicht, contact details, "Reservering plaatsen" | – | `POST /api/orders` |
 | `/winkelwagen/bevestiging` | "Hoera!!!" after the order, or the error that stopped it | – | – |
 
 - [x] Login page vrijwilliger tab (the existing `LoginPage` already has the segmented control).
 - [x] Catalogue page (`pages/Catalog`): CTA banner, Byb ("Kiesmoeite?", removed December 2026: unused and loaded a third-party image), FilterPanel with URL state, grid of BuggyCards.
-- [x] Needs wizard: interactive buggy illustration with clickable parts (the frames show parts highlighted one by one), info text, multi-select of needs, "Klik hier"/Button → result.
-- [x] Match result page.
 - [x] Product page + rental form. Date input `min = today + settings.bufferDays`. Show "Huidige Buffer: {n} dagen". Show success state after submit. Show server field errors.
-- [x] Redesign (December 2026): "Huurperiode" calendar (buffer days shaded, only start dates from today + bufferDays), number of months up to `maxRentalMonths`, "Toevoegen aan mijn lijst" / "Reserveer Nu" add to the cart (no customer details on the product page; Contactnaam, E-mail and Telefoonnummer are asked once on the cart page and required to place the reservation) (`context/CartContext`, localStorage per user, wiped on logout). Header cart icon with a count (empty, 1–10, "+10"). Cart page and order result page. "Kenmerken Buggy" chips are built but commented out until the design is confirmed.
+- [x] Redesign (December 2026): "Huurperiode" calendar (buffer days shaded, only start dates from today + bufferDays), number of months up to `maxRentalMonths`, "Toevoegen aan mijn lijst" / "Reserveer Nu" add to the cart (no customer details on the product page; Contactnaam, E-mail and Telefoonnummer are asked once on the cart page and required to place the reservation) (`context/CartContext`, localStorage per user, wiped on logout). Header cart icon with a count (empty, 1–10, "+10"). Cart page and order result page.
 
 ### 3. Admin flow (section "Flow Admin (Post-Pitch)" + "admin, Kiara changes")
 Ask the designer which AdminDashboard variant is final. The "Kiara changes" one (cards Vrijwilligers / Buggy's / Website + separate "Overzicht Website" page) looks newest.
@@ -357,7 +332,7 @@ Ask the designer which AdminDashboard variant is final. The "Kiara changes" one 
 | `/admin` | Dashboard: "Welkom, {firstName}", card Werkplaats (what is waiting), Accounts per role (admin) or Buggy's (technieker), status tiles | 328:13287 (+ 328:14333/14347/14348), alt 208:15041 | `GET /api/dashboard` |
 | `/admin/website` | Overzicht Website: Buffer periode, Minimum prijs, Kleuren (7 colours), Merken (brand list) | 331:14812 (Merken: no frame) | `GET/PUT /api/settings`, `GET/PUT /api/theme`, `/api/brands` |
 | `/admin/buggies` | Overzicht Buggy's: BuggyCardAdm grid, Admin Panel (filters + Globale Instellingen: buffer days), "Nieuwe buggy toevoegen" | 208:15202 | `GET /api/buggies`, `PUT /api/settings` |
-| `/admin/buggies/nieuw` | Add Buggy: Intake ID, Naam, Type, Merk (managed dropdown), Model, Kleur, Type zitje, Gewicht (15/22), Beschikbaarheid, Zone, Max. Huurtijd, Prijs per dag, features, Past met, Omschrijving, album | 208:14831 (no img) / 239:17473 (img) | `POST /api/buggies` then `POST /api/buggies/:id/images` |
+| `/admin/buggies/nieuw` | Add Buggy: Intake ID, Naam, Type, Merk (managed dropdown), Model, Kleur, Type zitje, Gewicht (15/22), Beschikbaarheid, Zone, Max. Huurtijd, Prijs per dag, Past met, Omschrijving, album | 208:14831 (no img) / 239:17473 (img) | `POST /api/buggies` then `POST /api/buggies/:id/images` |
 | `/admin/buggies/:id` | EditBuggy: same form prefilled + "Buggy ID", "Paspoort Openen" | 208:14955 / 225:16779 | `GET`/`PUT`/`DELETE /api/buggies/:id`, images |
 | `/admin/buggies/:id/paspoort` | Buggy paspoort: inspection sheet for the buggy's type (A4), "Printen" button prints only the sheet | – (client sheets, December 2026) | `GET /api/buggies/:id` |
 | `/admin/werkplaats` | Werkplaats (admin, technieker): tabs Reservaties, Klaar om op te halen, Uitgeleend, Inspectie, Onderhoud, Buiten gebruik, Afgeschreven (admin) | – (no Figma frame) | `/api/rentals`, `/api/buggies/:id/inspection`, `/maintenance`, `/scrap-proposal`, `/scrap` |
@@ -387,7 +362,7 @@ Ask the designer which AdminDashboard variant is final. The "Kiara changes" one 
 - [x] Use the `ErrorBoundary` per route (already done for existing routes).
 - [x] Customer-friendly error page (`components/ErrorPage`): 404, no access, no connection, crash. Shows fixed Dutch copy only; `lib/errors.ts` `errorMessage()` passes through 4xx contract messages and hides everything else (5xx, browser errors). Network failures throw `NetworkError` from `api/client.ts`.
 - [ ] Responsive check: the volunteer flow is probably used on a tablet. Ask the designers.
-- [ ] Accessibility: labels on all inputs, alt text on buggy images, keyboard-usable wizard.
+- [ ] Accessibility: labels on all inputs, alt text on buggy images.
 
 ### 5. Feedback web 12/12 (Figma page "design", section "feedbaCK WEB 12/12", 598:15526)
 Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is given per item; open the comment in Figma for its exact pin. 🔗 = needs backend work too (see "12. Feedback web 12/12" in `Backend/TASKS.md`).
@@ -425,7 +400,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [x] Types (image 39): confirm dialog/warning before "Verwijderen". A type or brand still in use now explains why it can't go instead of a greyed-out button.
 - [x] Checklist paspoort (image 39): padding back (own beige block now) (block sits tight against the type cards). Kiara also wrote "onduidelijk @J G" here: unclear what is meant, ask Kiara.
 - [x] Checklist paspoort (image 40, 600:15575): check the spacing between "Toevoegen" and "Opslaan/Annuleren".
-- [ ] 🔗 Kenmerken (image 41, 600:15578): remove the whole section; kenmerken go away everywhere on the website (BuggyForm, product page, catalogue filter, FeatureManager). The needs wizard becomes **Build your buggy (BYB)**, designed in Figma section "byb" (333:14962): pick one or more buggy types, "Toon mijn keuzes", then results per type + "Bekijk ook". It is an extension of the catalogue filters (sets the type filter), so `/api/match` goes.
+- [x] 🔗 Kenmerken (image 41, 600:15578): remove the whole section; kenmerken go away everywhere on the website (BuggyForm, product page, catalogue filter, FeatureManager). The needs wizard becomes **Build your buggy (BYB)**, designed in Figma section "byb" (333:14962): pick one or more buggy types, "Toon mijn keuzes", then results per type + "Bekijk ook". It is an extension of the catalogue filters (sets the type filter), so `/api/match` goes.
 - [x] "Wijzigingen negeren" button (image 42, 600:15581): needs a background colour (beige).
 - [ ] Image 43 (600:15584): Kiara checks it later against Notion. Nothing to do yet.
 
@@ -440,7 +415,6 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [x] buggies CRUD + filters
 - [x] buggy images
 - [x] passport
-- [x] features + match
 - [x] rentals
 - [x] orders (cart)
 - [x] volunteers (+ photo)
@@ -491,13 +465,12 @@ Only the product page (as a volunteer) has been checked in the browser. The admi
 **Found in the December 2026 review**
 - [x] BuggyForm has an Intake ID input (optional, first intake of a donation).
 - [x] Type manager and brand `short`: "Overzicht Website" has "Merken" (name + afkorting) and "Types" (name, prefix shown), both on the shared `pages/AdminWebsite/NamedListManager`. BuggyForm takes its types from `GET /api/buggy-types`. `renameBrand` was renamed to `updateBrand(id, name, short?)`.
-- [x] "Kenmerken" on Overzicht Website (`pages/AdminWebsite/FeatureManager`): add, rename and delete categories and features (label + uitleg). BuggyForm "Kenmerken Buggy" checkboxes are back, grouped by category, from `GET /api/features`. The product page's "Kenmerken Buggy" stays hidden until the design is confirmed.
 - [x] ImageAlbum's upload button: `aria-label="Afbeelding toevoegen"`, icon `alt=""`.
 - [x] BrandManager loading + empty state. (CatalogData, the technieker's read-only page, was removed.)
 - [x] `includeLent` removed from `api/buggies.ts`, `lib/filters.ts` and the commented FilterPanel toggle (backend ignored it).
 
 **Tests**
-- [ ] No component tests for `BuggyForm`, `NamedListManager`, `FeatureManager` or `AccountForm` (needs `@testing-library/react` + jsdom). The "In herstel" count is unit-tested (`lib/filters.test.ts`), and `src/api/endpoints.test.ts` pins url, method and body of the brand, type, feature and staff-account endpoints.
+- [ ] No component tests for `BuggyForm`, `NamedListManager` or `AccountForm` (needs `@testing-library/react` + jsdom). The "In herstel" count is unit-tested (`lib/filters.test.ts`), and `src/api/endpoints.test.ts` pins url, method and body of the brand, type and staff-account endpoints.
 - [ ] After an admin edits their own name, the header still shows the old name until reload (`AuthContext` user is not refreshed).
 
 ### Open issues (passport)
@@ -575,7 +548,6 @@ Every `TODO` comment in `Frontend/src` and `Backend/src`, December 2026. Tick he
 - [ ] **Designer:** confirm the Dutch labels in `Frontend/src/lib/labels.ts` against the Figma frames (the TODO comment is gone, the question is not).
 - [ ] **Designer:** max rental time labels. Only 12 months ("Tot 1 jaar") is confirmed; the others are a guess (`Frontend/src/lib/labels.ts`).
 - [x] ~~**Backend, team decision:** set the buggy to `uitgeleend` when a rental is created.~~ Obsolete: a rental now makes the buggy `gereserveerd`, the werkplaats moves it to `uitgeleend` on pickup. TODO comment removed.
-- [ ] **Backend:** replace the needs wizard info texts with the Figma copy (`Backend/src/scripts/seed.js:65`).
 - [ ] **Client:** legal basis, retention and host on the privacy page (`Frontend/src/pages/PrivacyPage/index.tsx:10`).
 - [x] ~~Re-enable "Kenmerken Buggy" on the product page once the design is confirmed.~~ Obsolete: kenmerken go away everywhere (see "5. Feedback web 12/12").
 - [x] **Client + backend:** confirmed `pricePerDay × days`; was a placeholder (`pricePerDay × days`, `TODO(pricing)` in `Frontend/src/lib/rental.ts` and `Frontend/src/pages/CartPage`). See "Pricing formula for a rental period" in `Backend/TASKS.md`.

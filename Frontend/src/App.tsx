@@ -23,8 +23,6 @@ function AdminBg() {
 
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
-const NeedsWizard = lazy(() => import("./pages/NeedsWizard"));
-const MatchResult = lazy(() => import("./pages/MatchResult"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
 const CartPage = lazy(() => import("./pages/CartPage"));
 const OrderResultPage = lazy(() => import("./pages/OrderResultPage"));
@@ -101,8 +99,6 @@ function AppRoutes() {
             {/* volunteers order; admins also browse the catalogue. A technieker has no prices, so no catalogue */}
             <Route element={<RequireRole role={["admin", "vrijwilliger"]} />}>
               <Route path="/catalogus" element={page(Catalog)} />
-              <Route path="/noden" element={page(NeedsWizard)} />
-              <Route path="/noden/resultaat" element={page(MatchResult)} />
               <Route path="/buggy/:id" element={page(ProductPage)} />
               <Route path="/winkelwagen" element={page(CartPage)} />
               <Route path="/winkelwagen/bevestiging" element={page(OrderResultPage)} />

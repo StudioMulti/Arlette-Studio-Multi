@@ -4,11 +4,10 @@ import type { Buggy } from "@/api/types";
 const CHECKS: [label: string, missing: (b: Buggy) => boolean][] = [
   ["foto", (b) => b.images.length === 0],
   ["zitrichting", (b) => b.seatType === null],
-  ["model", (b) => !b.model.trim()],
   ["omschrijving", (b) => !b.description.trim()],
 ];
 
-/** What a buggy's fiche is missing, e.g. ["foto", "model"]; [] = complete. */
+/** What a buggy's fiche is missing, e.g. ["foto", "omschrijving"]; [] = complete. */
 export const missingInfo = (buggy: Buggy): string[] =>
   CHECKS.filter(([, missing]) => missing(buggy)).map(([label]) => label);
 

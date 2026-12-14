@@ -11,7 +11,7 @@ Express 5 (ES modules), SQLite via better-sqlite3 (WAL mode, foreign keys on) or
 | Command | What it does |
 |---|---|
 | `pnpm dev` | Starts the server with `node --watch` (restarts on file changes) |
-| `pnpm seed` | Runs migrations and fills the DB with demo data: admin `Gwen` (`ADMIN_EMAIL`, default `admin@example.com`), technieker `Jens` (`technieker@example.com`, same password), in development also technieker `tech` / `tech`, 2 babytheken, 3 volunteers, 10 buggies, rentals in each werkplaats step, features, settings. Needs `ADMIN_PASSWORD`. |
+| `pnpm seed` | Runs migrations and fills the DB with demo data: admin `Gwen` (`ADMIN_EMAIL`, default `admin@example.com`), technieker `Jens` (`technieker@example.com`, same password), in development also technieker `tech` / `tech`, 2 babytheken, 3 volunteers, 10 buggies, rentals in each werkplaats step, settings. Needs `ADMIN_PASSWORD`. |
 | `pnpm test` | Runs `test/*.test.js` |
 
 ## Environment variables
@@ -47,7 +47,7 @@ src/
   app.js             runs migrations, sets up CORS and JSON, mounts /api
   routes/            URL → controller (index.js mounts everything)
   controllers/       request handling and validation
-  models/            SQL queries (brands, buggies, features, sessions, settings, types)
+  models/            SQL queries (brands, buggies, sessions, settings, types)
   middleware/        auth (loadUser / role guards), errorHandler, rateLimit (login: 10 tries per 15 min per IP), upload
   migrations/        numbered schema migrations, one folder per engine (sqlite/, mysql/)
   utils/             ApiError, validate, serialize, codes (buggy codes), env
