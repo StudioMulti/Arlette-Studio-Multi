@@ -70,11 +70,12 @@ export default function Calendar({ value, onChange, minDate, maxDate, rangeEnd, 
         ))}
         {monthGrid(view.year, view.month).map((date) => {
           const iso = toIsoDate(date);
-          const outside = date.getMonth() !== view.month;
+          // Days of the neighbouring months stay blank: next to crossed-out buffer days they confuse
+          if (date.getMonth() !== view.month) return <span key={iso} aria-hidden="true" />;
           const day = dayState(iso, { today, minDate, maxDate, value, rangeEnd });
           const classes = [
             s.day,
-            (outside || day.disabled) && s.outside,
+            day.disabled && s.outside,
             day.buffer && s.buffer,
             day.inRange && s.range,
             day.rangeStart && s.rangeStart,

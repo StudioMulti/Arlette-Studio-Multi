@@ -98,7 +98,7 @@
   border-radius: 999px;
 }
 
-/* Other months and days that can't be picked */
+/* Days that can't be picked */
 .outside {
   color: var(--calendar-muted-txt);
 }
