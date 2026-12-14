@@ -138,6 +138,10 @@
 }
 
 .dateButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
   box-sizing: border-box;
   width: 155px;
   height: 28px;
@@ -150,6 +154,38 @@
   font: inherit;
   white-space: nowrap;
   cursor: pointer;
+}
+
+/* Same icon in both; on the native input it sits over the browser's own picker button, which is made invisible
+   and stretched so a tap anywhere on the field opens the picker */
+.dateIcon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--accent-pink);
+  pointer-events: none;
+}
+
+.dateField .dateInput {
+  position: relative;
+  box-sizing: border-box;
+  padding-right: 1.9rem;
+}
+
+.dateInput::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dateField > .dateIcon {
+  position: absolute;
+  top: 50%;
+  right: 0.55rem;
+  transform: translateY(-50%);
 }
 
 .datePopover {

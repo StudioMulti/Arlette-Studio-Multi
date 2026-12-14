@@ -7,6 +7,7 @@ import Calendar from "@/components/Calendar";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import Container from "@/components/Container";
 import FormField from "@/components/FormField";
+import { CalendarIcon } from "@/components/Icons";
 import ErrorText from "@/components/ErrorText";
 import { useCart, type CartItem } from "@/context/CartContext";
 import { useApi } from "@/hooks/useApi";
@@ -269,10 +270,10 @@ function CartRow({ item, pricePerDay, minDate, maxDate, months, monthOptions, ma
 
         <dl className={s.meta}>
           <div>
-            <dt>Ophaaldatum:</dt>
+            <dt>Gewenste ophaaldatum:</dt>
             <dd>
               <StartDateField
-                label={`Startdatum ${item.name}`}
+                label={`Gewenste ophaaldatum ${item.name}`}
                 minDate={minDate}
                 maxDate={maxDate}
                 value={item.startDate}
@@ -340,16 +341,20 @@ function StartDateField({ label, value, minDate, maxDate, rangeEnd, invalid, des
 
   if (!finePointer) {
     return (
-      <input
-        type="date"
-        aria-label={label}
-        min={minDate}
-        max={maxDate}
-        value={value}
-        aria-invalid={invalid || undefined}
-        aria-describedby={describedBy}
-        onChange={(e) => e.target.value && onChange(e.target.value)}
-      />
+      <span className={s.dateField}>
+        <input
+          type="date"
+          className={s.dateInput}
+          aria-label={label}
+          min={minDate}
+          max={maxDate}
+          value={value}
+          aria-invalid={invalid || undefined}
+          aria-describedby={describedBy}
+          onChange={(e) => e.target.value && onChange(e.target.value)}
+        />
+        <CalendarIcon className={s.dateIcon} />
+      </span>
     );
   }
 
@@ -367,6 +372,7 @@ function StartDateField({ label, value, minDate, maxDate, rangeEnd, invalid, des
         onClick={() => setOpen((o) => !o)}
       >
         {formatDateNl(value)}
+        <CalendarIcon className={s.dateIcon} />
       </button>
       {open && (
         <div className={s.datePopover} role="dialog" aria-label={label}>
