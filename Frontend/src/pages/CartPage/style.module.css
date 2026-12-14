@@ -168,7 +168,7 @@
   flex: none;
   width: 16px;
   height: 16px;
-  color: var(--accent-pink);
+  color: var(--input-txt);
   pointer-events: none;
 }
 
