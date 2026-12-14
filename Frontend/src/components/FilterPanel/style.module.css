@@ -64,14 +64,19 @@
   }
 }
 
-.more {
-  padding: 0 0.5rem;
+/* "Meer filters": merk and kleur, folded shut by default. */
+.more summary {
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+}
 
-  summary {
-    cursor: pointer;
-    font-weight: 600;
-    text-decoration: underline;
-  }
+.moreBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 0.8rem;
 }
 
 .group {

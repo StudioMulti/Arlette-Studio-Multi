@@ -15,7 +15,7 @@ import {
     type ListFilterKey,
 } from "@/lib/filters";
 import {colorLabels, colorSwatches, publicStatusLabels, statusLabels} from "@/lib/labels";
-// "Meer filters" is switched off for now (see below).
+// The "Kenmerken" (features) filter is switched off for now (see below).
 // import { getFeatures } from "@/api";
 // import FeatureCheckbox from "@/components/FeatureCheckbox";
 import SidebarFilter from "@/components/SidebarFilter";
@@ -51,9 +51,9 @@ const STATUSES: Record<Role, BuggyStatus[]> = {
 
 /**
  * Catalogue filters ("filters" in Figma), filled from live data. Can be
- * minimised on mobile. Merk, kleur, onderdeel, type, aantal kinderen and
- * leeftijd are applied in the browser (matchesListFilters): the backend has
- * no query params for them.
+ * minimised on mobile. Onderdeel, type, aantal kinderen, leeftijd first;
+ * merk and kleur under "Meer filters" (folded shut). These six are applied
+ * in the browser (matchesListFilters): the backend has no query params for them.
  */
 export default function FilterPanel({
                                         filters,
@@ -68,6 +68,8 @@ export default function FilterPanel({
     const bodyId = useId();
     const [open, setOpen] = useState(false);
     const {data: brands} = useApi(getBrands, []);
+    // Read once: after that the user opens and closes "Meer filters" themself.
+    const [moreOpenAtStart] = useState(() => !!(filters.brands?.length || filters.colors?.length));
     // const { data: features } = useApi(getFeatures, []);
 
     const statuses = STATUSES[role];
@@ -172,31 +174,39 @@ export default function FilterPanel({
                     />
                 )}
 
-                {brandNames.length > 0 &&
-                    listSection(
-                        "Merk",
-                        "brands",
-                        brandNames.map((name) => ({id: name, label: name, test: (b) => b.brand === name})),
-                    )}
-
                 {listSection("Onderdeel", "parts", PART_OPTIONS)}
-                {listSection("Type", "types", TYPE_OPTIONS)}
+                {listSection("Type buggy", "types", TYPE_OPTIONS)}
                 {listSection("Aantal kinderen", "children", CHILDREN_OPTIONS)}
                 {listSection("Leeftijd en gewicht", "ages", AGE_OPTIONS)}
 
-                {(colors.length > 0 || showRepairDetail) &&
-                    listSection("Kleur", "colors", [
-                        ...colors.map((c) => ({
-                            id: c,
-                            label: colorLabels[c],
-                            swatch: colorSwatches[c],
-                            test: (b: Buggy) => b.color === c,
-                        })),
-                        // Admin only: find the buggies whose colour still has to be filled in.
-                        ...(showRepairDetail
-                            ? [{id: NO_COLOR, label: "Geen kleur", test: (b: Buggy) => !b.color}]
-                            : []),
-                    ])}
+                {/* Folded shut, unless a merk or kleur is already selected (e.g. from the URL). */}
+                {(brandNames.length > 0 || colors.length > 0 || showRepairDetail) && (
+                    <details className={s.more} open={moreOpenAtStart}>
+                        <summary>Meer filters</summary>
+                        <div className={s.moreBody}>
+                            {brandNames.length > 0 &&
+                                listSection(
+                                    "Merk",
+                                    "brands",
+                                    brandNames.map((name) => ({id: name, label: name, test: (b) => b.brand === name})),
+                                )}
+
+                            {(colors.length > 0 || showRepairDetail) &&
+                                listSection("Kleur", "colors", [
+                                    ...colors.map((c) => ({
+                                        id: c,
+                                        label: colorLabels[c],
+                                        swatch: colorSwatches[c],
+                                        test: (b: Buggy) => b.color === c,
+                                    })),
+                                    // Admin only: find the buggies whose colour still has to be filled in.
+                                    ...(showRepairDetail
+                                        ? [{id: NO_COLOR, label: "Geen kleur", test: (b: Buggy) => !b.color}]
+                                        : []),
+                                ])}
+                        </div>
+                    </details>
+                )}
 
                 {showRepairDetail && zones.length > 0 && (
                     <SidebarFilter
@@ -208,7 +218,7 @@ export default function FilterPanel({
                 )}
 
 
-                {/* "Meer filters": switched off for now.
+                {/* "Kenmerken" filter: switched off for now. Merk and kleur now live in "Meer filters" above.
         <details className={s.more}>
           <summary>Meer filters</summary>
 
