@@ -114,18 +114,6 @@ export const statusChipClass: Record<BuggyStatus, string> = {
   intake: "chipPink",
 };
 
-// Wizard categories (Feature.category). Unknown names fall back to a capitalised raw id.
-export const categoryLabels: Record<string, string> = {
-  draagmand: "Draagmand",
-  wielen: "Wielen",
-  bekleding: "Bekleding",
-  vervoer: "Vervoer",
-};
-
-export function categoryLabel(category: string): string {
-  return categoryLabels[category] ?? category.charAt(0).toUpperCase() + category.slice(1);
-}
-
 // Periods are always shown in months, so 12 reads "Tot 12 maanden" (not "Tot 1 jaar").
 export function formatRentalMonths(months: number): string {
   if (months === 1) return "Tot 1 maand";

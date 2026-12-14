@@ -9,7 +9,6 @@ describe("filters codec", () => {
     const filters: BuggyFilters = {
       q: "Belino",
       status: ["beschikbaar", "in_reparatie"],
-      features: [4, 5],
       zone: "1A",
       isNew: false,
     };
@@ -17,7 +16,6 @@ describe("filters codec", () => {
     expect(parsed).toEqual({
       q: "Belino",
       status: ["beschikbaar", "in_reparatie"],
-      features: [4, 5],
       zone: "1A",
       isNew: false,
     });
@@ -30,7 +28,7 @@ describe("filters codec", () => {
   });
 
   it("drops invalid enum values instead of passing them on", () => {
-    const params = new URLSearchParams("status=hack&features=niet_echt&q=  x  ");
+    const params = new URLSearchParams("status=hack&q=  x  ");
     expect(parseFilters(params)).toEqual({ q: "x" });
   });
 

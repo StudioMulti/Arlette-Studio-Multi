@@ -2,7 +2,7 @@
 
 A web app for lending out buggies (strollers).
 
-- **Volunteers** (`vrijwilliger`) log in with a 6-digit code. They browse the buggy catalogue, use the *"Wat zijn uw noden?"* wizard to find a buggy that fits a family's needs, and send rental requests.
+- **Volunteers** (`vrijwilliger`) log in with a 6-digit code. They browse the buggy catalogue and send rental requests.
 - **Admins** log in with a name and password. They manage buggies (photos, codes, buggy passport), brands, volunteer and admin accounts, general settings and the website colours. Buggy types and features can be managed through the API, but they don't have an admin screen yet.
 
 The screens are designed in the Figma file **"Prototype Arlette FINAL"** (page *design*). The UI text is in Dutch.

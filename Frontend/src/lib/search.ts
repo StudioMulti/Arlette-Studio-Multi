@@ -1,9 +1,9 @@
 // Header search: autocomplete suggestions from data already loaded.
-import type { Buggy, Feature } from "@/api/types";
+import type { Buggy } from "@/api/types";
 import { colorLabels } from "@/lib/labels";
 import { PART_OPTIONS } from "@/lib/filters";
 
-export type SuggestionKind = "buggy" | "brand" | "feature" | "zone" | "color" | "type" | "search";
+export type SuggestionKind = "buggy" | "brand" | "zone" | "color" | "type" | "search";
 
 export interface Suggestion {
   kind: SuggestionKind;
@@ -52,7 +52,6 @@ function matchesBuggy(b: Buggy, q: string): boolean {
 export function buildSuggestions(
   query: string,
   buggies: Buggy[],
-  features: Feature[],
   limit = 8,
 ): Suggestion[] {
   const q = norm(query);
@@ -71,10 +70,6 @@ export function buildSuggestions(
   const brands = [...new Set(buggies.map((b) => b.brand))].filter((b) => norm(b).includes(q));
   for (const brand of brands.slice(0, 2)) {
     out.push({ kind: "brand", label: brand, hint: "Merk", to: catalog({ merk: brand }) });
-  }
-
-  for (const f of features.filter((f) => norm(f.label).includes(q)).slice(0, 2)) {
-    out.push({ kind: "feature", label: f.label, hint: "Kenmerk", to: catalog({ features: String(f.id) }) });
   }
 
   for (const [id, label] of Object.entries(colorLabels)) {

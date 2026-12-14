@@ -84,10 +84,6 @@
     /* native checkbox accent-color */
     --colour-picker-border: var(--txt-dark);
 
-    /* toggle pills (BuggyForm, FeatureCheckbox) */
-    --pill-border: var(--accent-greenblue);
-    --pill-checked-bg: var(--accent-greenblue);
-
     /* ---------- scrollbars (thin, no arrows) ---------- */
     --scrollbar-thumb: var(--accent-pink);
     --scrollbar-track: var(--bg-light);
@@ -113,8 +109,8 @@
 
     --card-loved-badge-bg: var(--accent-pink);
     --card-lent-badge-border: var(--accent-greenblue);
-    --feature-tag: var(--accent-pink);
-    /* product page feature list */
+    --compatible-tag: var(--accent-pink);
+    /* product page "Past met" list */
 
     --add-tile: var(--accent-pink);
     --add-tile-hover-bg: var(--bg-raised);
@@ -158,21 +154,6 @@
     --order-error-icon: var(--accent-pink);
     --error-page-accent: var(--accent-pink);
     /* ErrorPage icon + tag */
-
-    /* ---------- needs wizard (WizardBuggy) ---------- */
-    --wizard-line: var(--bg-dark);
-    --wizard-hood: var(--accent-greenblue);
-    --wizard-seat: var(--accent-pink);
-    --wizard-handle: var(--accent-yellow);
-    --wizard-wheel-hub: var(--bg-light);
-
-    --hotspot-bg: var(--bg-light);
-    --hotspot-border: var(--bg-dark);
-    --hotspot-active-bg: var(--accent-yellow);
-    --hotspot-active-glow: color-mix(in srgb, var(--accent-yellow) 35%, transparent);
-    --hotspot-selected-bg: var(--accent-greenblue);
-    --hotspot-active-selected-bg: var(--accent-pink);
-    --hotspot-focus: var(--accent-pink);
 
     /* ---------- buggy colours: the dot after each name in the "Kleur" filter ---------- */
     --buggy-colour-beige: #D8C3A0;

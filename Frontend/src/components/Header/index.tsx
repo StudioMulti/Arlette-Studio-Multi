@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type SyntheticEvent } from 'react';
-import { getBuggies, getFeatures } from '@/api';
-import type { Buggy, Feature } from '@/api/types';
+import { getBuggies } from '@/api';
+import type { Buggy } from '@/api/types';
 import { buildSuggestions, exactBuggy, type Suggestion } from '@/lib/search';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
@@ -18,18 +18,18 @@ export default function Header() {
     const isAdmin = useLocation().pathname.startsWith("/admin");
     const [query, setQuery] = useState("");
     const headerRef = useRef<HTMLElement>(null);
-    const [data, setData] = useState<{ buggies: Buggy[]; features: Feature[] } | null>(null);
+    const [data, setData] = useState<Buggy[] | null>(null);
     const [open, setOpen] = useState(false);
     const [active, setActive] = useState(-1);
     const listId = useId();
-    const suggestions = open && data ? buildSuggestions(query, data.buggies, data.features) : [];
+    const suggestions = open && data ? buildSuggestions(query, data) : [];
 
     // Load search data lazily, on first focus.
     function loadData() {
         if (data) return;
-        Promise.all([getBuggies(), getFeatures()])
-            .then(([buggies, features]) => setData({ buggies, features }))
-            .catch(() => setData({ buggies: [], features: [] }));
+        getBuggies()
+            .then(setData)
+            .catch(() => setData([]));
     }
 
     function go(s: Suggestion) {
@@ -75,7 +75,7 @@ export default function Header() {
         const q = query.trim();
         setOpen(false);
         // Exact ID, code or intake code: straight to the buggy.
-        const hit = data && exactBuggy(data.buggies, q);
+        const hit = data && exactBuggy(data, q);
         if (hit) {
             setQuery("");
             return navigate(`/buggy/${hit.id}`);

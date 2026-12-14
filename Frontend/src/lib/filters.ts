@@ -62,7 +62,7 @@ export const AGE_OPTIONS: FilterOption[] = [
 ];
 
 /** Array-valued filters FilterPanel toggles one value of. */
-export type ListFilterKey = "status" | "features" | "brands" | "colors" | "parts" | "types" | "children" | "ages";
+export type ListFilterKey = "status" | "brands" | "colors" | "parts" | "types" | "children" | "ages";
 
 // Filters the browser applies (BuggyFilters key -> URL param, valid values).
 const LOCAL_LISTS = {
@@ -110,11 +110,6 @@ export function parseFilters(params: URLSearchParams): BuggyFilters {
   );
   if (status.length) filters.status = status;
 
-  const features = (params.get("features")?.split(",") ?? [])
-    .map(Number)
-    .filter((id) => Number.isInteger(id) && id > 0);
-  if (features.length) filters.features = features;
-
   const zone = params.get("zone")?.trim();
   if (zone) filters.zone = zone;
 
@@ -150,7 +145,6 @@ export function countActiveFilters(
     : statuses.length;
   return (
     statusCount +
-    (filters.features?.length ?? 0) +
     (filters.zone ? 1 : 0) +
     (filters.isNew !== undefined ? 1 : 0) +
     LOCAL_KEYS.reduce((sum, key) => sum + (filters[key]?.length ?? 0), 0)
@@ -162,7 +156,6 @@ export function encodeFilters(filters: BuggyFilters): URLSearchParams {
   const params = new URLSearchParams();
   if (filters.q) params.set("q", filters.q);
   for (const status of filters.status ?? []) params.append("status", status);
-  if (filters.features?.length) params.set("features", filters.features.join(","));
   if (filters.zone) params.set("zone", filters.zone);
   if (filters.isNew !== undefined) params.set("isNew", String(filters.isNew));
   for (const key of LOCAL_KEYS) {

@@ -308,7 +308,7 @@
 }
 
 /* "Past met" inside Omschrijving */
-.features {
+.compatible {
   h3 {
     font-size: 1.1rem;
     font-weight: 600;
@@ -325,10 +325,10 @@
 
   li {
     padding: 0.3rem 0.7rem;
-    border: 2px solid var(--feature-tag);
+    border: 2px solid var(--compatible-tag);
     border-radius: 999px;
     font-size: 0.75rem;
-    color: var(--feature-tag);
+    color: var(--compatible-tag);
   }
 
   a {

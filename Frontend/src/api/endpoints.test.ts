@@ -10,15 +10,6 @@ import {
   updateBrand,
   updateBuggyTypeChecklist,
 } from "./buggies";
-import {
-  createFeature,
-  createFeatureCategory,
-  deleteFeature,
-  deleteFeatureCategory,
-  getFeatureCategories,
-  renameFeatureCategory,
-  updateFeature,
-} from "./features";
 
 // Pins url, method and body of each endpoint against the contract (client.test.ts covers the rest).
 const stubFetch = (status = 200, body: unknown = {}) => {
@@ -57,11 +48,6 @@ describe.each([
   ["createBuggyType with prefix", () => createBuggyType("Duobuggy", "DB"), "POST", "/api/buggy-types", { name: "Duobuggy", prefix: "DB" }],
   ["getBuggyTypes", () => getBuggyTypes(), "GET", "/api/buggy-types", undefined],
   ["updateBuggyTypeChecklist", () => updateBuggyTypeChecklist(2, { subtitle: "Duo", parts: ["Frame", "Rem"] }), "PUT", "/api/buggy-types/2/checklist", { subtitle: "Duo", parts: ["Frame", "Rem"] }],
-  ["getFeatureCategories", () => getFeatureCategories(), "GET", "/api/feature-categories", undefined],
-  ["createFeatureCategory", () => createFeatureCategory("wielen"), "POST", "/api/feature-categories", { name: "wielen" }],
-  ["renameFeatureCategory", () => renameFeatureCategory(5, "banden"), "PUT", "/api/feature-categories/5", { name: "banden" }],
-  ["createFeature", () => createFeature({ categoryId: 5, label: "Zand", info: "" }), "POST", "/api/features", { categoryId: 5, label: "Zand", info: "" }],
-  ["updateFeature", () => updateFeature(7, { categoryId: 5, label: "Zand" }), "PUT", "/api/features/7", { categoryId: 5, label: "Zand" }],
   ["getMailTemplates", () => getMailTemplates(), "GET", "/api/mail-templates", undefined],
   ["updateMailTemplate", () => updateMailTemplate("klaar_klant", { to: ["klant"], subject: "S", body: "B" }), "PUT", "/api/mail-templates/klaar_klant", { to: ["klant"], subject: "S", body: "B" }],
   ["resetMailTemplate", () => resetMailTemplate("klaar_klant"), "DELETE", "/api/mail-templates/klaar_klant", undefined],
@@ -76,8 +62,6 @@ describe.each([
 describe.each([
   ["deleteStaffAccount", () => deleteStaffAccount(3), "/api/admins/3"],
   ["deleteBuggyType", () => deleteBuggyType(2), "/api/buggy-types/2"],
-  ["deleteFeatureCategory", () => deleteFeatureCategory(5), "/api/feature-categories/5"],
-  ["deleteFeature", () => deleteFeature(7), "/api/features/7"],
 ] as const)("%s", (_name, call, path) => {
   it("sends DELETE and resolves undefined on 204", async () => {
     const mock = stubFetch(204);

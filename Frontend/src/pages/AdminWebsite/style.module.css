@@ -404,65 +404,6 @@
   }
 }
 
-/* "Kenmerken": one block per category */
-.category {
-  padding-bottom: 2rem;
-
-  h3 {
-    font-size: 1.3rem;
-    font-weight: 600;
-    text-transform: capitalize;
-  }
-}
-
-.categoryHead {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-bottom: 0.75rem;
-
-  button {
-    background: none;
-    border: none;
-    padding: 0;
-    color: inherit;
-    font: inherit;
-    font-size: 0.85rem;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-
-  button:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-}
-
-.brandList li.featureItem {
-  flex-wrap: wrap;
-
-  textarea {
-    flex: 1 1 100%;
-  }
-}
-
-.featureButtons {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.featureAdd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding-bottom: 1rem;
-
-  input {
-    flex: 1;
-    min-width: 12rem;
-    max-width: 320px;
-  }
-}
 
 /* Babytheken: three fields per entry, so one entry per row */
 .babytheekList {

@@ -52,7 +52,6 @@ The `@` import alias points to `src/`.
 |---|---|---|
 | `/login` | public | Login (admin or volunteer) |
 | `/catalogus` | logged in | Catalogue with filters |
-| `/noden`, `/noden/resultaat` | logged in | Needs wizard and matches |
 | `/buggy/:id` | logged in | Product page and rental request |
 | `/admin` | admin | Dashboard |
 | `/admin/website` | admin | Settings (buffer days, minimum price), website colours, brands |

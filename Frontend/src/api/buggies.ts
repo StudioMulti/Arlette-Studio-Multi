@@ -1,11 +1,10 @@
 import { api } from "./client";
-import type { Brand, Buggy, BuggyColor, BuggyInput, BuggyStatus, BuggyTypeEntry, FeatureId, InspectionInput } from "./types";
+import type { Brand, Buggy, BuggyColor, BuggyInput, BuggyStatus, BuggyTypeEntry, InspectionInput } from "./types";
 
 /** Query params of GET /api/buggies — all optional, combinable. */
 export interface BuggyFilters {
   q?: string;
   status?: BuggyStatus[];      // repeatable `status` param
-  features?: FeatureId[];      // sent comma separated
   zone?: string;
   all?: boolean;               // staff only: every status (admin buggy list)
   isNew?: boolean;
@@ -23,7 +22,6 @@ export function getBuggies(filters: BuggyFilters = {}): Promise<Buggy[]> {
   const params = new URLSearchParams();
   if (filters.q) params.set("q", filters.q);
   for (const status of filters.status ?? []) params.append("status", status);
-  if (filters.features?.length) params.set("features", filters.features.join(","));
   if (filters.zone) params.set("zone", filters.zone);
   if (filters.all) params.set("all", "true");
   if (filters.isNew !== undefined) params.set("isNew", String(filters.isNew));

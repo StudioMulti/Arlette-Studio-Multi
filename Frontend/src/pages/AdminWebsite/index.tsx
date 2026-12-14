@@ -24,7 +24,6 @@ import { useOnChange } from "@/hooks/useOnChange";
 import { DISCARD, useConfirm } from "@/hooks/useConfirm";
 import BrandManager from "./BrandManager";
 import TypeManager from "./TypeManager";
-import FeatureManager from "./FeatureManager";
 import BabytheekManager from "./BabytheekManager";
 import MailTemplateManager from "./MailTemplateManager";
 import s from "./style.module.css";
@@ -35,7 +34,7 @@ const formatDay = (iso: string): string => new Date(`${iso.slice(0, 10)}T00:00:0
 // plus where it shows up. Keep in sync with THEME_VAR_MAP (ThemeProvider) and css/consts/colours.css.
 const THEME_FIELDS: [keyof Theme, string, string][] = [
   ["background1", "Paginakleur", "De achtergrond van elke pagina, ook van invulvelden. Ook de tekstkleur in de voettekst."],
-  ["background2", "Donkere vlakken", "Donkere vlakken: het uitlegpaneel in de wizard \"Wat zijn uw noden?\", de lijnen naar de onderdelen van de buggy en de teller in het fotoalbum."],
+  ["background2", "Donkere vlakken", "Donkere vlakken, zoals de teller in het fotoalbum."],
   ["textOnBackground1", "Tekstkleur", "De gewone tekst op de pagina, iconen en de achtergrond van de voettekst."],
   ["textOnBackground2", "Tekst op donkere vlakken", "Tekst op de donkere vlakken (zie \"Donkere vlakken\")."],
   ["textOnButton", "Tekst op knoppen", "Tekst op knoppen en op de tellers (winkelwagen, actieve filters)."],
@@ -53,7 +52,6 @@ const SECTIONS: { id: string; label: string }[] = [
   { id: "kleuren", label: "Kleuren" },
   { id: "merken", label: "Merken" },
   { id: "types", label: "Types" },
-  { id: "kenmerken", label: "Kenmerken" },
   { id: "babytheken", label: "Babytheken" },
   { id: "emails", label: "E-mails" },
 ];
@@ -86,7 +84,7 @@ function useActiveSection(ids: string[]): string {
   return active;
 }
 
-/** "Overzicht website": instellingen, 7 kleuren, merken, types, kenmerken, babytheken, e-mails. Side menu jumps to each. */
+/** "Overzicht website": instellingen, 7 kleuren, merken, types, babytheken, e-mails. Side menu jumps to each. */
 export default function AdminWebsite() {
   const active = useActiveSection(SECTION_IDS);
   const navigate = useNavigate();
@@ -350,7 +348,6 @@ export default function AdminWebsite() {
 
         <div className={s.block} id="merken"><BrandManager /></div>
         <div className={s.block} id="types"><TypeManager /></div>
-        <div className={s.block} id="kenmerken"><FeatureManager /></div>
         <div className={s.block} id="babytheken"><BabytheekManager /></div>
         <div className={s.block} id="emails"><MailTemplateManager /></div>
         </div>

@@ -8,7 +8,7 @@ export interface UseBuggyFiltersResult {
   filters: BuggyFilters;
   /** Merge a partial update into the URL state. */
   setFilters: (update: Partial<BuggyFilters>) => void;
-  /** Toggle one value inside an array-valued filter (status, features, brands, ...). */
+  /** Toggle one value inside an array-valued filter (status, brands, ...). */
   toggleValue: (key: ListFilterKey, value: string | number) => void;
   /** Clear all filters. */
   resetFilters: () => void;
@@ -54,8 +54,7 @@ export function useBuggyFilters(persistKey?: string): UseBuggyFiltersResult {
       setSearchParams(
         (prev) => {
           const next = parseFilters(prev);
-          // features holds numbers, every other list strings.
-          const v = key === "features" ? Number(value) : String(value);
+          const v = String(value);
           const current = (next[key] ?? []) as (string | number)[];
           const updated = current.includes(v) ? current.filter((c) => c !== v) : [...current, v];
           return encodeFilters({ ...next, [key]: updated.length ? updated : undefined });

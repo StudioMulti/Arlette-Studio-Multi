@@ -16,8 +16,6 @@ import {
 } from "@/lib/filters";
 import {colorLabels, colorSwatches, publicStatusLabels, statusLabels} from "@/lib/labels";
 // "Meer filters" is switched off for now (see below).
-// import { getFeatures } from "@/api";
-// import FeatureCheckbox from "@/components/FeatureCheckbox";
 import SidebarFilter from "@/components/SidebarFilter";
 import { compareNl } from "@/lib/list";
 import s from "./style.module.css";
@@ -68,7 +66,6 @@ export default function FilterPanel({
     const bodyId = useId();
     const [open, setOpen] = useState(false);
     const {data: brands} = useApi(getBrands, []);
-    // const { data: features } = useApi(getFeatures, []);
 
     const statuses = STATUSES[role];
     const labels = showRepairDetail ? statusLabels : publicStatusLabels;
@@ -100,7 +97,7 @@ export default function FilterPanel({
     /** A section of checkboxes whose values are option ids. */
     const listSection = (
         title: string,
-        key: Exclude<ListFilterKey, "status" | "features">,
+        key: Exclude<ListFilterKey, "status">,
         options: (FilterOption & { swatch?: string })[],
     ) => {
         const selected = filters[key] ?? [];
@@ -208,22 +205,6 @@ export default function FilterPanel({
                 )}
 
 
-                {/* "Meer filters": switched off for now.
-        <details className={s.more}>
-          <summary>Meer filters</summary>
-
-          <fieldset className={s.group} aria-label="Kenmerken">
-            {features?.map((feature) => (
-              <FeatureCheckbox
-                key={feature.id}
-                label={feature.label}
-                checked={(filters.features ?? []).includes(feature.id)}
-                onChange={() => onToggleValue("features", feature.id)}
-              />
-            ))}
-          </fieldset>
-        </details>
-        */}
             </div>
         </form>
     );

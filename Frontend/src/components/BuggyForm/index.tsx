@@ -8,7 +8,6 @@ import {
   deleteBuggyImage,
   getBrands,
   getBuggyTypes,
-  getFeatures,
   getSettings,
   updateBuggy,
   uploadBuggyImage,
@@ -18,13 +17,11 @@ import type {
   BuggyColor,
   BuggyInput,
   BuggyStatus,
-  FeatureId,
   SeatType,
 } from "@/api/types";
 import BackButton from "@/components/BackButton";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import Container from "@/components/Container";
-import FeatureCheckbox from "@/components/FeatureCheckbox";
 import FormField from "@/components/FormField";
 import { PhotoPlaceholder } from "@/components/Icons";
 import Modal from "@/components/Modal";
@@ -67,7 +64,6 @@ const EMPTY_INPUT: BuggyInput = {
   zone: "",
   maxWeightKg: 15,
   maxRentalMonths: 12,
-  features: [],
   compatibleWith: [],
   pricePerDay: 0,
   description: "",
@@ -112,7 +108,6 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   );
   const { data: brandList } = useApi(getBrands, []);
   const { data: typeList } = useApi(getBuggyTypes, []);
-  const { data: featureList } = useApi(getFeatures, []);
   const { data: settings } = useApi(getSettings, []);
   const [addedBrands, setAddedBrands] = useState<string[]>([]);
   const [newBrand, setNewBrand] = useState("");
@@ -140,15 +135,6 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   const set = (update: Partial<BuggyInput>): void => {
     setInput((prev) => ({ ...prev, ...update }));
     setSaved(false);
-  };
-
-  // Sorted ids, like the backend returns them, so saving an unchanged form is not "dirty".
-  const toggleFeature = (id: FeatureId, checked: boolean): void => {
-    set({
-      features: checked
-        ? [...input.features, id].sort((a, b) => a - b)
-        : input.features.filter((other) => other !== id),
-    });
   };
 
   const toggleCompatible = (id: number, checked: boolean): void => {
@@ -333,22 +319,6 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
                 onChange={(e) => set({ pricePerDay: Number(e.target.value) })}
               />
             )}
-            <fieldset className={s.section}>
-              <legend>Kenmerken buggy</legend>
-              {featureList?.length === 0 && <p className={s.albumNote}>Nog geen kenmerken. Een admin voegt ze toe bij &ldquo;Overzicht website&rdquo;.</p>}
-              <div className={s.pills}>
-                {(featureList ?? []).map((feature) => (
-                  <FeatureCheckbox
-                    key={feature.id}
-                    chip
-                    label={feature.label}
-                    checked={input.features.includes(feature.id)}
-                    onChange={(checked) => toggleFeature(feature.id, checked)}
-                  />
-                ))}
-              </div>
-              <ErrorText className={s.fieldError}>{fieldErrors.features}</ErrorText>
-            </fieldset>
           </div>
 
           <div className={s.column}>

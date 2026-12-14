@@ -240,7 +240,7 @@
   }
 }
 
-/* Feature chips: pink outline, filled when ticked */
+/* Toggle chips: pink outline, filled when ticked */
 .pills {
   display: flex;
   flex-wrap: wrap;
