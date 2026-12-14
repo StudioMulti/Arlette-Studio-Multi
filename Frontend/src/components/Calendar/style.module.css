@@ -121,9 +121,9 @@
   background-color: var(--calendar-range-bg);
 }
 
-/* The band starts halfway the dot */
+/* The band starts with a round cap around the dot */
 .rangeStart {
-  background: linear-gradient(to right, transparent 50%, var(--calendar-range-bg) 50%);
+  border-radius: 50% 0 0 50%;
 }
 
 .selected .num {
