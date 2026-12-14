@@ -77,7 +77,6 @@ export default function Calendar({ value, onChange, minDate, maxDate, rangeEnd, 
             (outside || day.disabled) && s.outside,
             day.buffer && s.buffer,
             day.inRange && s.range,
-            day.rangeStart && s.rangeStart,
             day.selected && s.selected,
           ].filter(Boolean).join(" ");
 

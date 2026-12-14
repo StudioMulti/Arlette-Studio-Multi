@@ -121,11 +121,6 @@
   background-color: var(--calendar-range-bg);
 }
 
-/* The band starts with a round cap around the dot */
-.rangeStart {
-  border-radius: 50% 0 0 50%;
-}
-
 .selected .num {
   background-color: var(--calendar-selected-bg);
   color: var(--calendar-selected-txt);
