@@ -35,18 +35,52 @@
   background-color: var(--dashboard-card-bg);
 }
 
-/* rental tabs: the header search pill, lower */
+/* rental tabs: the search pill, dark border; a pink cross clears it */
 .search {
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
   width: 100%;
   max-width: 690px;
   margin-bottom: 1.25rem;
-  padding: 0.55rem 1.2rem;
-  border: none;
+  padding: 0 0.4rem 0 1.2rem;
+  border: 2px solid var(--txt-dark);
   border-radius: 999px;
   background-color: var(--search-bg);
-  font: inherit;
-  font-size: 1rem;
+
+  &:focus-within {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0;
+    border: none;
+    background: transparent;
+    color: var(--txt-dark);
+    font: inherit;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  /* our own cross instead of the browser's (blue in Chrome, absent in Firefox) */
+  input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+.clear {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-pink);
+  cursor: pointer;
 }
 
 .message {

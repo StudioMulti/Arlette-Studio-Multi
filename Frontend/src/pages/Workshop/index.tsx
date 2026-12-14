@@ -20,12 +20,13 @@ import {useAuth} from "@/context/AuthContext";
 import {useApi} from "@/hooks/useApi";
 import { useConfirm } from "@/hooks/useConfirm";
 import {errorMessage} from "@/lib/errors";
-import {deletedOn, SCRAPPED_RETENTION_DAYS} from "@/lib/labels";
+import {deletedOn, SCRAPPED_RETENTION_DAYS, statusLabels} from "@/lib/labels";
 import { formatPhone, todayIso } from "@/lib/format";
 import {matchesRental} from "./search";
 import s from "./style.module.css";
 
-type TabId = "intake" | "reservaties" | "ophalen" | "uitgeleend" | "inspectie" | "onderhoud" | "buitengebruik" | "afgeschreven";
+type TabId = "intake" | "reservaties" | "ophalen" | "uitgeleend" | "inspectie" | "onderhoud" | "buitengebruik" | "afgeschreven"
+    | "beschikbaar" | "omloop";
 
 interface Tab {
     id: TabId;
@@ -34,6 +35,10 @@ interface Tab {
     buggies?: BuggyStatus[];    // buggy tabs: buggies in these statuses
     adminOnly?: boolean;
 }
+
+const IN_CIRCULATION: BuggyStatus[] = [
+    "intake", "beschikbaar", "gereserveerd", "uitgeleend", "te_inspecteren", "te_herstellen", "in_reparatie",
+];
 
 // The order a buggy goes through: (intake when new), prep, pickup, with the family, inspection, maintenance, (scrap)
 const TABS: Tab[] = [
@@ -45,6 +50,9 @@ const TABS: Tab[] = [
     {id: "onderhoud", label: "Onderhoud", buggies: ["te_herstellen", "in_reparatie"]},
     {id: "buitengebruik", label: "Buiten gebruik", buggies: ["af_te_schrijven"]},
     {id: "afgeschreven", label: "Afgeschreven", buggies: ["afgeschreven"], adminOnly: true},
+    // Overviews, no work: what can go out now, and every buggy still in use (not buiten gebruik or afgeschreven)
+    {id: "beschikbaar", label: "Beschikbaar", buggies: ["beschikbaar"]},
+    {id: "omloop", label: "In omloop", buggies: IN_CIRCULATION},
 ];
 
 // Opened when the url names no tab: the daily work, not the intake in front of it
@@ -153,14 +161,22 @@ export default function Workshop() {
                 </div>
 
                 {tab.rental && (
-                    <input
-                        className={s.search}
-                        type="search"
-                        aria-label="Reservaties opzoeken"
-                        placeholder="Zoek op babytheek, gemeente, naam, buggy of code"
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                    />
+                    <div className={s.search}>
+                        <input
+                            type="search"
+                            aria-label="Reservaties opzoeken"
+                            placeholder="Zoek op babytheek, gemeente, naam, buggy of code"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                        {search && (
+                            <button type="button" className={s.clear} aria-label="Zoekveld leegmaken" onClick={() => setSearch("")}>
+                                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                                    <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+                                </svg>
+                            </button>
+                        )}
+                    </div>
                 )}
 
                 <section className={s.panel} id="werkplaats-panel" role="tabpanel" aria-labelledby={`werkplaats-tab-${tab.id}`}>
@@ -257,6 +273,12 @@ export default function Workshop() {
                                     )}
                                 </BuggyTableRow>
                             )}
+                        </BuggyTable>
+                    )}
+                    {(tab.id === "beschikbaar" || tab.id === "omloop") && buggies.data && (
+                        <BuggyTable buggies={buggiesIn(tab.buggies ?? [])} detail="Status"
+                                    empty={tab.id === "beschikbaar" ? "Geen beschikbare buggy’s." : "Geen buggy’s in omloop."}>
+                            {(b) => <BuggyTableRow key={b.id} buggy={b} detail={statusLabels[b.status]}>{null}</BuggyTableRow>}
                         </BuggyTable>
                     )}
                     {tab.id === "afgeschreven" && buggies.data && (

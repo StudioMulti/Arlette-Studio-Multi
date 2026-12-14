@@ -399,12 +399,12 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 **Werkplaats**
 - [x] Intake tab (image 26, 599:15531): unclear how buggies get here ("Intake is enkel na donatie?"). Explain it in the empty state / subtitle, or link to "Nieuwe buggy toevoegen". Done in the empty state; **designer:** a permanent line above the tab content needs a mockup.
 - [x] Buggy link in a werkplaats row (image 27/28, 599:15539): opening the buggy and pressing "Terug" must return to the werkplaats (same tab), not elsewhere.
-- [ ] Search bar (image 29, 600:15541): rounded and pink like the other inputs; text colour must be the regular font black (`#2F3130`?).
+- [x] Search bar (image 29, 600:15541): border in the dark colour (#2F3130), text too; the clear cross is our own, pink (was the browser's blue one).
 - [x] Uitgeleend tab (image 30, 600:15545): mark a rental "Te laat" when today is past its end date. Already built ("Te laat terug", from `endDate`); the screenshot's rentals weren't late yet.
 - [x] Onderhoud tab (image 31, 600:15548): when only "Kuisen" is to do, it still shows "Te herstellen" under it. Drop that line.
 - [x] "Buiten gebruik stellen" dialog (image 32, 600:15551): fine for a technieker (propose). For an admin it should be the direct "Buiten gebruik" action, not a proposal. Done: the admin's button says "Buiten gebruik stellen" instead of "Voorstellen"; the buggy lands in Buiten gebruik as before.
 - [x] 🔗 Buiten gebruik tab (image 33, 600:15554): "Houden, terug naar onderhoud" is wrong when the buggy came from inspectie. Label it after where it goes back to.
-- [ ] Onderhoud tab (image 34, 600:15557): option to see how many buggies are in circulation / beschikbaar.
+- [x] Onderhoud tab (image 34, 600:15557): option to see how many buggies are in circulation / beschikbaar. Two werkplaats tabs: "Beschikbaar" and "In omloop" (every status but buiten gebruik/afgeschreven).
 - [ ] **Open question (Kiara asks @J G):** search bar on the Onderhoud tab too? (image 35, 600:15560)
 
 **Overzicht accounts (image 36–37, 600:15563 / 600:15566)**
