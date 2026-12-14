@@ -60,9 +60,9 @@
   flex-shrink: 0;
 }
 
-/* Pencil keeps the Figma teal */
+/* Pink pencil */
 .edit {
-  color: var(--icon-button-edit-txt, #8cc7b8);
+  color: var(--accent-pink);
 }
 
 @media (max-width: 600px) {
