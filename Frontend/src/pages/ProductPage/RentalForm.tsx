@@ -8,12 +8,19 @@ import type { RentalForm } from "./useRentalForm";
 import s from "./style.module.css";
 
 /** "Huurperiode": duration, pickup calendar, buffer notice and the two add buttons. */
-export function PeriodPanel({ form, bufferDays }: { form: RentalForm; bufferDays: number }) {
+export function PeriodPanel({
+  form,
+  bufferDays,
+}: {
+  form: RentalForm;
+  bufferDays: number;
+}) {
   const monthsId = useId();
   const monthsErrorId = useId();
   const pickupId = useId();
   const [calendarOpen, setCalendarOpen] = useState(false);
-  const { startDate, months, monthOptions, minDate, maxDate, errors, added } = form;
+  const { startDate, months, monthOptions, minDate, maxDate, errors, added } =
+    form;
   const endDate = startDate ? addMonths(startDate, months) : "";
 
   function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
@@ -32,13 +39,18 @@ export function PeriodPanel({ form, bufferDays }: { form: RentalForm; bufferDays
           value={months}
           aria-invalid={!!errors.months || undefined}
           aria-describedby={errors.months ? monthsErrorId : undefined}
-          onChange={(e) => form.setMonths(Number(e.target.value))}>
+          onChange={(e) => form.setMonths(Number(e.target.value))}
+        >
           {monthOptions.map((n) => (
-            <option key={n} value={n}>{formatMonths(n)}</option>
+            <option key={n} value={n}>
+              {formatMonths(n)}
+            </option>
           ))}
         </select>
       </div>
-      <ErrorText className={s.formError} id={monthsErrorId}>{errors.months}</ErrorText>
+      <ErrorText className={s.formError} id={monthsErrorId}>
+        {errors.months}
+      </ErrorText>
 
       <div className={s.pickup}>
         <label htmlFor={pickupId}>Ophaaldatum:</label>
@@ -47,29 +59,40 @@ export function PeriodPanel({ form, bufferDays }: { form: RentalForm; bufferDays
           type="button"
           className={s.dateField}
           aria-expanded={calendarOpen}
-          onClick={() => setCalendarOpen((open) => !open)}>
+          onClick={() => setCalendarOpen((open) => !open)}
+        >
           {startDate ? formatDateNl(startDate) : "Kies een datum"}
         </button>
         {calendarOpen && (
-          <Calendar
-            value={startDate}
-            onChange={(iso) => { form.setStartDate(iso); setCalendarOpen(false); }}
-            minDate={minDate}
-            maxDate={maxDate}
-            rangeEnd={endDate}
-          />
+          <div className={s.calendarPopup}>
+            <Calendar
+              value={startDate}
+              onChange={(iso) => {
+                form.setStartDate(iso);
+                setCalendarOpen(false);
+              }}
+              minDate={minDate}
+              maxDate={maxDate}
+              rangeEnd={endDate}
+            />
+          </div>
         )}
       </div>
       <ErrorText className={s.formError}>{errors.startDate}</ErrorText>
 
       <p className={s.notice} role="note">
-        <strong>Opgelet:</strong> U kunt alleen een startdatum kiezen die {bufferDays}{" "}
-        {bufferDays === 1 ? "dag" : "dagen"} vanaf vandaag ligt. Deze marge zorgt ervoor dat alles soepel verloopt.
+        <strong>Opgelet:</strong> U kunt alleen een startdatum kiezen die{" "}
+        {bufferDays} {bufferDays === 1 ? "dag" : "dagen"} vanaf vandaag ligt.
+        Deze marge zorgt ervoor dat alles soepel verloopt.
       </p>
 
       <div className={s.actions}>
         {/* Primary: add and keep browsing. Secondary: straight to the cart. */}
-        <button className={`btn ${s.action}`} type="button" onClick={() => form.addToCart(false)}>
+        <button
+          className={`btn ${s.action}`}
+          type="button"
+          onClick={() => form.addToCart(false)}
+        >
           {form.inCart ? "Bijwerken in mijn lijst" : "Toevoegen aan mijn lijst"}
         </button>
         <button className={`btn btnOutline ${s.action}`} type="submit">
@@ -80,7 +103,8 @@ export function PeriodPanel({ form, bufferDays }: { form: RentalForm; bufferDays
       <div className={s.addedRegion} role="status">
         {added && (
           <p className={s.added}>
-            Toegevoegd aan uw winkelwagen. <Link to="/winkelwagen">Bekijk winkelwagen</Link>
+            Toegevoegd aan uw winkelwagen.{" "}
+            <Link to="/winkelwagen">Bekijk winkelwagen</Link>
           </p>
         )}
       </div>
