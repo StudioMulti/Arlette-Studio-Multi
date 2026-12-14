@@ -29,11 +29,15 @@ await db.run(`
 await db.run(`
   INSERT INTO users (role, first_name, last_name, code) VALUES ('vrijwilliger', 'Jan', 'Allen', '075647')
 `);
+// Every new volunteer needs a babytheek
+const { id: BABYTHEEK_ID } = await db.run(
+  "INSERT INTO babytheken (name, email, address) VALUES ('Babytheek Test', 'test@babytheek.example', '')",
+);
 
 // MySQL pool keeps the process alive
 after(() => db.close());
 
-export { app, db };
+export { app, db, BABYTHEEK_ID };
 
 /**
  * Creates a buggy and passes its intake inspection with nothing to do, so it is beschikbaar.

@@ -19,16 +19,9 @@ async function validateInput(body) {
   await validate(body, {
     firstName: (v) => !isNonEmptyString(v) && 'Naam is verplicht',
     lastName: (v) => !isNonEmptyString(v) && 'Achternaam is verplicht',
-    code: (v) => v !== undefined && !(typeof v === 'string' && /^\d{6}$/.test(v)) && 'Code moet 6 cijfers zijn',
     municipality: (v) => v !== undefined && typeof v !== 'string' && 'Gemeente moet tekst zijn',
-    babytheekId: async (v) => v !== undefined && v !== null &&
-      !(Number.isInteger(v) && (await findBabytheek(v))) && 'Kies een bestaande babytheek',
+    babytheekId: async (v) => !(Number.isInteger(v) && (await findBabytheek(v))) && 'Kies een babytheek',
   });
-}
-
-async function assertCodeFree(code, exceptId) {
-  const taken = await db.get('SELECT id FROM users WHERE code = ? AND id != ?', code, exceptId ?? 0);
-  if (taken) throw new ApiError('CONFLICT', 'Deze code is al in gebruik');
 }
 
 export async function list(req, res) {
@@ -38,9 +31,9 @@ export async function list(req, res) {
 
 export async function create(req, res) {
   await validateInput(req.body);
-  const { firstName, lastName, municipality = '', babytheekId = null } = req.body;
-  const code = req.body.code ?? (await uniqueCode(db, 'users', 'code', 6));
-  await assertCodeFree(code);
+  // The login code is always generated, never chosen: one format for everyone
+  const { firstName, lastName, municipality = '', babytheekId } = req.body;
+  const code = await uniqueCode(db, 'users', 'code', 6);
 
   const { id } = await db.run(`
     INSERT INTO users (role, first_name, last_name, code, municipality, babytheek_id) VALUES ('vrijwilliger', ?, ?, ?, ?, ?)
@@ -51,13 +44,10 @@ export async function create(req, res) {
 export async function update(req, res) {
   const current = await findOrFail(req.params.id);
   await validateInput(req.body);
-  const code = req.body.code ?? current.code;
   const municipality = req.body.municipality ?? current.municipality;
-  const babytheekId = req.body.babytheekId === undefined ? current.babytheek_id : req.body.babytheekId;
-  await assertCodeFree(code, current.id);
 
-  await db.run('UPDATE users SET first_name = ?, last_name = ?, code = ?, municipality = ?, babytheek_id = ? WHERE id = ?',
-    req.body.firstName.trim(), req.body.lastName.trim(), code, municipality.trim(), babytheekId, current.id);
+  await db.run('UPDATE users SET first_name = ?, last_name = ?, municipality = ?, babytheek_id = ? WHERE id = ?',
+    req.body.firstName.trim(), req.body.lastName.trim(), municipality.trim(), req.body.babytheekId, current.id);
   res.json(serializeVolunteer(await find(current.id)));
 }
 

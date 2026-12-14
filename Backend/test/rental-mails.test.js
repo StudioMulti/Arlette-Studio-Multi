@@ -57,7 +57,7 @@ test('babytheken CRUD is admin only and validates the email', async () => {
 
   const temp = await admin.post('/api/babytheken').send({ name: 'Weg', email: 'weg@bt.be' });
   assert.equal((await admin.delete(`/api/babytheken/${temp.body.id}`)).status, 204);
-  assert.deepEqual((await admin.get('/api/babytheken')).body.map((b) => b.name), ['Babytheek A']);
+  assert.deepEqual((await admin.get('/api/babytheken')).body.map((b) => b.name), ['Babytheek A', 'Babytheek Test']);
 
   const { id } = await db.get("SELECT id FROM users WHERE code = '075647'");
   const v = await admin.put(`/api/volunteers/${id}`).send({ firstName: 'Jan', lastName: 'Allen', babytheekId });

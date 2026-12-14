@@ -112,7 +112,7 @@ interface Volunteer {
   municipality: string;       // "Gemeente", "" = not filled in
   photo: string | null;       // absolute-path URL, e.g. "/api/uploads/abc.jpg"
 }
-type VolunteerInput = { firstName: string; lastName: string; code?: string; municipality?: string }; // code omitted => backend generates
+type VolunteerInput = { firstName: string; lastName: string; municipality?: string; babytheekId: number }; // code is always generated; babytheekId required
 
 type AdminInput = { role?: StaffRole; firstName: string; lastName: string; email: string; password: string }; // password 8+ chars; role defaults to admin
 type StaffAccountInput = { role: StaffRole; firstName: string; lastName: string; email: string; password?: string }; // PUT: password left out = unchanged
@@ -427,8 +427,8 @@ Backend halves of the 🔗 items in "5. Feedback web 12/12" in `Frontend/TASKS.m
 - [ ] **Model required**: `validateInput` rejects an empty `model` (`fields.model`). Existing buggies without a model need one (list them, or a migration placeholder). Update the contract (`model` no longer `""`) in both files.
 - [x] **Reject a scrap proposal → previous status** (`25-status-before-scrap`, MySQL `13-status-before-scrap`; `Buggy.statusBeforeScrap`): `DELETE /api/buggies/:id/scrap-proposal` always goes back to `te_herstellen`. Store the status before the proposal (e.g. `status_before_scrap`) and return to it (intake / te_inspecteren / te_herstellen / in_reparatie). Update the contract row.
 - [ ] **Admin scraps directly**: allow an admin to go straight to `afgeschreven`/buiten gebruik without a proposal (e.g. `POST /api/buggies/:id/scrap` from the same statuses as a proposal, with `scrapReason`). Agree with frontend.
-- [ ] **Volunteer code always generated**: `VolunteerInput.code` is ignored/rejected; the backend always generates it. Update the contract.
-- [ ] **Babytheek required for a volunteer**: no "Geen"; validate `babytheekId` on create/update. Check why the dropdown was empty (no babytheken seeded on the server?).
+- [x] **Volunteer code always generated**: `VolunteerInput.code` is ignored/rejected; the backend always generates it. Update the contract.
+- [x] **Babytheek required for a volunteer**: no "Geen"; validate `babytheekId` on create/update. Check why the dropdown was empty (no babytheken seeded on the server?).
 - [ ] **Type afkorting optional**: `POST`/`PUT /api/buggy-types` accept an optional `prefix` (2 letters, unique), derived from the name when left out. Update the contract.
 - [ ] **Remove kenmerken**: features are dropped from the site. The needs wizard is now just an extension of the catalogue filters (`GET /api/buggies` query params), so `POST /api/match` goes too. Remove `features` from `Buggy`/`BuggyInput`, the `/api/features` and `/api/feature-categories` endpoints and the tables (migration).
 - [ ] Optional: `overdue` flag on `StaffRental` (endDate < today, not returned), if the frontend shouldn't compute "Te laat" itself.

@@ -4,14 +4,14 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import bcrypt from 'bcrypt';
 import request from 'supertest';
-import { app, db } from './setup.js';
+import { app, db, BABYTHEEK_ID } from './setup.js';
 
 // Logged in once and shared: /api/login allows 10 attempts per IP
 const admin = request.agent(app);
 const volunteer = request.agent(app);
 
 const countUsers = async () => (await db.get('SELECT COUNT(*) AS n FROM users')).n;
-const create = (body, agent = admin) => agent.post('/api/volunteers').send(body);
+const create = (body, agent = admin) => agent.post('/api/volunteers').send({ babytheekId: BABYTHEEK_ID, ...body });
 
 before(async () => {
   const a = await admin.post('/api/login').send({ role: 'admin', email: 'gwen@example.com', password: 'secret' });
@@ -42,20 +42,20 @@ describe('admin creates a vrijwilliger account', () => {
     });
   });
 
-  test('with a code: it stays a string with leading zeros', async () => {
-    const res = await create({ firstName: 'Nora', lastName: 'Claes', code: '000042' });
+  test('a code in the request is ignored: it is always generated', async () => {
+    const res = await create({ firstName: 'Nora', lastName: 'Claes', code: '075647' });
     assert.equal(res.status, 201);
-    assert.equal(res.body.code, '000042');
+    assert.match(res.body.code, /^\d{6}$/);
+    assert.notEqual(res.body.code, '075647');
   });
 
   const invalid = [
-    ['empty body', {}, ['firstName', 'lastName']],
+    ['empty body', { babytheekId: undefined }, ['babytheekId', 'firstName', 'lastName']],
+    ['no babytheek', { firstName: 'Jan', lastName: 'Allen', babytheekId: null }, ['babytheekId']],
+    ['unknown babytheek', { firstName: 'Jan', lastName: 'Allen', babytheekId: 9999 }, ['babytheekId']],
     ['blank first name', { firstName: '  ', lastName: 'Allen' }, ['firstName']],
     ['missing last name', { firstName: 'Jan' }, ['lastName']],
-    ['short code', { firstName: 'Jan', lastName: 'Allen', code: '123' }, ['code']],
-    ['non-digit code', { firstName: 'Jan', lastName: 'Allen', code: '12a456' }, ['code']],
     ['non-text municipality', { firstName: 'Jan', lastName: 'Allen', municipality: 5 }, ['municipality']],
-    ['numeric code', { firstName: 'Jan', lastName: 'Allen', code: 123456 }, ['code']],
   ];
   for (const [label, body, fields] of invalid) {
     test(`rejects ${label}`, async () => {
@@ -67,14 +67,6 @@ describe('admin creates a vrijwilliger account', () => {
       assert.equal((await countUsers()), total);
     });
   }
-
-  test('rejects a code that is already in use', async () => {
-    const total = (await countUsers());
-    const res = await create({ firstName: 'Piet', lastName: 'Maes', code: '075647' });
-    assert.equal(res.status, 409);
-    assert.equal(res.body.error.code, 'CONFLICT');
-    assert.equal((await countUsers()), total);
-  });
 
   test('only admins may create accounts', async () => {
     const total = (await countUsers());
@@ -106,17 +98,17 @@ describe('vrijwilliger profile', () => {
   test('municipality is trimmed, kept when omitted, and can be changed or cleared', async () => {
     const { body } = await create({ firstName: 'Lot', lastName: 'Wouters', municipality: ' Molenbeek ' });
     assert.equal(body.municipality, 'Molenbeek');
-    const put = (extra) => admin.put(`/api/volunteers/${body.id}`).send({ firstName: 'Lot', lastName: 'Wouters', ...extra });
+    const put = (extra) => admin.put(`/api/volunteers/${body.id}`).send({ firstName: 'Lot', lastName: 'Wouters', babytheekId: BABYTHEEK_ID, ...extra });
     assert.equal((await put({})).body.municipality, 'Molenbeek');
     assert.equal((await put({ municipality: 'Jette' })).body.municipality, 'Jette');
     assert.equal((await put({ municipality: '' })).body.municipality, '');
   });
 
   test('photo is visible to admin and owner only; buggy images to all users', async () => {
-    const { body } = await create({ firstName: 'Pia', lastName: 'Privé', code: '314159' });
+    const { body } = await create({ firstName: 'Pia', lastName: 'Privé' });
     const url = (await upload(body.id)).body.photo;
     const owner = request.agent(app);
-    await owner.post('/api/login').send({ role: 'vrijwilliger', code: '314159' });
+    await owner.post('/api/login').send({ role: 'vrijwilliger', code: body.code });
     assert.equal((await request(app).get(url)).status, 401);
     assert.equal((await volunteer.get(url)).status, 403);
     assert.equal((await owner.get(url)).status, 200);

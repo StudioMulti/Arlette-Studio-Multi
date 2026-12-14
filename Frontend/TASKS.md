@@ -112,7 +112,7 @@ interface Volunteer {
   municipality: string;       // "Gemeente", "" = not filled in
   photo: string | null;       // absolute-path URL, e.g. "/api/uploads/abc.jpg"
 }
-type VolunteerInput = { firstName: string; lastName: string; code?: string; municipality?: string }; // code omitted => backend generates
+type VolunteerInput = { firstName: string; lastName: string; municipality?: string; babytheekId: number }; // code is always generated; babytheekId required
 
 type AdminInput = { role?: StaffRole; firstName: string; lastName: string; email: string; password: string }; // password 8+ chars; role defaults to admin
 type StaffAccountInput = { role: StaffRole; firstName: string; lastName: string; email: string; password?: string }; // PUT: password left out = unchanged
@@ -410,8 +410,8 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 **Overzicht accounts (image 36–37, 600:15563 / 600:15566)**
 - [x] Filter tabs (copy only): "Technieker" → "Medewerker", "Vrijwilliger" → "Babytheek".
 - [x] Account dialog, "Soort account" (copy only): "Technieker" → "Medewerker".
-- [ ] 🔗 Hide the "Code" field: the code is always generated, for consistency.
-- [ ] 🔗 Babytheek dropdown only shows "Geen": every babytheek must be listed and selectable, and managing them stays under Overzicht Website → Babytheken.
+- [x] 🔗 Hide the "Code" field: the code is always generated, for consistency.
+- [x] 🔗 Babytheek dropdown only shows "Geen": every babytheek must be listed and selectable, and managing them stays under Overzicht Website → Babytheken. Done: required, "Geen" removed; with no babytheken the dialog links to that section (the empty list on the live site means none were added there yet).
 
 **Overzicht website (image 38–44)**
 - [ ] Side menu (image 38, 600:15569): remove the indent, line it up with "Instellingen".
@@ -446,7 +446,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 ### Open issues (accounts)
 - [ ] **Designer:** the Admin account form has no Figma frame; it reuses the vrijwilliger dialog.
 - [ ] **Designer:** the edit frame (208:15153) says "Account Toevoegen"; the app says "Opslaan".
-- [ ] **Decide:** Gemeente is optional, because existing accounts have none.
+- [ ] **Decide:** Gemeente is optional, because existing accounts have none. (Existing volunteers without a babytheek must get one on their next edit.)
 - [x] Admins and techniekers can be edited and deleted (`PUT`/`DELETE /api/admins/:id`).
 - [ ] No component tests: a failed photo upload in `AccountForm` is untested.
 - [x] `npm run build` failed when npm's script shell is PowerShell 5 (`&&`). Fixed: `prebuild` runs `tsc -b`, `build` runs `vite build`.
