@@ -23,6 +23,21 @@ function BuggyGrid({ buggies }: { buggies: Buggy[] }) {
     );
 }
 
+/** Yellow band over the plain catalogue: the way into the wizard. */
+function BybInvite() {
+    return (
+        <div className={s.bybBanner}>
+            <Container className={`${s.bybInner} ${s.bybInvite}`}>
+                <img className={s.bybLogo} src="/assets/byb/buggytheek-logo.svg" alt="Buggy Theek" />
+                <div className={s.bybText}>
+                    <h2>Hulp nodig bij het kiezen?</h2>
+                    <Link className="btn" to={BYB_PATH}>Bouw jouw buggy</Link>
+                </div>
+            </Container>
+        </div>
+    );
+}
+
 /** Yellow band over the catalogue after the wizard: the chosen types and age. */
 function BybBanner({ filters }: { filters: BuggyFilters }) {
     const chosen = [
@@ -75,7 +90,7 @@ export default function Catalog() {
     // The page's <main> comes from AppShell (App.tsx)
     return (
             <>
-                {filters.byb && <BybBanner filters={filters} />}
+                {filters.byb ? <BybBanner filters={filters} /> : <BybInvite />}
                 <Container>
                     <h1 className="visuallyHidden">Catalogus</h1>
                     <div className={s.layout}>
@@ -109,11 +124,6 @@ export default function Catalog() {
                                     <h2 className={`${s.sectionTitle} ${s.seeAlso}`}>Bekijk ook</h2>
                                     <BuggyGrid buggies={seeAlso} />
                                 </>
-                            )}
-                            {!filters.byb && (
-                                <p className={s.bybPrompt}>
-                                    Twijfelt u welke buggy past? <Link to={BYB_PATH}>Doe de test</Link>
-                                </p>
                             )}
                         </section>
                     </div>

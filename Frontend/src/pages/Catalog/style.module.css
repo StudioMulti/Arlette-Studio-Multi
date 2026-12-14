@@ -96,8 +96,10 @@
   margin-top: 4rem;
 }
 
-.bybPrompt {
-  margin-top: 3rem;
+/* invite: logo and question side by side, centred */
+.bybInvite {
+  justify-content: center;
+  gap: 4rem;
 }
 
 @media (max-width: 800px) {
@@ -108,9 +110,4 @@
   .bybChoices {
     justify-content: center;
   }
-}
-
-.bybPrompt a {
-  color: inherit;
-  font-weight: 700;
 }
