@@ -199,7 +199,7 @@ function TemplateEditor({ template, onSaved }: { template: MailTemplate; onSaved
           </SubmitButton>
           {dirty && (
             <button
-              className="btn btnOutline"
+              className={`btn btnOutline ${s.onCard}`}
               type="button"
               onClick={() => {
                 setTo(template.to);
@@ -212,7 +212,7 @@ function TemplateEditor({ template, onSaved }: { template: MailTemplate; onSaved
             </button>
           )}
           {template.custom && (
-            <button className="btn btnOutline" type="button" disabled={busy} onClick={() => void reset()}>
+            <button className={`btn btnOutline ${s.onCard}`} type="button" disabled={busy} onClick={() => void reset()}>
               Standaardtekst terugzetten
             </button>
           )}

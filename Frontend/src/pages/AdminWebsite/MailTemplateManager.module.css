@@ -204,3 +204,8 @@
     white-space: nowrap;
   }
 }
+
+/* Outline buttons on the yellow card: a beige fill instead of see-through */
+.onCard:not(:hover):not(:active) {
+  background-color: var(--bg-light);
+}

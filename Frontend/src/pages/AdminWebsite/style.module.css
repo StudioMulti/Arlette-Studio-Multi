@@ -6,10 +6,16 @@
   align-items: start;
 }
 
+/* No indent or line: the entries line up with the content's headings; "Terug" sits on top */
 .sideNav {
   position: sticky;
   top: 7rem;
-  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  /* "Terug" (48px + gap) sits above the first heading (2rem under the content top), so "Instellingen" lines up with it */
+  margin-top: calc(-48px - 1.5rem + 2.25rem);
 
   ul {
     list-style: none;
@@ -18,14 +24,11 @@
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    border-left: 2px solid var(--divider);
   }
 
-  a {
+  ul a {
     display: block;
-    margin-left: -2px;
-    padding: 0.35rem 0 0.35rem 0.9rem;
-    border-left: 2px solid transparent;
+    padding: 0.35rem 0;
     color: inherit;
     text-decoration: none;
     opacity: 0.7;
@@ -37,7 +40,7 @@
   }
 
   a[aria-current] {
-    border-left-color: var(--accent-pink);
+    color: var(--accent-pink);
     font-weight: 600;
     opacity: 1;
   }
@@ -74,28 +77,30 @@
   /* Menu becomes a sticky row of links */
   .sideNav {
     z-index: 5;
+    margin-top: 0;
     top: 4.5rem;
     margin: 0 -1rem;
     padding: 0.5rem 1rem;
     background: var(--bg-light);
     border-bottom: 1px solid var(--divider);
     overflow-x: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
 
     ul {
       flex-direction: row;
       gap: 1rem;
-      border-left: none;
     }
 
-    a {
+    ul a {
       margin-left: 0;
       padding: 0.35rem 0;
-      border-left: none;
       border-bottom: 2px solid transparent;
       white-space: nowrap;
     }
 
-    a[aria-current] {
+    ul a[aria-current] {
       border-bottom-color: var(--accent-pink);
     }
   }

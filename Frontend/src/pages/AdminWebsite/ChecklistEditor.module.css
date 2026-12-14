@@ -1,8 +1,10 @@
-/* "Checklist paspoort" under the Types list; same look as the other managers. */
+/* "Checklist paspoort" under the Types list: its own beige block, apart from the type cards */
 .editor {
   max-width: 950px;
-  margin: 0 auto;
-  padding: 0 0 3rem;
+  margin: 2.5rem 0 0;
+  padding: 1.75rem;
+  border-radius: 16px;
+  background-color: var(--bg-light);
 
   h2 {
     padding-bottom: 0.75rem;
@@ -137,7 +139,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  padding: 1rem 0 2rem;
+  padding: 1rem 0 1.5rem;
 
   input {
     flex: 1;
@@ -149,10 +151,13 @@
   }
 }
 
+/* Saving is for the whole list: set apart from "Toevoegen" by a line */
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--divider);
 }
 

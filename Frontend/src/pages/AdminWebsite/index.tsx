@@ -9,6 +9,7 @@ import {
   updateTheme,
 } from "@/api";
 import type { BelowMinimumBuggy, RentalOverTerm, Settings, Theme } from "@/api/types";
+import BackButton from "@/components/BackButton";
 import PageHeading from "@/components/PageHeading";
 import Container from "@/components/Container";
 import FormField from "@/components/FormField";
@@ -179,10 +180,12 @@ export default function AdminWebsite() {
     <div>
       {dialog}
       <Container>
-        <PageHeading title="Overzicht website" backTo="/admin" />
+        <PageHeading title="Overzicht website" />
 
         <div className={s.layout}>
         <nav className={s.sideNav} aria-label="Onderdelen van deze pagina">
+          {/* In the sticky menu, so it stays reachable while scrolling */}
+          <BackButton label="Terug" to="/admin" />
           <ul>
             {SECTIONS.map(({ id, label }) => (
               <li key={id}>
