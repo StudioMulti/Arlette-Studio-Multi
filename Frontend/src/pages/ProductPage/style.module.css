@@ -17,6 +17,8 @@
 .title {
   grid-column: 1 / 3;
   grid-row: 1;
+  /* extra breathing room between title and photo/details */
+  margin-bottom: 15px;
 }
 
 .info {
