@@ -239,22 +239,20 @@
   padding: 0;
   list-style: none;
 
-  /* name left, its price calculation right on the same line; a long name wraps within its own column */
+  /* name on its own line, its price calculation below it against the right edge */
   li {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.15rem;
   }
 
   .itemName {
-    min-width: 0;
     font-weight: 500;
     font-style: italic;
   }
 
   .itemCalc {
-    flex: none;
+    align-self: flex-end;
     font-size: 0.8rem;
     white-space: nowrap;
   }
