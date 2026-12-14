@@ -67,6 +67,10 @@
   opacity: 0.8;
 }
 
+.notice strong {
+  font-size: 1rem;
+}
+
 /* "Vanaf €7/maand": plain text above the fold-outs */
 .price {
   padding-bottom: 1rem;
