@@ -4,6 +4,7 @@ import type { BuggyTypeEntry } from "@/api/types";
 import { useApi } from "@/hooks/useApi";
 import { useOnChange } from "@/hooks/useOnChange";
 import { useConfirm } from "@/hooks/useConfirm";
+import { useReportUnsaved } from "@/hooks/useUnsavedChanges";
 import { typeLabel } from "@/lib/labels";
 import { sortByName } from "@/lib/list";
 import { errorFields, errorMessage } from "@/lib/errors";
@@ -63,6 +64,7 @@ export default function ChecklistEditor() {
 
   const current = types?.find((t) => t.id === draft?.typeId);
   const dirty = isDirty(draft, current);
+  useReportUnsaved(dirty);
 
   // (Re)loaded list: keep the chosen type and any unsaved edits, else start at the first type.
   useOnChange(loaded, (next) => {

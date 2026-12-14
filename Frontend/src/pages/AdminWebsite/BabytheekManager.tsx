@@ -5,6 +5,7 @@ import { useApi } from "@/hooks/useApi";
 import { useOnChange } from "@/hooks/useOnChange";
 import { useRun } from "@/hooks/useRun";
 import { useConfirm } from "@/hooks/useConfirm";
+import { useReportUnsaved } from "@/hooks/useUnsavedChanges";
 import { removeById, replaceById, sortByName } from "@/lib/list";
 import { errorFields, errorMessage } from "@/lib/errors";
 import s from "./style.module.css";
@@ -26,6 +27,12 @@ export default function BabytheekManager() {
   const { confirm, dialog } = useConfirm();
 
   useOnChange(loaded, setList);
+
+  // An edit in progress that differs from what is stored
+  const stored = editing && list?.find((b) => b.id === editing.id);
+  useReportUnsaved(
+    !!editing && (!stored || stored.name !== editing.name || stored.email !== editing.email || stored.address !== editing.address),
+  );
 
   const complete = (b: BabytheekInput) => b.name.trim() !== "" && b.email.trim() !== "";
 

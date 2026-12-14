@@ -4,6 +4,7 @@ import type { MailTemplate } from "@/api/types";
 import { useApi } from "@/hooks/useApi";
 import { useOnChange } from "@/hooks/useOnChange";
 import { useConfirm } from "@/hooks/useConfirm";
+import { useReportUnsaved } from "@/hooks/useUnsavedChanges";
 import { errorFields, errorMessage } from "@/lib/errors";
 import s from "./MailTemplateManager.module.css";
 import page from "./style.module.css";
@@ -65,6 +66,7 @@ function TemplateEditor({ template, onSaved }: { template: MailTemplate; onSaved
   const lastField = useRef<"subject" | "body">("body");
 
   const dirty = to.join() !== template.to.join() || subject !== template.subject || body !== template.body;
+  useReportUnsaved(dirty);
   const id = `mail-${template.key}`;
   const bodyId = useId();
 

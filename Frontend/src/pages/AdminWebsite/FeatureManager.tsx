@@ -14,6 +14,7 @@ import { useApi } from "@/hooks/useApi";
 import { useOnChange } from "@/hooks/useOnChange";
 import { useRun } from "@/hooks/useRun";
 import { useConfirm } from "@/hooks/useConfirm";
+import { useReportUnsaved } from "@/hooks/useUnsavedChanges";
 import { categoryLabel } from "@/lib/labels";
 import { removeById, replaceById, sortByName } from "@/lib/list";
 import { errorFields, errorMessage } from "@/lib/errors";
@@ -46,6 +47,16 @@ export default function FeatureManager() {
     setCategories(sortByName(next[0]));
     setFeatures(next[1]);
   });
+
+  // An edit in progress that differs from what is stored
+  useReportUnsaved((() => {
+    if (editing?.kind === "category") return categories?.find((c) => c.id === editing.id)?.name !== editing.name;
+    if (editing?.kind === "feature") {
+      const f = features.find((x) => x.id === editing.id);
+      return !f || f.label !== editing.label || f.info !== editing.info || f.categoryId !== editing.categoryId;
+    }
+    return false;
+  })());
 
   const { run, error } = useRun((err) => {
     const fields = errorFields(err);
