@@ -301,9 +301,9 @@
     margin-bottom: 1rem;
   }
 
+  /* fill the overview, in line with the item lines and total above */
   input {
     width: 100%;
-    max-width: 240px;
     height: 34px;
     border-color: var(--accent-greenblue);
   }
@@ -368,6 +368,11 @@
     margin-inline: -1.5rem;
     padding: 2rem 1.5rem 3rem;
     border-radius: 0;
+  }
+
+  /* the band spans the whole screen here: keep the fields a readable width */
+  .contact input {
+    max-width: 24rem;
   }
 }
 
