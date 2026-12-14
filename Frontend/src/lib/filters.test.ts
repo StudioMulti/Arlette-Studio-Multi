@@ -19,6 +19,13 @@ describe("filters codec", () => {
     });
   });
 
+  it("keeps the byb flag (filters set up with the wizard)", () => {
+    const params = encodeFilters({ types: ["duo_tandem"], byb: true });
+    expect(params.has("byb")).toBe(true);
+    expect(parseFilters(params)).toEqual({ types: ["duo_tandem"], byb: true });
+    expect(parseFilters(new URLSearchParams("type=duo_tandem")).byb).toBeUndefined();
+  });
+
   it("omits defaults so empty state yields an empty URL", () => {
     const params = encodeFilters({});
     expect(params.toString()).toBe("");

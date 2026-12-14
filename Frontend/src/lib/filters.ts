@@ -61,6 +61,9 @@ export const AGE_OPTIONS: FilterOption[] = [
   { id: "0-4j", label: "0-4 jaar (tot 22 kg)", test: (b) => b.maxWeightKg === 22 },
 ];
 
+/** URL flag: the filters come from the Build your buggy wizard (`?byb`). */
+export const BYB_PARAM = "byb";
+
 /** Array-valued filters FilterPanel toggles one value of. */
 export type ListFilterKey = "status" | "brands" | "colors" | "parts" | "types" | "children" | "ages";
 
@@ -113,6 +116,8 @@ export function parseFilters(params: URLSearchParams): BuggyFilters {
   const zone = params.get("zone")?.trim();
   if (zone) filters.zone = zone;
 
+  if (params.has(BYB_PARAM)) filters.byb = true;
+
   for (const key of LOCAL_KEYS) {
     const { param, options } = LOCAL_LISTS[key];
     const values = params
@@ -155,5 +160,6 @@ export function encodeFilters(filters: BuggyFilters): URLSearchParams {
   for (const key of LOCAL_KEYS) {
     for (const value of filters[key] ?? []) params.append(LOCAL_LISTS[key].param, value);
   }
+  if (filters.byb) params.set(BYB_PARAM, "");
   return params;
 }
