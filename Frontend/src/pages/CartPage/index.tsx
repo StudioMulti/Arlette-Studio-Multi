@@ -215,9 +215,8 @@ export default function CartPage() {
         {confirming && (
           <ConfirmDialog
             icon={false}
-            text="U staat op het punt een bestelling te plaatsen. Weet u zeker dat u wilt doorgaan?"
+            text={"U staat op het punt een bestelling te plaatsen.\nWeet u zeker dat u wilt doorgaan?"}
             confirmLabel="Bestelling afronden"
-            cancelLabel="Nog niet"
             onConfirm={() => void placeOrder()}
             onCancel={() => setConfirming(false)}
           />
