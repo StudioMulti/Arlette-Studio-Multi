@@ -10,7 +10,7 @@
   padding: 1rem;
 }
 
-/* Pill badge / status chip ("Nieuw!", "Pre-loved", buggy status, ...). */
+/* Pill badge / status chip (buggy status, ...). */
 .chip {
   padding: 0.15rem 0.6rem;
   border-radius: 999px;

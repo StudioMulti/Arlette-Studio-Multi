@@ -39,7 +39,7 @@ const THEME_FIELDS: [keyof Theme, string, string][] = [
   ["textOnBackground1", "Tekstkleur", "De gewone tekst op de pagina, iconen en de achtergrond van de voettekst."],
   ["textOnBackground2", "Tekst op donkere vlakken", "Tekst op de donkere vlakken (zie \"Donkere vlakken\")."],
   ["textOnButton", "Tekst op knoppen", "Tekst op knoppen en op de tellers (winkelwagen, actieve filters)."],
-  ["accent1", "Knoppen en accenten", "Knoppen, badges (\"Pre-loved\", tellers), aangevinkte vakjes, schuifbalken en foutmeldingen."],
+  ["accent1", "Knoppen en accenten", "Knoppen, badges (tellers), aangevinkte vakjes, schuifbalken en foutmeldingen."],
   ["accent2", "Randen en keuzes", "Randen van invulvelden, gekozen keuzeknoppen, statuslabels en de banner \"Klaar voor het volgende avontuur?\"."],
 ];
 

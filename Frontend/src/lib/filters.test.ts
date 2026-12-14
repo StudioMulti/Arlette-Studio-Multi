@@ -10,14 +10,12 @@ describe("filters codec", () => {
       q: "Belino",
       status: ["beschikbaar", "in_reparatie"],
       zone: "1A",
-      isNew: false,
     };
     const parsed = parseFilters(encodeFilters(filters));
     expect(parsed).toEqual({
       q: "Belino",
       status: ["beschikbaar", "in_reparatie"],
       zone: "1A",
-      isNew: false,
     });
   });
 
@@ -54,8 +52,8 @@ describe("countActiveFilters", () => {
   it("counts panel filters but not the search text", () => {
     expect(countActiveFilters({ q: "belino" })).toBe(0);
     expect(
-      countActiveFilters({ status: ["beschikbaar", "uitgeleend"], zone: "1A", isNew: false }),
-    ).toBe(4);
+      countActiveFilters({ status: ["beschikbaar", "uitgeleend"], zone: "1A" }),
+    ).toBe(3);
   });
 });
 

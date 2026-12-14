@@ -124,16 +124,23 @@ export function formatRentalMonths(months: number): string {
  * Product page "Specificaties": every public spec of a buggy as [label, value].
  * Empty specs (no model, colour, seat type, weight) are left out.
  */
-export function buggySpecs(buggy: Pick<Buggy, "type" | "brand" | "model" | "color" | "seatType" | "maxWeightKg" | "maxRentalMonths" | "isNew">): [string, string][] {
+/**
+ * The product page's specs, in the catalogue filters' order (merk, model, type, ...).
+ * maxMonths: the longest period that can really be booked (the buggy's own maximum capped by
+ * the admin's "Max huurtermijn"); defaults to the buggy's own maximum.
+ */
+export function buggySpecs(
+  buggy: Pick<Buggy, "type" | "brand" | "model" | "color" | "seatType" | "maxWeightKg" | "maxRentalMonths">,
+  maxMonths = buggy.maxRentalMonths,
+): [string, string][] {
   const specs: [string, string | null][] = [
-    ["Type", buggy.type ? typeLabel(buggy.type) : null],
     ["Merk", buggy.brand || null],
     ["Model", buggy.model || null],
+    ["Type", buggy.type ? typeLabel(buggy.type) : null],
     ["Kleur", buggy.color ? colorLabels[buggy.color] : null],
     ["Zitje", buggy.seatType ? seatTypeLabels[buggy.seatType] : null],
     ["Max gewicht", buggy.maxWeightKg > 0 ? formatWeight(buggy.maxWeightKg) : null],
-    ["Huurtermijn", buggy.maxRentalMonths > 0 ? formatRentalMonths(buggy.maxRentalMonths) : null],
-    ["Staat", buggy.isNew ? "Nieuw" : "Pre-loved"],
+    ["Max huurtermijn", maxMonths > 0 ? formatRentalMonths(maxMonths) : null],
   ];
   return specs.filter((spec): spec is [string, string] => !!spec[1]);
 }

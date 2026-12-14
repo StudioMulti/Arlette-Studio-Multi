@@ -117,7 +117,7 @@ function BuggyDetail({buggy, settings, compatible, related}: DetailProps) {
                         )}
                         <Accordion title="Specificaties">
                             <dl className={s.specs}>
-                                {buggySpecs(buggy).map(([label, value]) => (
+                                {buggySpecs(buggy, form.monthOptions.at(-1) ?? 0).map(([label, value]) => (
                                     <div key={label}>
                                         <dt>{label}:</dt>
                                         <dd>{value}</dd>

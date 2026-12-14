@@ -67,7 +67,6 @@ const EMPTY_INPUT: BuggyInput = {
   compatibleWith: [],
   pricePerDay: 0,
   description: "",
-  isNew: false,
 };
 
 /** The editable part of a buggy, in EMPTY_INPUT's key order (so dirty-checking is stable). */
@@ -290,29 +289,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
                 return <div key={i} className={`${s.slot} ${s.empty}`} aria-hidden="true" />;
               })}
               {picker.input}
-            </div>
-            {/*<fieldset className={s.section}>*/}
-            {/*  <legend>Max. Huurtijd</legend>*/}
-            {/*  <div className={s.pills}>*/}
-            {/*    {RENTAL_MONTHS.map((months) => (*/}
-            {/*      <label key={months} className={s.pill}>*/}
-            {/*        <input*/}
-            {/*          type="radio"*/}
-            {/*          name="rentalMonths"*/}
-            {/*          checked={input.maxRentalMonths === months}*/}
-            {/*          onChange={() => set({ maxRentalMonths: months })}*/}
-            {/*        />*/}
-            {/*        <span>{months === 12 ? "1 jr." : `${months} ma.`}</span>*/}
-            {/*      </label>*/}
-            {/*    ))}*/}
-            {/*  </div>*/}
-            {/*  {fieldErrors.maxRentalMonths && (*/}
-            {/*    <p className={s.fieldError} role="alert">*/}
-            {/*      {fieldErrors.maxRentalMonths}*/}
-            {/*    </p>*/}
-            {/*  )}*/}
-            {/*</fieldset>*/}
-            {/* Prices are for admins: a technieker never gets them from the backend */}
+            </div>            {/* Prices are for admins: a technieker never gets them from the backend */}
             {isAdmin && (
               <FormField
                 label="Prijs per dag (€)"
@@ -511,30 +488,6 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
               />
               <ErrorText className={s.fieldError} id="description-error">{fieldErrors.description}</ErrorText>
             </div>
-
-            {/*<fieldset className={s.section}>*/}
-            {/*  <legend>Badge</legend>*/}
-            {/*<div className={s.badgeRow} role="radiogroup" aria-label="Badge">*/}
-            {/*  <label>*/}
-            {/*    <input*/}
-            {/*      type="radio"*/}
-            {/*      name="isNew"*/}
-            {/*      checked={!input.isNew}*/}
-            {/*      onChange={() => set({ isNew: false })}*/}
-            {/*    />*/}
-            {/*    Pre-Loved*/}
-            {/*  </label>*/}
-            {/*  <label>*/}
-            {/*    <input*/}
-            {/*      type="radio"*/}
-            {/*      name="isNew"*/}
-            {/*      checked={input.isNew}*/}
-            {/*      onChange={() => set({ isNew: true })}*/}
-            {/*    />*/}
-            {/*    Nieuw!*/}
-            {/*  </label>*/}
-            {/*</div>*/}
-            {/*</fieldset>*/}
 
             <ErrorText className={s.message}>{generalError}</ErrorText>
             <div className={s.status} role="status">

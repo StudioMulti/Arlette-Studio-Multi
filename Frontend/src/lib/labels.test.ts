@@ -60,24 +60,27 @@ describe("typeLabel", () => {
 describe("buggySpecs", () => {
   const full = {
     type: "onderstel", brand: "Bugaboo", model: "Fox 5", color: "grijs", seatType: "omkeerbaar",
-    maxWeightKg: 22, maxRentalMonths: 6, isNew: false,
+    maxWeightKg: 22, maxRentalMonths: 6,
   } as const;
 
   it("lists every filled-in spec", () => {
     expect(buggySpecs(full)).toEqual([
-      ["Type", "Onderstel"],
       ["Merk", "Bugaboo"],
       ["Model", "Fox 5"],
+      ["Type", "Onderstel"],
       ["Kleur", "Grijs"],
       ["Zitje", "Zitje kan beide kanten op (omkeerbare zitting)"],
       ["Max gewicht", "22 kg (± 4 jaar)"],
-      ["Huurtermijn", "Tot 6 maanden"],
-      ["Staat", "Pre-loved"],
+      ["Max huurtermijn", "Tot 6 maanden"],
     ]);
+  });
+
+  it("shows the bookable maximum when given", () => {
+    expect(buggySpecs(full, 3).at(-1)).toEqual(["Max huurtermijn", "Tot 3 maanden"]);
   });
 
   it("leaves out empty specs", () => {
     const labels = buggySpecs({ ...full, model: "", color: null, seatType: null, maxWeightKg: 0 }).map(([label]) => label);
-    expect(labels).toEqual(["Type", "Merk", "Huurtermijn", "Staat"]);
+    expect(labels).toEqual(["Merk", "Type", "Max huurtermijn"]);
   });
 });

@@ -6,7 +6,7 @@ const buggy = (over: Partial<Buggy>): Buggy => ({
   id: 1, code: "PLBUG001", intakeId: "", name: "Belino Prima", type: "plooibuggy",
   brand: "Belino", model: "", color: null, seatType: null, status: "beschikbaar",
   zone: "1A", maxWeightKg: 15, maxRentalMonths: 12, compatibleWith: [],
-  pricePerDay: 100, description: "", images: [], isNew: false, needsRepair: false, needsCleaning: false,
+  pricePerDay: 100, description: "", images: [], needsRepair: false, needsCleaning: false,
   repairDone: false, cleaningDone: false, scrappedAt: null, scrapReason: null, statusBeforeScrap: null, createdAt: "", ...over,
 });
 const buggies = [buggy({}), buggy({ id: 12, code: "ONJOO002", intakeId: "IN-77", name: "Joolz Day", brand: "Joolz", zone: "2B" })];

@@ -113,10 +113,6 @@ export function parseFilters(params: URLSearchParams): BuggyFilters {
   const zone = params.get("zone")?.trim();
   if (zone) filters.zone = zone;
 
-  const isNew = params.get("isNew");
-  if (isNew === "true") filters.isNew = true;
-  else if (isNew === "false") filters.isNew = false;
-
   for (const key of LOCAL_KEYS) {
     const { param, options } = LOCAL_LISTS[key];
     const values = params
@@ -146,7 +142,6 @@ export function countActiveFilters(
   return (
     statusCount +
     (filters.zone ? 1 : 0) +
-    (filters.isNew !== undefined ? 1 : 0) +
     LOCAL_KEYS.reduce((sum, key) => sum + (filters[key]?.length ?? 0), 0)
   );
 }
@@ -157,7 +152,6 @@ export function encodeFilters(filters: BuggyFilters): URLSearchParams {
   if (filters.q) params.set("q", filters.q);
   for (const status of filters.status ?? []) params.append("status", status);
   if (filters.zone) params.set("zone", filters.zone);
-  if (filters.isNew !== undefined) params.set("isNew", String(filters.isNew));
   for (const key of LOCAL_KEYS) {
     for (const value of filters[key] ?? []) params.append(LOCAL_LISTS[key].param, value);
   }

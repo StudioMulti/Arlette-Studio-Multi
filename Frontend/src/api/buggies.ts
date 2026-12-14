@@ -7,7 +7,6 @@ export interface BuggyFilters {
   status?: BuggyStatus[];      // repeatable `status` param
   zone?: string;
   all?: boolean;               // staff only: every status (admin buggy list)
-  isNew?: boolean;
   // Not sent: the backend has no query params for these. Applied in the
   // browser with matchesListFilters (lib/filters).
   brands?: string[];           // Buggy.brand
@@ -24,7 +23,6 @@ export function getBuggies(filters: BuggyFilters = {}): Promise<Buggy[]> {
   for (const status of filters.status ?? []) params.append("status", status);
   if (filters.zone) params.set("zone", filters.zone);
   if (filters.all) params.set("all", "true");
-  if (filters.isNew !== undefined) params.set("isNew", String(filters.isNew));
   const qs = params.toString();
   return api<Buggy[]>(`/api/buggies${qs ? `?${qs}` : ""}`);
 }
