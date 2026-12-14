@@ -14,6 +14,7 @@
     border-radius: 100px;
     background-color: var(--button-bg);
     color: var(--button-txt);
+    font-weight: 700;
     scale: 1;
     transition:
         scale 180ms cubic-bezier(.2, .8, .2, 1),

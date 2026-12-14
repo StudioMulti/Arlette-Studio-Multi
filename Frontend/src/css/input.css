@@ -12,6 +12,7 @@ input {
 /* Browsers give buttons their own font: use the page's, like the links styled as buttons */
 button {
   font: inherit;
+  font-weight: 700;
 }
 
 /* Checkbox/radio sizes rely on content-box */
