@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { getPromises } from "@/api";
+import { CheckIcon } from "@/components/Icons";
 import { useApi } from "@/hooks/useApi";
 import s from "./style.module.css";
 
@@ -33,19 +34,17 @@ export function Accordion({ title, children }: { title: string; children: ReactN
  */
 export function Promises() {
   const titleId = useId();
-  const { data: promises } = useApi(getPromises, []);
-  if (!promises?.length) return null;
+  const { data } = useApi(getPromises, []);
+  if (!data?.texts.length) return null;
 
   return (
     <section className={s.promisesBlock} aria-labelledby={titleId}>
       <h2 id={titleId} className={s.promisesTitle}>Waarom kiezen voor de Buggytheek</h2>
       <ul className={s.promises}>
-        {promises.map((text, i) => (
+        {data.texts.map((text, i) => (
           <li key={i}>
-            <svg className={s.check} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"
-                 strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 13l6 6L21 5" />
-            </svg>
+            {/* An uploaded icon gets the checkmark's exact box: scaled down or cropped, never bigger */}
+            {data.icon ? <img className={s.check} src={data.icon} alt="" /> : <CheckIcon className={s.check} />}
             <span>{text}</span>
           </li>
         ))}

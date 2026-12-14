@@ -235,6 +235,13 @@
   color: var(--product-check);
 }
 
+/* An admin's own icon: fixed to the checkmark's box, scaled to fit (or cropped when the SVG can't scale) */
+img.check {
+  display: block;
+  object-fit: contain;
+  overflow: hidden;
+}
+
 .excluded {
   font-size: 0.9rem;
 }

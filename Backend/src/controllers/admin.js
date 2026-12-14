@@ -2,7 +2,7 @@ import db from '../config/db.js';
 import ApiError from '../utils/ApiError.js';
 import { validate, isHexColor, isEmail } from '../utils/validate.js';
 import { getSetting, readSettings, setSetting } from '../models/settings.js';
-import { MAX_PROMISE_LENGTH, MAX_PROMISES, PROMISE_DEFAULTS } from '../constants/settings.js';
+import { MAX_PROMISE_ICON_BYTES, MAX_PROMISE_LENGTH, MAX_PROMISES, PROMISE_DEFAULTS } from '../constants/settings.js';
 import { BUGGY_STATUSES } from '../constants/buggy.js';
 import { ROLES } from '../constants/roles.js';
 import { toCents, toEuros } from '../utils/money.js';
@@ -121,9 +121,20 @@ export async function updateTheme(req, res) {
   res.json(await setSetting('theme', theme));
 }
 
-/** "Waarom kiezen voor de Buggytheek" on the product page: the stored texts, or the design defaults. */
+/**
+ * "Waarom kiezen voor de Buggytheek" on the product page: the stored texts (or the design defaults) and the URL of
+ * the admin's own icon, versioned so a new upload is not served from cache; null = the built-in checkmark.
+ */
 export async function getPromises(req, res) {
-  res.json((await getSetting('promises')) ?? PROMISE_DEFAULTS);
+  res.json(await promisesBody());
+}
+
+async function promisesBody() {
+  const icon = await getSetting('promiseIcon');
+  return {
+    texts: (await getSetting('promises')) ?? PROMISE_DEFAULTS,
+    icon: icon ? `/api/promises/icon?v=${encodeURIComponent(icon.updatedAt)}` : null,
+  };
 }
 
 /** Admin replaces the whole list: 1 to MAX_PROMISES non-empty texts, in display order. */
@@ -138,5 +149,43 @@ export async function updatePromises(req, res) {
     else if (text.trim().length > MAX_PROMISE_LENGTH) fields[`promises.${i}`] = `Maximaal ${MAX_PROMISE_LENGTH} tekens`;
   });
   if (Object.keys(fields).length) throw ApiError.validation(fields);
-  res.json(await setSetting('promises', list.map((text) => text.trim())));
+  await setSetting('promises', list.map((text) => text.trim()));
+  res.json(await promisesBody());
+}
+
+// An SVG document: optional XML declaration, comments and doctype, then the <svg> root up to its end tag
+const SVG_DOCUMENT = /^(<\?xml[^>]*\?>\s*)?(<!--[\s\S]*?-->\s*)*(<!DOCTYPE svg[^>[]*>\s*)?<svg[\s>][\s\S]*<\/svg>$/i;
+
+/**
+ * The admin's own promise icon. Served as an image with a CSP that blocks scripts, styles from elsewhere and any
+ * loading: the frontend shows it in an <img> (no scripts there anyway), this also covers opening the URL directly.
+ */
+export async function getPromiseIcon(req, res) {
+  const icon = await getSetting('promiseIcon');
+  if (!icon) throw ApiError.notFound('Geen eigen icoon');
+  res.set({
+    'Content-Type': 'image/svg+xml; charset=utf-8',
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox",
+    'X-Content-Type-Options': 'nosniff',
+    'Cache-Control': 'private, max-age=31536000, immutable', // the URL carries the version
+  });
+  res.send(icon.svg);
+}
+
+/** Admin uploads an SVG ({ svg: "<svg …>…</svg>" }) to replace the checkmark. */
+export async function updatePromiseIcon(req, res) {
+  const svg = typeof req.body?.svg === 'string' ? req.body.svg.trim() : '';
+  let message = null;
+  if (!svg) message = 'Kies een SVG-bestand';
+  else if (Buffer.byteLength(svg) > MAX_PROMISE_ICON_BYTES) message = `Het icoon mag maximaal ${MAX_PROMISE_ICON_BYTES / 1024} kB zijn`;
+  else if (!SVG_DOCUMENT.test(svg) || /<!ENTITY/i.test(svg)) message = 'Dit is geen geldig SVG-bestand';
+  if (message) throw ApiError.validation({ svg: message });
+  await setSetting('promiseIcon', { svg, updatedAt: new Date().toISOString() });
+  res.json(await promisesBody());
+}
+
+/** Back to the built-in checkmark. */
+export async function resetPromiseIcon(req, res) {
+  await db.run('DELETE FROM settings WHERE `key` = ?', 'promiseIcon');
+  res.json(await promisesBody());
 }

@@ -212,8 +212,11 @@ interface Order {
 | GET | `/api/me` | any | – | `User`, or **401** if not logged in |
 | GET | `/api/theme` | **public** | – | `Theme` (login page also needs it) |
 | PUT | `/api/theme` | admin | `Theme` | `Theme` |
-| GET | `/api/promises` | any logged-in | – | `string[]`: "Waarom kiezen voor de Buggytheek" on the product page, in order; the design texts until an admin saves |
-| PUT | `/api/promises` | admin | `string[]` | `string[]` trimmed. 1–6 texts of ≤ 200 chars; 400 with `fields["promises.<i>"]` for an empty/too long text, `fields.promises` for a wrong count |
+| GET | `/api/promises` | any logged-in | – | `{ texts: string[]; icon: string \| null }`: "Waarom kiezen voor de Buggytheek" on the product page, in order (the design texts until an admin saves); `icon` = URL of the admin's own SVG (versioned, `?v=`), null = built-in checkmark |
+| PUT | `/api/promises` | admin | `string[]` | same as GET, texts trimmed. 1–6 texts of ≤ 200 chars; 400 with `fields["promises.<i>"]` for an empty/too long text, `fields.promises` for a wrong count |
+| GET | `/api/promises/icon` | any logged-in | – | the SVG (`image/svg+xml`, CSP blocks scripts); 404 when none |
+| PUT | `/api/promises/icon` | admin | `{ svg: string }` | same as GET `/api/promises`. 400 `fields.svg` when not an SVG document or over 50 kB |
+| DELETE | `/api/promises/icon` | admin | – | same as GET `/api/promises`, `icon: null` |
 | GET | `/api/settings` | any | – | `Settings` |
 | GET | `/api/settings/below-minimum-price` | admin | – query `price` | `BelowMinimumBuggy[]` (buggies a new minimum would raise) |
 | PUT | `/api/settings` | admin | `Settings` | `Settings` |

@@ -11,6 +11,10 @@ export function errorHandler(err, req, res, next) {
   if (err.type === 'entity.parse.failed') {
     err = new ApiError('VALIDATION_ERROR', 'Ongeldige JSON', {});
   }
+  // Body over express.json()'s limit (100 kB), e.g. a big SVG icon
+  if (err.type === 'entity.too.large') {
+    err = new ApiError('VALIDATION_ERROR', 'Het bestand is te groot', {});
+  }
 
   if (!(err instanceof ApiError)) {
     console.error(err.stack);

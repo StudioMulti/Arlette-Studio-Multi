@@ -17,7 +17,7 @@ before(async () => {
 test('promises: design texts until an admin saves their own', async () => {
   const res = await volunteer.get('/api/promises');
   assert.equal(res.status, 200);
-  assert.deepEqual(res.body, PROMISE_DEFAULTS);
+  assert.deepEqual(res.body, { texts: PROMISE_DEFAULTS, icon: null });
   assert.equal((await request(app).get('/api/promises')).status, 401);
 });
 
@@ -33,6 +33,32 @@ test('promises: only admins edit them; texts are trimmed and must not be empty',
 
   const saved = await admin.put('/api/promises').send([' Op maat ', 'Nagekeken']);
   assert.equal(saved.status, 200);
-  assert.deepEqual(saved.body, ['Op maat', 'Nagekeken']);
-  assert.deepEqual((await volunteer.get('/api/promises')).body, ['Op maat', 'Nagekeken']);
+  assert.deepEqual(saved.body.texts, ['Op maat', 'Nagekeken']);
+  assert.deepEqual((await volunteer.get('/api/promises')).body.texts, ['Op maat', 'Nagekeken']);
+});
+
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>';
+
+test('promise icon: admin uploads an SVG, served with a script-blocking CSP; reset = checkmark', async () => {
+  assert.equal((await volunteer.get('/api/promises/icon')).status, 404);
+  assert.equal((await tech.put('/api/promises/icon').send({ svg: SVG })).status, 403);
+
+  for (const svg of ['', '<html></html>', '<svg><circle/>', '<!DOCTYPE svg [<!ENTITY x "y">]><svg>&x;</svg>', 'a'.repeat(60 * 1024)]) {
+    const bad = await admin.put('/api/promises/icon').send({ svg });
+    assert.equal(bad.status, 400, svg.slice(0, 30));
+  }
+
+  const saved = await admin.put('/api/promises/icon').send({ svg: `<?xml version="1.0"?>\n${SVG}` });
+  assert.equal(saved.status, 200);
+  assert.match(saved.body.icon, /^\/api\/promises\/icon\?v=/);
+
+  const icon = await volunteer.get(saved.body.icon);
+  assert.equal(icon.status, 200);
+  assert.match(icon.headers['content-type'], /^image\/svg\+xml/);
+  assert.match(icon.headers['content-security-policy'], /default-src 'none'.*sandbox/);
+  assert.match(String(icon.body ?? icon.text), /<circle/);
+
+  const reset = await admin.delete('/api/promises/icon');
+  assert.equal(reset.body.icon, null);
+  assert.equal((await volunteer.get('/api/promises/icon')).status, 404);
 });

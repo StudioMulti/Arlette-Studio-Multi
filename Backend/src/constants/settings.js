@@ -18,3 +18,5 @@ export const PROMISE_DEFAULTS = [
 ];
 export const MAX_PROMISES = 6;
 export const MAX_PROMISE_LENGTH = 200;
+// Own icon for the promises (setting 'promiseIcon' = { svg, updatedAt }); none = the built-in checkmark.
+export const MAX_PROMISE_ICON_BYTES = 50 * 1024;

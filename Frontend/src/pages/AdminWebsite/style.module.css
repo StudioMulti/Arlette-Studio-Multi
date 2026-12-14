@@ -613,3 +613,52 @@
     width: auto;
   }
 }
+
+/* "Icoon": preview in the product page's checkmark box (2.8em at its 0.95rem text) */
+.promiseIcon {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: 1.5rem;
+
+  .hint {
+    padding-bottom: 0;
+  }
+}
+
+.promiseIconLabel {
+  font-weight: 600;
+}
+
+.promiseIconRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+
+  :global(.btn) {
+    width: auto;
+  }
+}
+
+.promiseIconPreview {
+  display: grid;
+  place-items: center;
+  box-sizing: content-box;
+  width: 2.8em;
+  height: 2.8em;
+  padding: 0.4rem;
+  border: 2px dashed var(--divider);
+  border-radius: 5px;
+  font-size: 0.95rem;
+  color: var(--product-check);
+
+  svg,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    overflow: hidden;
+  }
+}
