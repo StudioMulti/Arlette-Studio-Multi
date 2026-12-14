@@ -74,7 +74,7 @@
 /* "Vanaf €7/maand": plain text above the fold-outs */
 .price {
   padding-bottom: 1rem;
-  font-size: 1.1rem;
+  font-size: 20px;
 }
 
 /* Middle column: "Specificaties" / "Omschrijving" fold-outs.

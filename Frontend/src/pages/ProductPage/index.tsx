@@ -113,7 +113,7 @@ function BuggyDetail({buggy, settings, compatible, related}: DetailProps) {
 
                     <section className={s.info} aria-label={`${buggy.name} details`}>
                         {buggy.pricePerDay !== undefined && buggy.pricePerDay > 0 && (
-                            <p className={s.price}>{monthlyFromLabel(buggy.pricePerDay)}</p>
+                            <h4 className={s.price}>{monthlyFromLabel(buggy.pricePerDay)}</h4>
                         )}
                         <Accordion title="Specificaties">
                             <dl className={s.specs}>
