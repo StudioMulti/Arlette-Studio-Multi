@@ -234,12 +234,17 @@
 
   li {
     display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
+    flex-direction: column;
+    gap: 0.15rem;
   }
 
-  span:last-child {
-    white-space: nowrap;
+  .itemName {
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .itemCalc {
+    font-size: 0.8rem;
   }
 }
 
