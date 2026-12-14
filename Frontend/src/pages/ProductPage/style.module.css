@@ -333,14 +333,9 @@ img.check {
 
 /* Side by side; wraps under each other when the column gets too narrow */
 .action {
-  width: min(100%, 19rem);
-  min-height: 88px;
-  height: auto;
-  padding: 0.5rem 1rem;
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.2;
-  scale: 1;
+  /* Standard .btn height and type; only wider so the label fits */
+  width: auto;
+  min-width: 16rem;
 }
 
 /* Live region around .added: no box of its own, so no extra gap while empty */
