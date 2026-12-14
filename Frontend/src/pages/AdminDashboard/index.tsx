@@ -64,11 +64,13 @@ export default function AdminDashboard() {
           )}
         </div>
 
-        <Warnings isAdmin={isAdmin} />
+        <div className={s.overview}>
+          <Warnings isAdmin={isAdmin} />
 
-        <div className={s.cards}>
-          <WorkshopCard buggies={stats.data?.buggies} />
-          {isAdmin ? <AdminCards accounts={stats.data?.accounts} /> : <TechniekerCards />}
+          <div className={s.cards}>
+            <WorkshopCard buggies={stats.data?.buggies} />
+            {isAdmin ? <AdminCards accounts={stats.data?.accounts} /> : <TechniekerCards />}
+          </div>
         </div>
 
         <RepairList

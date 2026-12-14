@@ -23,18 +23,43 @@
 
 /* ---------- shortcut cards ---------- */
 
-/* Square, compact tiles: 4 on a row on a laptop, fewer on smaller screens */
+/* Cards as a 2x2 grid with the warnings in a column beside them;
+   one column (warnings on top) on small screens */
+.overview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr 280px;
+    align-items: start;
+
+    .cards {
+      grid-row: 1;
+      grid-column: 1;
+    }
+
+    /* no warnings: the cards take the full width */
+    .cards:only-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: 1fr;
   gap: 0.75rem;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .card {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  aspect-ratio: 1; /* a minimum: grows when the content needs more */
   padding: 1.1rem;
   border-radius: 20px;
   background-color: var(--dashboard-tile-bg);
@@ -261,13 +286,11 @@ a.tile {
   color: inherit;
 }
 
-/* Warnings: what still needs doing, above the cards */
-/* Warnings: small cards side by side, above the tiles */
+/* Warnings: what still needs doing, stacked beside the cards */
 .warnings {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 0.75rem;
-  margin-bottom: 0.75rem;
 }
 
 .warning {
