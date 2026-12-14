@@ -58,7 +58,9 @@
     justify-self: start;
   }
 
+  /* Stays in the content column even when "Terug" is hidden */
   h1 {
+    grid-column: 2;
     font-size: clamp(44px, 5vw, 70px);
     line-height: 1.15;
   }
@@ -94,6 +96,10 @@
 
   .heading {
     gap: 1rem;
+
+    h1 {
+      grid-column: 1;
+    }
     padding-bottom: 2rem;
   }
 
