@@ -23,27 +23,31 @@
 
 /* ---------- shortcut cards ---------- */
 
+/* Square, compact tiles: 4 on a row on a laptop, fewer on smaller screens */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(40%, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.4rem;
-  border-radius: 16px;
+  gap: 0.4rem;
+  aspect-ratio: 1; /* a minimum: grows when the content needs more */
+  padding: 1.1rem;
+  border-radius: 20px;
   background-color: var(--dashboard-tile-bg);
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.4;
 
   h2 {
-    font-size: 22px;
+    margin-bottom: 0.25rem;
+    font-size: 18px;
   }
 
   p {
-    font-size: 15px;
+    font-size: 14px;
   }
 }
 
@@ -55,7 +59,10 @@
 
   :global(.btn) {
     width: auto;
-    min-width: 120px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    font-size: 14px;
   }
 }
 
@@ -68,7 +75,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 44px;
+    min-height: 32px;
     border-bottom: 1px solid var(--divider);
   }
 }
@@ -128,10 +135,6 @@ a.tile {
   &:focus-visible {
     border-color: var(--txt-dark);
   }
-}
-
-.active {
-  border-color: var(--txt-dark);
 }
 
 .count {
@@ -217,7 +220,8 @@ a.tile {
 }
 
 /* status colours, shared by the tiles and the select (the chevron follows color) */
-.te_herstellen {
+.te_herstellen,
+.onderhoud {
   background-color: var(--status-te_herstellen-bg);
   color: var(--status-te_herstellen-txt);
 }
@@ -258,37 +262,43 @@ a.tile {
 }
 
 /* Warnings: what still needs doing, above the cards */
+/* Warnings: small cards side by side, above the tiles */
 .warnings {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .warning {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
-  padding: 0.8rem 1.2rem;
-  border-left: 6px solid var(--accent-pink);
-  border-radius: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
   background-color: var(--dashboard-tile-bg);
+  font-size: 14px;
   line-height: 1.4;
 
-  p {
-    flex: 1;
-    min-width: 16rem;
+  /* "!" mark in front of the first line */
+  &::before {
+    content: "!";
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent-pink);
+    border-radius: 50%;
+    color: var(--accent-pink);
+    font-size: 13px;
+    font-weight: 700;
   }
 
   summary {
     font-weight: 500;
     cursor: pointer;
   }
-}
-
-details.warning {
-  display: block;
 }
 
 .warningActions {

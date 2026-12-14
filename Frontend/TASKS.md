@@ -390,7 +390,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 **Dashboard (image 25, 598:15528)**
 - [x] Intro copy: "Hieronder vindt u een overzicht van alles" + line break + "wat u moet weten als admin."
 - [x] Minimum price banner copy: "De huidige minimumprijs is €15,60. Is deze nog actueel?" with buttons "Ja" and "Nee, pas aan".
-- [ ] Banners/cards: designer doesn't like the design; make them less rectangular, more square and condensed.
+- [x] Banners/cards: designer doesn't like the design; make them less rectangular, more square and condensed.
 - [x] Werkplaats card: "In inspectie" → "Inspectie".
 - [x] Instellingen card: "Minimumprijs/dag" → "Minimumprijs per dag", "Buffer" → "Verhuur buffer".
 - [x] Accounts card (copy only): "Techniekers" → "Medewerkers Arlette", "Vrijwilligers" → "Vrijwilligers Babytheek".
@@ -425,7 +425,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [ ] Image 43 (600:15584): Kiara checks it later against Notion. Nothing to do yet.
 
 **Overzicht buggy's (image 45, 600:15590)**
-- [ ] Use "Onderhoud" (as in the werkplaats) for the repair statuses in the tiles and the status dropdown.
+- [x] Use "Onderhoud" (as in the werkplaats) for the repair statuses in the tiles and the status dropdown.
 
 ### Endpoint status (backend ticks when live; frontend removes the mock)
 - [x] auth (`/login`, `/logout`, `/me`)

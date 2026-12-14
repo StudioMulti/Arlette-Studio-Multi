@@ -12,17 +12,27 @@ import { statusLabels } from "@/lib/labels";
 import Warnings from "./Warnings";
 import s from "./style.module.css";
 
-/** Status tiles; gereserveerd = reserved by an order. Uitgeleend is for admins only. */
-const TILES: BuggyStatus[] = ["gereserveerd", "uitgeleend", "te_herstellen", "in_reparatie", "beschikbaar"];
-const ADMIN_TILES: BuggyStatus[] = ["uitgeleend"];
-/** Tile names that differ from the status label: gereserveerd buggies are the werkplaats' Reservaties. */
-const TILE_LABELS: Partial<Record<BuggyStatus, string>> = { gereserveerd: "Reservaties" };
+/**
+ * Status tiles; gereserveerd = reserved by an order, onderhoud = te herstellen + in reparatie (one tile, named
+ * like the werkplaats tab). Uitgeleend is for admins only.
+ */
+type TileId = "gereserveerd" | "uitgeleend" | "onderhoud" | "beschikbaar";
+const TILES: { id: TileId; label: string; statuses: BuggyStatus[]; to?: string; adminOnly?: boolean }[] = [
+  { id: "gereserveerd", label: "Reservaties", statuses: ["gereserveerd"], to: "/admin/werkplaats?tab=reservaties" },
+  { id: "uitgeleend", label: "Uitgeleend", statuses: ["uitgeleend"], adminOnly: true },
+  { id: "onderhoud", label: "Onderhoud", statuses: ["te_herstellen", "in_reparatie"], to: "/admin/werkplaats?tab=onderhoud" },
+  { id: "beschikbaar", label: "Beschikbaar", statuses: ["beschikbaar"] },
+];
+/** The repair list's select: both repair statuses read as Onderhoud, the difference stays visible. */
+const SELECT_LABELS: Partial<Record<BuggyStatus, string>> = {
+  te_herstellen: "Onderhoud: te herstellen",
+  in_reparatie: "Onderhoud: in reparatie",
+};
 
 const REPAIR: BuggyStatus[] = ["te_herstellen", "in_reparatie"];
 /** What the repair list's select can switch to; "uitgeleend" only comes from rentals. */
 const SELECTABLE: BuggyStatus[] = ["te_herstellen", "in_reparatie", "beschikbaar"];
 
-type Filter = "open" | BuggyStatus;
 
 const ACCOUNT_LABELS: Record<Role, string> = {
   admin: "Admins",
@@ -188,12 +198,11 @@ function RepairList({
   const { data, error, loading } = useApi(() => getBuggies({ all: true, status: REPAIR }), []);
   // Local copy so a buggy set to "beschikbaar" can leave the open list without a refetch
   const [changed, setChanged] = useState<Record<number, Buggy>>({});
-  const [filter, setFilter] = useState<Filter>("open");
   const [saveError, setSaveError] = useState<string | null>(null);
 
   const rows = (data ?? [])
     .map((b) => changed[b.id] ?? b)
-    .filter((b) => (filter === "open" ? REPAIR.includes(b.status) : b.status === filter));
+    .filter((b) => REPAIR.includes(b.status));
 
   const change = async (buggy: Buggy, status: BuggyStatus): Promise<void> => {
     setSaveError(null);
@@ -210,35 +219,23 @@ function RepairList({
     <section className={s.repair}>
       <h2>Overzicht buggy&rsquo;s</h2>
 
-      {/* Repair tiles double as filter; click again for all open */}
       <div className={s.tiles} role="group" aria-label="Buggy’s per status">
-        {TILES.filter((status) => isAdmin || !ADMIN_TILES.includes(status)).map((status) => {
+        {TILES.filter((tile) => isAdmin || !tile.adminOnly).map((tile) => {
           const label = (
             <>
-              <span>{TILE_LABELS[status] ?? statusLabels[status]}:</span>
-              <strong className={s.count}>{counts ? counts[status] : "–"}</strong>
+              <span>{tile.label}:</span>
+              <strong className={s.count}>
+                {counts ? tile.statuses.reduce((sum, status) => sum + counts[status], 0) : "–"}
+              </strong>
             </>
           );
-          // Gereserveerd opens the werkplaats on its reservations
-          if (status === "gereserveerd") {
-            return (
-              <Link key={status} className={`${s.tile} ${s[status]}`} to="/admin/werkplaats?tab=reservaties">
-                {label}
-              </Link>
-            );
-          }
-          return REPAIR.includes(status) ? (
-            <button
-              key={status}
-              type="button"
-              className={`${s.tile} ${s[status]} ${filter === status ? s.active : ""}`}
-              aria-pressed={filter === status}
-              onClick={() => setFilter(filter === status ? "open" : status)}
-            >
+          // Reservaties and Onderhoud open their werkplaats tab
+          return tile.to ? (
+            <Link key={tile.id} className={`${s.tile} ${s[tile.id]}`} to={tile.to}>
               {label}
-            </button>
+            </Link>
           ) : (
-            <div key={status} className={`${s.tile} ${s[status]}`}>
+            <div key={tile.id} className={`${s.tile} ${s[tile.id]}`}>
               {label}
             </div>
           );
@@ -275,7 +272,7 @@ function RepairList({
                 >
                   {SELECTABLE.map((status) => (
                     <option key={status} value={status}>
-                      {statusLabels[status]}
+                      {SELECT_LABELS[status] ?? statusLabels[status]}
                     </option>
                   ))}
                 </select>
