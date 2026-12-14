@@ -23,27 +23,11 @@
 
 /* ---------- shortcut cards ---------- */
 
-/* Cards as a 2x2 grid with the warnings in a column beside them;
-   one column (warnings on top) on small screens */
+/* Warnings full width on top, the cards below them */
 .overview {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.75rem;
-
-  @media (min-width: 900px) {
-    grid-template-columns: 1fr 280px;
-    align-items: start;
-
-    .cards {
-      grid-row: 1;
-      grid-column: 1;
-    }
-
-    /* no warnings: the cards take the full width */
-    .cards:only-child {
-      grid-column: 1 / -1;
-    }
-  }
 }
 
 .cards {
@@ -285,31 +269,34 @@ a.tile {
   color: inherit;
 }
 
-/* Warnings: what still needs doing, stacked beside the cards */
+/* Warnings: what still needs doing, stacked above the cards */
 .warnings {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-
-  >h2 {
-    font-size: 18px;
-  }
 }
 
+/* The card says it needs attention by itself: pink border, "!" mark on the right */
 .warning {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.6rem;
-  padding: 0.9rem 1rem;
+  padding: 0.9rem 3rem 0.9rem 1rem;
+  border: 2px solid var(--accent-pink);
   border-radius: 16px;
   background-color: var(--dashboard-tile-bg);
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 20px;
 
-  /* "!" mark in front of the first line */
+  /* "!" mark on the right, level with the first line; long text wraps beside it */
   &::before {
     content: "!";
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+    box-sizing: border-box;
     display: grid;
     place-items: center;
     width: 20px;
@@ -319,6 +306,7 @@ a.tile {
     color: var(--accent-pink);
     font-size: 13px;
     font-weight: 700;
+    line-height: 1; /* not the card's 20px: that overflows the 16px inside the ring and pushes the "!" down */
   }
 
   summary {
