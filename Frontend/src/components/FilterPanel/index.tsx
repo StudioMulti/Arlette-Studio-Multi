@@ -69,7 +69,8 @@ export default function FilterPanel({
     const [open, setOpen] = useState(false);
     const {data: brands} = useApi(getBrands, []);
     // Read once: after that the user opens and closes "Meer filters" themself.
-    const [moreOpenAtStart] = useState(() => !!(filters.brands?.length || filters.colors?.length));
+    const [moreOpen, setMoreOpen] = useState(() => !!(filters.brands?.length || filters.colors?.length));
+    const moreId = useId();
     // const { data: features } = useApi(getFeatures, []);
 
     const statuses = STATUSES[role];
@@ -181,9 +182,20 @@ export default function FilterPanel({
 
                 {/* Folded shut, unless a merk or kleur is already selected (e.g. from the URL). */}
                 {(brandNames.length > 0 || colors.length > 0 || showRepairDetail) && (
-                    <details className={s.more} open={moreOpenAtStart}>
-                        <summary>Meer filters</summary>
-                        <div className={s.moreBody}>
+                    <div className={`${s.more} ${moreOpen ? s.moreOpen : ""}`}>
+                        <button
+                            type="button"
+                            className={s.moreToggle}
+                            aria-expanded={moreOpen}
+                            aria-controls={moreId}
+                            onClick={() => setMoreOpen(!moreOpen)}
+                        >
+                            <span className={s.moreChevron} aria-hidden="true"/>
+                            <span>Meer filters</span>
+                        </button>
+                        {/* Stays in the DOM so it can animate like the sections above; inert while closed */}
+                        <div id={moreId} className={s.moreBody} inert={!moreOpen}>
+                        <div className={s.moreInner}>
                             {brandNames.length > 0 &&
                                 listSection(
                                     "Merk",
@@ -205,7 +217,8 @@ export default function FilterPanel({
                                         : []),
                                 ])}
                         </div>
-                    </details>
+                        </div>
+                    </div>
                 )}
 
                 {showRepairDetail && zones.length > 0 && (
