@@ -295,6 +295,7 @@
     width: 100%;
     max-width: 240px;
     height: 34px;
+    border-color: var(--accent-greenblue);
   }
 }
 
