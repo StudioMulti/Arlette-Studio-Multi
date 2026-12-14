@@ -53,9 +53,14 @@ export default function AccountForm({ volunteer, staff, onSaved }: Props) {
   const navigate = useNavigate();
   const { confirm, dialog } = useConfirm();
   // The overview's role filter (?rol=) picks the default role and is kept when going back
-  const { search } = useLocation();
+  const { search, key } = useLocation();
   const filtered = new URLSearchParams(search).get("rol");
-  const overview = `${OVERVIEW}${search}`;
+  // Closing steps back to the overview instead of stacking it on top of the dialog,
+  // so "Terug" there skips the dialog. Opened directly: no earlier entry, so replace it.
+  const toOverview = (): void => {
+    if (key === "default") void navigate(`${OVERVIEW}${search}`, { replace: true });
+    else void navigate(-1);
+  };
   const initialRole: Role =
     staff?.role ?? (!volunteer && (filtered === "admin" || filtered === "technieker") ? filtered : "vrijwilliger");
   const [role, setRole] = useState<Role>(initialRole);
@@ -93,7 +98,7 @@ export default function AccountForm({ volunteer, staff, onSaved }: Props) {
   const close = async (): Promise<void> => {
     if (saving) return;
     if (!done && dirty && !(await confirm(DISCARD))) return;
-    void navigate(overview);
+    toOverview();
   };
 
   const changeRole = (next: Role): void => {
@@ -125,7 +130,7 @@ export default function AccountForm({ volunteer, staff, onSaved }: Props) {
       ...(password ? { password } : {}),
     });
     onSaved();
-    void navigate(overview);
+    toOverview();
   };
 
   const addVolunteer = async (): Promise<void> => {
@@ -164,7 +169,7 @@ export default function AccountForm({ volunteer, staff, onSaved }: Props) {
     } finally {
       onSaved(); // the details are saved even if the photo fails
     }
-    void navigate(overview);
+    toOverview();
   };
 
   const submit = async (e: SyntheticEvent): Promise<void> => {
