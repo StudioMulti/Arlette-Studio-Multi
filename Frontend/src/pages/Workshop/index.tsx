@@ -139,7 +139,7 @@ export default function Workshop() {
     const error = rentals.error ?? buggies.error ?? actionError;
 
     return (
-        <div>
+        <div className={s.page}>
             {dialog}
             <Container>
                 <PageHeading title="Werkplaats" back>

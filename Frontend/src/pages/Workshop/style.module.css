@@ -1,3 +1,8 @@
+/* Same gap above the footer as PageHeading leaves below the header (its 10vh top padding) */
+.page {
+  padding-bottom: 10vh;
+}
+
 .tabs {
   display: flex;
   flex-wrap: wrap;
