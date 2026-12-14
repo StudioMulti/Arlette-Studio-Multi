@@ -382,6 +382,49 @@ Ask the designer which AdminDashboard variant is final. The "Kiara changes" one 
 - [ ] Responsive check: the volunteer flow is probably used on a tablet. Ask the designers.
 - [ ] Accessibility: labels on all inputs, alt text on buggy images, keyboard-usable wizard.
 
+### 5. Feedback web 12/12 (Figma page "design", section "feedbaCK WEB 12/12", 598:15526)
+Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is given per item; open the comment in Figma for its exact pin. 🔗 = needs backend work too (see "12. Feedback web 12/12" in `Backend/TASKS.md`).
+
+**Dashboard (image 25, 598:15528)**
+- [ ] Intro copy: "Hieronder vindt u een overzicht van alles" + line break + "wat u moet weten als admin."
+- [ ] Minimum price banner copy: "De huidige minimumprijs is €15,60. Is deze nog actueel?" with buttons "Ja" and "Nee, pas aan".
+- [ ] Banners/cards: designer doesn't like the design; make them less rectangular, more square and condensed.
+- [ ] Werkplaats card: "In inspectie" → "Inspectie".
+- [ ] Instellingen card: "Minimumprijs/dag" → "Minimumprijs per dag", "Buffer" → "Verhuur buffer".
+- [ ] Accounts card (copy only): "Techniekers" → "Medewerkers Arlette", "Vrijwilligers" → "Vrijwilligers Babytheek".
+- [ ] 🔗 "Buggy met ontbrekende info": model must always be required, so this case can't happen. BuggyForm: make Model a required field.
+
+**Werkplaats**
+- [ ] Intake tab (image 26, 599:15531): unclear how buggies get here ("Intake is enkel na donatie?"). Explain it in the empty state / subtitle, or link to "Nieuwe buggy toevoegen".
+- [ ] Buggy link in a werkplaats row (image 27/28, 599:15539): opening the buggy and pressing "Terug" must return to the werkplaats (same tab), not elsewhere.
+- [ ] Search bar (image 29, 600:15541): rounded and pink like the other inputs; text colour must be the regular font black (`#2F3130`?).
+- [ ] Uitgeleend tab (image 30, 600:15545): mark a rental "Te laat" when today is past its end date (and/or offer a "te laat binnen" option). Computed from `endDate`.
+- [ ] Onderhoud tab (image 31, 600:15548): when only "Kuisen" is to do, it still shows "Te herstellen" under it. Drop that line.
+- [ ] "Buiten gebruik stellen" dialog (image 32, 600:15551): fine for a technieker (propose). For an admin it should be the direct "Buiten gebruik" action, not a proposal.
+- [ ] 🔗 Buiten gebruik tab (image 33, 600:15554): "Houden, terug naar onderhoud" is wrong when the buggy came from inspectie. Label it after where it goes back to.
+- [ ] Onderhoud tab (image 34, 600:15557): option to see how many buggies are in circulation / beschikbaar.
+- [ ] **Designer (J G):** search bar on the Onderhoud tab too? (image 35, 600:15560)
+
+**Overzicht accounts (image 36–37, 600:15563 / 600:15566)**
+- [ ] Filter tabs (copy only): "Technieker" → "Medewerker", "Vrijwilliger" → "Babytheek".
+- [ ] Account dialog, "Soort account" (copy only): "Technieker" → "Medewerker".
+- [ ] 🔗 Hide the "Code" field: the code is always generated, for consistency.
+- [ ] 🔗 Babytheek dropdown only shows "Geen": every babytheek must be listed and selectable, and managing them stays under Overzicht Website → Babytheken.
+
+**Overzicht website (image 38–44)**
+- [ ] Side menu (image 38, 600:15569): remove the indent, line it up with "Instellingen".
+- [ ] Side menu (image 44, 600:15587): put the "Terug" button in the (sticky) side menu list, so it stays reachable while scrolling.
+- [ ] Types (image 39, 600:15572): 🔗 afkorting (prefix) can optionally be filled in when adding a type.
+- [ ] Types (image 39): confirm dialog/warning before "Verwijderen".
+- [ ] Checklist paspoort (image 39): padding back (block sits tight against the type cards); **designer (J G)** finds it unclear, wait for their input.
+- [ ] Checklist paspoort (image 40, 600:15575): check the spacing between "Toevoegen" and "Opslaan/Annuleren".
+- [ ] 🔗 Kenmerken (image 41, 600:15578): remove the whole section; kenmerken go away everywhere on the website (BuggyForm, product page, catalogue filter, FeatureManager). The "Wat zijn uw noden?" wizard becomes an extension of the existing catalogue filters (sets the same URL filter params and opens the catalogue), so the match result page and `/api/match` go too.
+- [ ] "Wijzigingen negeren" button (image 42, 600:15581): needs a background colour (beige).
+- [ ] Image 43 (600:15584): Kiara checks it later against Notion. Nothing to do yet.
+
+**Overzicht buggy's (image 45, 600:15590)**
+- [ ] Use "Onderhoud" (as in the werkplaats) for the repair statuses in the tiles and the status dropdown.
+
 ### Endpoint status (backend ticks when live; frontend removes the mock)
 - [x] auth (`/login`, `/logout`, `/me`)
 - [x] theme
@@ -527,5 +570,5 @@ Every `TODO` comment in `Frontend/src` and `Backend/src`, December 2026. Tick he
 - [x] ~~**Backend, team decision:** set the buggy to `uitgeleend` when a rental is created.~~ Obsolete: a rental now makes the buggy `gereserveerd`, the werkplaats moves it to `uitgeleend` on pickup. TODO comment removed.
 - [ ] **Backend:** replace the needs wizard info texts with the Figma copy (`Backend/src/scripts/seed.js:65`).
 - [ ] **Client:** legal basis, retention and host on the privacy page (`Frontend/src/pages/PrivacyPage/index.tsx:10`).
-- [ ] Re-enable "Kenmerken Buggy" on the product page once the design is confirmed (`Frontend/src/pages/ProductPage/index.tsx:166`).
+- [x] ~~Re-enable "Kenmerken Buggy" on the product page once the design is confirmed.~~ Obsolete: kenmerken go away everywhere (see "5. Feedback web 12/12").
 - [x] **Client + backend:** confirmed `pricePerDay × days`; was a placeholder (`pricePerDay × days`, `TODO(pricing)` in `Frontend/src/lib/rental.ts` and `Frontend/src/pages/CartPage`). See "Pricing formula for a rental period" in `Backend/TASKS.md`.

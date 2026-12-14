@@ -419,3 +419,14 @@ Since December 2026 (`f/buggy-passport-checklist`) the passport is the per-type 
 
 - [x] Mails (`19-babytheken`, MySQL `07-babytheken`): table `babytheken`, `users.babytheek_id`, `orders.babytheek_id` (copied from the volunteer), setting `arletteEmail`. Order, klaar, opgehaald, terug and the release of a returned buggy send mails; see README → Mails.
 - [x] Schema cleanup (`21-schema-cleanup`, MySQL `09-schema-cleanup`): `buggies.type_id`/`brand_id` are foreign keys (ON DELETE RESTRICT) instead of names, "past met" is the link table `buggy_compatibility` (both directions) instead of the JSON column `compatible_with`. Rentals lose `volunteer_id`, `contact_name`, `email`, `phone` (read from the order), `end_date` and `days` (computed from `start_date` + `months`); `order_id` is required, legacy rentals got an order of their own. Legacy `POST /api/rentals` removed. Indexes on the columns used in lookups. Expired sessions are deleted daily. Not run on MySQL yet.
+
+### 12. Feedback web 12/12 (Figma section "feedbaCK WEB 12/12", 598:15526)
+Backend halves of the 🔗 items in "5. Feedback web 12/12" in `Frontend/TASKS.md` (comments by Kiara, 2026-12-13).
+- [ ] **Model required**: `validateInput` rejects an empty `model` (`fields.model`). Existing buggies without a model need one (list them, or a migration placeholder). Update the contract (`model` no longer `""`) in both files.
+- [ ] **Reject a scrap proposal → previous status**: `DELETE /api/buggies/:id/scrap-proposal` always goes back to `te_herstellen`. Store the status before the proposal (e.g. `status_before_scrap`) and return to it (intake / te_inspecteren / te_herstellen / in_reparatie). Update the contract row.
+- [ ] **Admin scraps directly**: allow an admin to go straight to `afgeschreven`/buiten gebruik without a proposal (e.g. `POST /api/buggies/:id/scrap` from the same statuses as a proposal, with `scrapReason`). Agree with frontend.
+- [ ] **Volunteer code always generated**: `VolunteerInput.code` is ignored/rejected; the backend always generates it. Update the contract.
+- [ ] **Babytheek required for a volunteer**: no "Geen"; validate `babytheekId` on create/update. Check why the dropdown was empty (no babytheken seeded on the server?).
+- [ ] **Type afkorting optional**: `POST`/`PUT /api/buggy-types` accept an optional `prefix` (2 letters, unique), derived from the name when left out. Update the contract.
+- [ ] **Remove kenmerken**: features are dropped from the site. The needs wizard is now just an extension of the catalogue filters (`GET /api/buggies` query params), so `POST /api/match` goes too. Remove `features` from `Buggy`/`BuggyInput`, the `/api/features` and `/api/feature-categories` endpoints and the tables (migration).
+- [ ] Optional: `overdue` flag on `StaffRental` (endDate < today, not returned), if the frontend shouldn't compute "Te laat" itself.
