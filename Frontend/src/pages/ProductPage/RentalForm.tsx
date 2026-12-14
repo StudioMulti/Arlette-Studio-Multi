@@ -15,6 +15,7 @@ export function PeriodPanel({
   form: RentalForm;
   bufferDays: number;
 }) {
+  const headingId = useId();
   const monthsId = useId();
   const monthsErrorId = useId();
   const pickupId = useId();
@@ -30,12 +31,12 @@ export function PeriodPanel({
 
   return (
     <form className={s.period} onSubmit={handleSubmit} noValidate>
-      <h3>Huurperiode</h3>
+      <h3 id={headingId}>Huurperiode</h3>
 
       <div className={s.months}>
-        <label htmlFor={monthsId}>Huurperiode:</label>
         <select
           id={monthsId}
+          aria-labelledby={headingId}
           value={months}
           aria-invalid={!!errors.months || undefined}
           aria-describedby={errors.months ? monthsErrorId : undefined}

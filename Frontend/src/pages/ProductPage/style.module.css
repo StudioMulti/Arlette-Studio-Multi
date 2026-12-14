@@ -275,10 +275,6 @@ img.check {
   flex-direction: column;
   gap: 0.35rem;
 
-  label {
-    font-size: 1.25rem;
-  }
-
   select {
     width: 12rem;
     height: 36px;
@@ -296,8 +292,10 @@ img.check {
   flex-direction: column;
   gap: 0.35rem;
 
+  /* Same look as the "Huurperiode" heading */
   label {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
   }
 }
 
