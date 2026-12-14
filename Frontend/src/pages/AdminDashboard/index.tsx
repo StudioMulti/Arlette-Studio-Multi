@@ -26,8 +26,8 @@ type Filter = "open" | BuggyStatus;
 
 const ACCOUNT_LABELS: Record<Role, string> = {
   admin: "Admins",
-  technieker: "Techniekers",
-  vrijwilliger: "Vrijwilligers",
+  technieker: "Medewerkers Arlette",
+  vrijwilliger: "Vrijwilligers Babytheek",
 };
 
 /** Dashboard for admins and techniekers: shortcut cards, the repair list and the status tiles. */
@@ -41,7 +41,11 @@ export default function AdminDashboard() {
       <Container>
         <div className={s.heading}>
           <h1>Welkom{user ? `, ${user.firstName}` : ""}</h1>
-          <p>Hieronder vindt u een overzicht van alles wat u moet weten als {isAdmin ? "admin" : "technieker"}.</p>
+          <p>
+            Hieronder vindt u een overzicht van alles
+            <br />
+            wat u moet weten als {isAdmin ? "admin" : "technieker"}.
+          </p>
           {/* A technieker has no prices, so no catalogue */}
           {isAdmin && (
             <Link className="btn" to="/catalogus">
@@ -95,9 +99,9 @@ function AdminCards({ accounts }: { accounts?: Record<Role, number> }) {
       <section className={s.card}>
         <h2>Instellingen</h2>
         <dl className={s.settings}>
-          <dt>Minimumprijs/dag</dt>
+          <dt>Minimumprijs per dag</dt>
           <dd>{settings ? formatEuros(settings.minimumPrice ?? 0) : "–"}</dd>
-          <dt>Buffer</dt>
+          <dt>Verhuur buffer</dt>
           <dd>{settings ? `${settings.bufferDays}–${settings.maxBufferDays} dagen` : "–"}</dd>
           <dt>Max. huurtermijn</dt>
           <dd>{settings ? `${settings.maxRentalDays} ${settings.maxRentalDays === 1 ? "dag" : "dagen"}` : "–"}</dd>
@@ -127,7 +131,7 @@ function WorkshopCard({ buggies }: { buggies?: Record<BuggyStatus, number> }) {
   const waiting: [BuggyStatus, string][] = [
     ["intake", "Intake"],
     ["gereserveerd", "Reservaties"],
-    ["te_inspecteren", "In inspectie"],
+    ["te_inspecteren", "Inspectie"],
     ["af_te_schrijven", "Buiten gebruik"],
   ];
   return (

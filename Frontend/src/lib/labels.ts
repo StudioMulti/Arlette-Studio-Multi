@@ -41,7 +41,7 @@ export function buggyTitle(buggy: Pick<Buggy, "brand" | "name">): string {
 
 export const roleLabels: Record<Role, string> = {
   admin: "Admin",
-  technieker: "Technieker",
+  technieker: "Medewerker",
   vrijwilliger: "Vrijwilliger",
 };
 

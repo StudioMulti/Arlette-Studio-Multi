@@ -44,16 +44,14 @@ export default function Warnings({ isAdmin }: { isAdmin: boolean }) {
       {priceDue && settings.data && (
         <div className={s.warning} role="status">
           <p>
-            De minimumprijs ({formatEuros(settings.data.minimumPrice ?? 0)}/dag) is{" "}
-            {settings.data.minimumPriceCheckedAt ? "al meer dan een jaar" : "nog nooit"} nagekeken.
-            Is die nog houdbaar?
+            De huidige minimumprijs is {formatEuros(settings.data.minimumPrice ?? 0)}. Is deze nog actueel?
           </p>
           <div className={s.warningActions}>
             <button className="btnSmall" type="button" disabled={busy} onClick={() => void confirm()}>
-              Nog steeds ok
+              Ja
             </button>
             <Link className={`btnSmall ${s.warningOff}`} to="/admin/website">
-              Aanpassen
+              Nee, pas aan
             </Link>
           </div>
           <ErrorText className={s.warningError}>{error}</ErrorText>

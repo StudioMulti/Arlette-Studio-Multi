@@ -27,7 +27,7 @@ type RoleFilter = "alle" | Role;
 /** "?rol=" values; anything else shows every account. */
 const FILTERS: { value: RoleFilter; label: string }[] = [
   { value: "alle", label: "Alle" },
-  ...(["admin", "technieker", "vrijwilliger"] as const).map((value) => ({ value, label: roleLabels[value] })),
+  ...(["admin", "technieker", "vrijwilliger"] as const).map((value) => ({ value, label: value === "vrijwilliger" ? "Babytheek" : roleLabels[value] })),
 ];
 
 interface Row {

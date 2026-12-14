@@ -386,12 +386,12 @@ Ask the designer which AdminDashboard variant is final. The "Kiara changes" one 
 Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is given per item; open the comment in Figma for its exact pin. 🔗 = needs backend work too (see "12. Feedback web 12/12" in `Backend/TASKS.md`).
 
 **Dashboard (image 25, 598:15528)**
-- [ ] Intro copy: "Hieronder vindt u een overzicht van alles" + line break + "wat u moet weten als admin."
-- [ ] Minimum price banner copy: "De huidige minimumprijs is €15,60. Is deze nog actueel?" with buttons "Ja" and "Nee, pas aan".
+- [x] Intro copy: "Hieronder vindt u een overzicht van alles" + line break + "wat u moet weten als admin."
+- [x] Minimum price banner copy: "De huidige minimumprijs is €15,60. Is deze nog actueel?" with buttons "Ja" and "Nee, pas aan".
 - [ ] Banners/cards: designer doesn't like the design; make them less rectangular, more square and condensed.
-- [ ] Werkplaats card: "In inspectie" → "Inspectie".
-- [ ] Instellingen card: "Minimumprijs/dag" → "Minimumprijs per dag", "Buffer" → "Verhuur buffer".
-- [ ] Accounts card (copy only): "Techniekers" → "Medewerkers Arlette", "Vrijwilligers" → "Vrijwilligers Babytheek".
+- [x] Werkplaats card: "In inspectie" → "Inspectie".
+- [x] Instellingen card: "Minimumprijs/dag" → "Minimumprijs per dag", "Buffer" → "Verhuur buffer".
+- [x] Accounts card (copy only): "Techniekers" → "Medewerkers Arlette", "Vrijwilligers" → "Vrijwilligers Babytheek".
 - [ ] 🔗 "Buggy met ontbrekende info": model must always be required, so this case can't happen. BuggyForm: make Model a required field.
 
 **Werkplaats**
@@ -406,8 +406,8 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [ ] **Designer (J G):** search bar on the Onderhoud tab too? (image 35, 600:15560)
 
 **Overzicht accounts (image 36–37, 600:15563 / 600:15566)**
-- [ ] Filter tabs (copy only): "Technieker" → "Medewerker", "Vrijwilliger" → "Babytheek".
-- [ ] Account dialog, "Soort account" (copy only): "Technieker" → "Medewerker".
+- [x] Filter tabs (copy only): "Technieker" → "Medewerker", "Vrijwilliger" → "Babytheek".
+- [x] Account dialog, "Soort account" (copy only): "Technieker" → "Medewerker".
 - [ ] 🔗 Hide the "Code" field: the code is always generated, for consistency.
 - [ ] 🔗 Babytheek dropdown only shows "Geen": every babytheek must be listed and selectable, and managing them stays under Overzicht Website → Babytheken.
 

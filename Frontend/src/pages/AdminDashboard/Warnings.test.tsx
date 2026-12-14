@@ -45,6 +45,6 @@ describe("dashboard warnings", () => {
     expect(tech).toContain("1 buggy met ontbrekende info");
     expect(tech).toContain("foto");
     expect(tech).not.toContain("minimumprijs");
-    expect(render(true)).toContain("nog nooit");
+    expect(render(true)).toContain("Is deze nog actueel?");
   });
 });
