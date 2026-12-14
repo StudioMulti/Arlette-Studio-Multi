@@ -58,6 +58,14 @@ const formatDate = (iso: string | null): string =>
  * Rentals: prep → pickup → back. Buggies: intake (new) or inspection → repair/cleaning → beschikbaar, or a scrap proposal
  * that only an admin can confirm.
  */
+
+/** Where "Houden" sends a buggy back to, after the werkplaats tab it lands in. */
+const KEEP_TARGET: Partial<Record<BuggyStatus, string>> = {
+    intake: "intake",
+    te_inspecteren: "inspectie",
+    te_herstellen: "onderhoud",
+    in_reparatie: "onderhoud",
+};
 export default function Workshop() {
     const isAdmin = useAuth().user?.role === "admin";
     const tabs = TABS.filter((t) => isAdmin || !t.adminOnly);
@@ -241,7 +249,7 @@ export default function Workshop() {
                                             </button>
                                             <button className={`btnSmall ${s.off}`} disabled={busy}
                                                     onClick={() => void act(() => rejectScrap(b.id))}>
-                                                Houden, terug naar onderhoud
+                                                Houden, terug naar {KEEP_TARGET[b.statusBeforeScrap ?? "te_herstellen"] ?? "onderhoud"}
                                             </button>
                                         </>
                                     ) : (

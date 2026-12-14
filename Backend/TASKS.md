@@ -90,10 +90,12 @@ interface Buggy {
   repairDone: boolean;        // werkplaats: repair done in onderhoud (false if never needed)
   cleaningDone: boolean;      // werkplaats: cleaning done in onderhoud (false if never needed)
   scrappedAt: string | null;  // ISO time an admin scrapped it; deleted 14 days later
+  scrapReason: string | null; // why it was proposed for scrapping
+  statusBeforeScrap: BuggyStatus | null; // where it was proposed from; "keep it" goes back there
   createdAt: string;
 }
 
-type BuggyInput = Omit<Buggy, "id" | "code" | "images" | "createdAt" | "needsRepair" | "needsCleaning" | "scrappedAt">;
+type BuggyInput = Omit<Buggy, "id" | "code" | "images" | "createdAt" | "needsRepair" | "needsCleaning" | "scrappedAt" | "scrapReason" | "statusBeforeScrap">;
 
 interface Brand { id: number; name: string; short: string; buggyCount: number }   // short = exactly 3 chars, used in codes
 interface BuggyType {        // prefix = first 2 letters, derived
@@ -249,7 +251,7 @@ interface Order {
 | POST | `/api/buggies/:id/inspection` | admin, technieker | `{ needsRepair, needsCleaning, proposeScrap?, scrapReason? }` | `Buggy`: nothing → beschikbaar (rental afgerond); else te_herstellen; proposeScrap → af_te_schrijven (scrapReason required, max 500). 409 unless intake or te_inspecteren |
 | PATCH | `/api/buggies/:id/maintenance` | admin, technieker | `{ repaired?: true, cleaned?: true }` | `Buggy`; both done → beschikbaar (rental afgerond). 409 unless te_herstellen/in_reparatie |
 | POST | `/api/buggies/:id/scrap-proposal` | admin, technieker | `{ scrapReason }` (required, max 500) | `Buggy` (af_te_schrijven, `scrapReason` set), from intake/te_inspecteren/te_herstellen/in_reparatie |
-| DELETE | `/api/buggies/:id/scrap-proposal` | admin | – | `Buggy` (back to te_herstellen, `scrapReason` cleared) |
+| DELETE | `/api/buggies/:id/scrap-proposal` | admin | – | `Buggy` (back to `statusBeforeScrap`: intake, te_inspecteren or onderhoud; te_herstellen if unknown. `scrapReason` cleared) |
 | POST | `/api/buggies/:id/scrap` | admin | – | `Buggy` (afgeschreven, `scrappedAt` set). 409 if gereserveerd/uitgeleend. Deleted 14 days later by a daily job, with its rentals |
 | DELETE | `/api/buggies/:id/scrap` | admin | – | `Buggy` (undo, back to te_herstellen) |
 | GET | `/api/volunteers` | admin | – | `Volunteer[]` |
@@ -423,7 +425,7 @@ Since December 2026 (`f/buggy-passport-checklist`) the passport is the per-type 
 ### 12. Feedback web 12/12 (Figma section "feedbaCK WEB 12/12", 598:15526)
 Backend halves of the 🔗 items in "5. Feedback web 12/12" in `Frontend/TASKS.md` (comments by Kiara, 2026-12-13).
 - [ ] **Model required**: `validateInput` rejects an empty `model` (`fields.model`). Existing buggies without a model need one (list them, or a migration placeholder). Update the contract (`model` no longer `""`) in both files.
-- [ ] **Reject a scrap proposal → previous status**: `DELETE /api/buggies/:id/scrap-proposal` always goes back to `te_herstellen`. Store the status before the proposal (e.g. `status_before_scrap`) and return to it (intake / te_inspecteren / te_herstellen / in_reparatie). Update the contract row.
+- [x] **Reject a scrap proposal → previous status** (`25-status-before-scrap`, MySQL `13-status-before-scrap`; `Buggy.statusBeforeScrap`): `DELETE /api/buggies/:id/scrap-proposal` always goes back to `te_herstellen`. Store the status before the proposal (e.g. `status_before_scrap`) and return to it (intake / te_inspecteren / te_herstellen / in_reparatie). Update the contract row.
 - [ ] **Admin scraps directly**: allow an admin to go straight to `afgeschreven`/buiten gebruik without a proposal (e.g. `POST /api/buggies/:id/scrap` from the same statuses as a proposal, with `scrapReason`). Agree with frontend.
 - [ ] **Volunteer code always generated**: `VolunteerInput.code` is ignored/rejected; the backend always generates it. Update the contract.
 - [ ] **Babytheek required for a volunteer**: no "Geen"; validate `babytheekId` on create/update. Check why the dropdown was empty (no babytheken seeded on the server?).

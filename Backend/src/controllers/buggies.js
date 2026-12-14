@@ -243,6 +243,7 @@ export async function inspect(req, res) {
       const scrapReason = req.body.scrapReason.trim();
       await Buggies.setBuggyState(buggy.id, {
         status: 'af_te_schrijven', needsRepair, needsCleaning, ...NOTHING_DONE, scrapReason,
+        statusBeforeScrap: buggy.status,
       });
     } else if (needsRepair || needsCleaning) {
       await Buggies.setBuggyState(buggy.id, { status: 'te_herstellen', needsRepair, needsCleaning, ...NOTHING_DONE });
@@ -283,16 +284,23 @@ export async function proposeScrap(req, res) {
   await validate(req.body, { scrapReason: scrapReasonError });
   const buggy = await inStatus(req, [...INSPECTION_STATUSES, 'te_herstellen', 'in_reparatie'],
     'Alleen een buggy in inspectie of onderhoud kan buiten gebruik gesteld worden');
-  await Buggies.setBuggyState(buggy.id, { status: 'af_te_schrijven', scrapReason: req.body.scrapReason.trim() });
+  await Buggies.setBuggyState(buggy.id, {
+    status: 'af_te_schrijven', scrapReason: req.body.scrapReason.trim(), statusBeforeScrap: buggy.status,
+  });
   res.json(await Buggies.findBuggy(buggy.id));
 }
 
-/** Admin: keep the buggy after all, it goes back to the repair list. */
+/**
+ * Admin: keep the buggy after all. It goes back to where it was proposed from (intake, inspectie or onderhoud);
+ * proposals from before that was stored go to te_herstellen.
+ */
 export async function rejectScrap(req, res) {
   const buggy = await inStatus(req, ['af_te_schrijven'], 'Deze buggy is niet buiten gebruik gesteld');
+  const back = buggy.statusBeforeScrap ?? 'te_herstellen';
   await db.transaction(async () => {
-    await Buggies.setBuggyState(buggy.id, { scrapReason: null });
-    await applyManualStatus(buggy, 'te_herstellen');
+    await Buggies.setBuggyState(buggy.id, { scrapReason: null, statusBeforeScrap: null });
+    if (INSPECTION_STATUSES.includes(back)) await Buggies.setBuggyState(buggy.id, { status: back });
+    else await applyManualStatus(buggy, back);
   });
   res.json(await Buggies.findBuggy(buggy.id));
 }
@@ -315,7 +323,7 @@ export async function scrap(req, res) {
 export async function unscrap(req, res) {
   const buggy = await inStatus(req, ['afgeschreven'], 'Deze buggy is niet afgeschreven');
   await db.transaction(async () => {
-    await Buggies.setBuggyState(buggy.id, { scrappedAt: null, scrapReason: null });
+    await Buggies.setBuggyState(buggy.id, { scrappedAt: null, scrapReason: null, statusBeforeScrap: null });
     await applyManualStatus(buggy, 'te_herstellen');
   });
   res.json(await Buggies.findBuggy(buggy.id));

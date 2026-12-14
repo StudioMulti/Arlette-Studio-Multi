@@ -165,6 +165,8 @@ describe('intake', () => {
     const broken = (await admin.post('/api/buggies').send(input('beschikbaar'))).body;
     const scrap = await tech.post(`/api/buggies/${broken.id}/scrap-proposal`).send({ scrapReason: 'Kapot geleverd' });
     assert.equal(scrap.body.status, 'af_te_schrijven');
+    const kept = await admin.delete(`/api/buggies/${broken.id}/scrap-proposal`);
+    assert.deepEqual([kept.body.status, kept.body.statusBeforeScrap], ['intake', null], 'back to intake');
   });
 
   test('intake cannot be skipped by hand', async () => {
@@ -186,7 +188,7 @@ describe('scrapping', () => {
     assert.equal((await tech.delete(`/api/buggies/${buggy.id}/scrap-proposal`)).status, 403);
 
     const rejected = await admin.delete(`/api/buggies/${buggy.id}/scrap-proposal`);
-    assert.deepEqual([rejected.body.status, rejected.body.scrapReason], ['te_herstellen', null]);
+    assert.deepEqual([rejected.body.status, rejected.body.scrapReason], ['te_inspecteren', null], 'back to inspectie');
     assert.equal((await tech.post(`/api/buggies/${buggy.id}/scrap-proposal`)).status, 400, 'reason required');
     const reproposed = await tech.post(`/api/buggies/${buggy.id}/scrap-proposal`).send({ scrapReason: '  Wiel kapot  ' });
     assert.deepEqual([reproposed.body.status, reproposed.body.scrapReason], ['af_te_schrijven', 'Wiel kapot']);

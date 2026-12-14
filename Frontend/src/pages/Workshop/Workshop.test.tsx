@@ -12,7 +12,7 @@ const buggy = (over: Partial<Buggy>): Buggy => ({
   brand: "Belino", model: "", color: null, seatType: null, status: "beschikbaar",
   zone: "1A", maxWeightKg: 15, maxRentalMonths: 12, features: [], compatibleWith: [],
   pricePerDay: 100, description: "", images: [], isNew: false, needsRepair: false, needsCleaning: false,
-  repairDone: false, cleaningDone: false, scrappedAt: null, scrapReason: null, createdAt: "", ...over,
+  repairDone: false, cleaningDone: false, scrappedAt: null, scrapReason: null, statusBeforeScrap: null, createdAt: "", ...over,
 });
 
 const data = {

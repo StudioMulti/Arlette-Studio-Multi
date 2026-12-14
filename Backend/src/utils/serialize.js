@@ -45,6 +45,7 @@ export function serializeBuggy(row) {
     cleaningDone: Boolean(row.cleaning_done),
     scrappedAt: row.scrapped_at ?? null,
     scrapReason: row.scrap_reason ?? null,
+    statusBeforeScrap: row.status_before_scrap ?? null,
     createdAt: row.created_at,
   };
 }

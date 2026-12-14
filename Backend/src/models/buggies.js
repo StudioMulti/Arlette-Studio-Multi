@@ -136,6 +136,7 @@ export function setBuggyStatus(id, status) {
 const STATE_COLUMNS = {
   status: 'status', needsRepair: 'needs_repair', needsCleaning: 'needs_cleaning',
   repairDone: 'repair_done', cleaningDone: 'cleaning_done', scrappedAt: 'scrapped_at', scrapReason: 'scrap_reason',
+  statusBeforeScrap: 'status_before_scrap',
 };
 
 /** Updates the werkplaats fields that are given (see STATE_COLUMNS). */

@@ -58,10 +58,11 @@ export interface Buggy {
   cleaningDone: boolean;      // werkplaats: cleaning done in onderhoud (false if never needed)
   scrappedAt: string | null;  // ISO time an admin scrapped it
   scrapReason: string | null; // why it was proposed for scrapping
+  statusBeforeScrap: BuggyStatus | null; // where it was proposed from; "keep it" goes back there
   createdAt: string;
 }
 
-export type BuggyInput = Omit<Buggy, "id" | "code" | "images" | "createdAt" | "needsRepair" | "needsCleaning" | "repairDone" | "cleaningDone" | "scrappedAt" | "scrapReason">;
+export type BuggyInput = Omit<Buggy, "id" | "code" | "images" | "createdAt" | "needsRepair" | "needsCleaning" | "repairDone" | "cleaningDone" | "scrappedAt" | "scrapReason" | "statusBeforeScrap">;
 
 export interface Brand {
   id: number;

@@ -90,10 +90,12 @@ interface Buggy {
   repairDone: boolean;        // werkplaats: repair done in onderhoud (false if never needed)
   cleaningDone: boolean;      // werkplaats: cleaning done in onderhoud (false if never needed)
   scrappedAt: string | null;  // ISO time an admin scrapped it; deleted 14 days later
+  scrapReason: string | null; // why it was proposed for scrapping
+  statusBeforeScrap: BuggyStatus | null; // where it was proposed from; "keep it" goes back there
   createdAt: string;
 }
 
-type BuggyInput = Omit<Buggy, "id" | "code" | "images" | "createdAt" | "needsRepair" | "needsCleaning" | "scrappedAt">;
+type BuggyInput = Omit<Buggy, "id" | "code" | "images" | "createdAt" | "needsRepair" | "needsCleaning" | "scrappedAt" | "scrapReason" | "statusBeforeScrap">;
 
 interface Brand { id: number; name: string; short: string; buggyCount: number }   // short = exactly 3 chars, used in codes
 interface BuggyType {        // prefix = first 2 letters, derived
@@ -250,7 +252,7 @@ interface Order {
 | POST | `/api/buggies/:id/inspection` | admin, technieker | `{ needsRepair, needsCleaning, proposeScrap?, scrapReason? }` | `Buggy`: nothing → beschikbaar (rental afgerond); else te_herstellen; proposeScrap → af_te_schrijven (scrapReason required, max 500). 409 unless intake or te_inspecteren |
 | PATCH | `/api/buggies/:id/maintenance` | admin, technieker | `{ repaired?: true, cleaned?: true }` | `Buggy`; both done → beschikbaar (rental afgerond). 409 unless te_herstellen/in_reparatie |
 | POST | `/api/buggies/:id/scrap-proposal` | admin, technieker | `{ scrapReason }` (required, max 500) | `Buggy` (af_te_schrijven, `scrapReason` set), from intake/te_inspecteren/te_herstellen/in_reparatie |
-| DELETE | `/api/buggies/:id/scrap-proposal` | admin | – | `Buggy` (back to te_herstellen, `scrapReason` cleared) |
+| DELETE | `/api/buggies/:id/scrap-proposal` | admin | – | `Buggy` (back to `statusBeforeScrap`: intake, te_inspecteren or onderhoud; te_herstellen if unknown. `scrapReason` cleared) |
 | POST | `/api/buggies/:id/scrap` | admin | – | `Buggy` (afgeschreven, `scrappedAt` set). 409 if gereserveerd/uitgeleend. Deleted 14 days later by a daily job, with its rentals |
 | DELETE | `/api/buggies/:id/scrap` | admin | – | `Buggy` (undo, back to te_herstellen) |
 | GET | `/api/volunteers` | admin | – | `Volunteer[]` |
@@ -401,7 +403,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [ ] Uitgeleend tab (image 30, 600:15545): mark a rental "Te laat" when today is past its end date (and/or offer a "te laat binnen" option). Computed from `endDate`.
 - [x] Onderhoud tab (image 31, 600:15548): when only "Kuisen" is to do, it still shows "Te herstellen" under it. Drop that line.
 - [ ] "Buiten gebruik stellen" dialog (image 32, 600:15551): fine for a technieker (propose). For an admin it should be the direct "Buiten gebruik" action, not a proposal.
-- [ ] 🔗 Buiten gebruik tab (image 33, 600:15554): "Houden, terug naar onderhoud" is wrong when the buggy came from inspectie. Label it after where it goes back to.
+- [x] 🔗 Buiten gebruik tab (image 33, 600:15554): "Houden, terug naar onderhoud" is wrong when the buggy came from inspectie. Label it after where it goes back to.
 - [ ] Onderhoud tab (image 34, 600:15557): option to see how many buggies are in circulation / beschikbaar.
 - [ ] **Designer (J G):** search bar on the Onderhoud tab too? (image 35, 600:15560)
 
