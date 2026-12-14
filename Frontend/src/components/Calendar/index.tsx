@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toIsoDate, todayIso } from "@/lib/format";
-import { dayState } from "./days";
+import { dayState, monthGrid } from "./days";
 import s from "./style.module.css";
 
 interface Props {
@@ -23,13 +23,6 @@ const monthOf = (iso: string) => {
   const [y, m] = iso.split("-").map(Number);
   return { year: y, month: m - 1 };
 };
-
-/** Six Monday-first weeks around a month, as local dates. */
-function monthGrid(year: number, month: number): Date[] {
-  const first = new Date(year, month, 1);
-  const offset = (first.getDay() + 6) % 7; // Monday = 0
-  return Array.from({ length: 42 }, (_, i) => new Date(year, month, 1 - offset + i));
-}
 
 /**
  * "Huurperiode" month calendar. Days before minDate can't be picked; the days from

@@ -31,3 +31,11 @@ export function dayState(iso: string, { today, minDate, maxDate, value, rangeEnd
     rangeStart: selected && hasRange,
   };
 }
+
+/** The Monday-first weeks a month touches, as local dates: the month plus the days that complete its first and last week. */
+export function monthGrid(year: number, month: number): Date[] {
+  const offset = (new Date(year, month, 1).getDay() + 6) % 7; // Monday = 0
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const length = Math.ceil((offset + daysInMonth) / 7) * 7;
+  return Array.from({ length }, (_, i) => new Date(year, month, 1 - offset + i));
+}
