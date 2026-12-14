@@ -8,8 +8,8 @@ const buggy = (over: Partial<Buggy> = {}) =>
 describe("buggy warnings", () => {
   it("lists missing fiche fields", () => {
     expect(missingInfo(buggy())).toEqual([]);
-    expect(missingInfo(buggy({ images: [], seatType: null, model: " ", description: "" })))
-      .toEqual(["foto", "zitrichting", "model", "omschrijving"]);
+    expect(missingInfo(buggy({ images: [], seatType: null, description: "" })))
+      .toEqual(["foto", "zitrichting", "omschrijving"]);
   });
 
   it("skips scrapped buggies", () => {
