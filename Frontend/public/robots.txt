@@ -1,0 +1,5 @@
+# Private tool. Crawling stays allowed on purpose: a crawler must read the
+# noindex (meta tag in index.html, X-Robots-Tag in .htaccess) to drop pages
+# from search results. "Disallow: /" would hide that noindex.
+User-agent: *
+Allow: /
