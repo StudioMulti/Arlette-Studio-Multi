@@ -14,7 +14,8 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 565px) minmax(0, 317px);
+  /* items column grows past 565px if needed, so a card's two fields stay side by side */
+  grid-template-columns: minmax(min-content, 565px) minmax(0, 317px);
   justify-content: space-between;
   gap: 2.5rem;
   align-items: start;
@@ -47,7 +48,6 @@
   flex-direction: column;
   gap: 0.6rem;
   flex: 1;
-  min-width: 0;
   padding-top: 0.5rem;
 }
 
@@ -100,7 +100,7 @@
 
 .meta {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.75rem 2.5rem;
   margin: 0;
   font-size: 0.85rem;
@@ -365,6 +365,10 @@
 @media (max-width: 520px) {
   .card {
     flex-direction: column;
+  }
+
+  .meta {
+    flex-wrap: wrap;
   }
 
   .thumb {
