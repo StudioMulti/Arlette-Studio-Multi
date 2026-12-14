@@ -23,6 +23,7 @@ import {errorMessage} from "@/lib/errors";
 import {deletedOn, SCRAPPED_RETENTION_DAYS, statusLabels} from "@/lib/labels";
 import { formatPhone, todayIso } from "@/lib/format";
 import {matchesRental} from "./search";
+import {matchesBuggyText} from "@/lib/search";
 import s from "./style.module.css";
 
 type TabId = "intake" | "reservaties" | "ophalen" | "uitgeleend" | "inspectie" | "onderhoud" | "buitengebruik" | "afgeschreven"
@@ -87,7 +88,7 @@ export default function Workshop() {
         [isAdmin],
     );
     const [actionError, setActionError] = useState<string | null>(null);
-    // Rental tabs: kept when switching tabs, so a family can be followed from reservatie to pickup
+    // Every tab: kept when switching tabs, so a family can be followed from reservatie to pickup
     const [search, setSearch] = useState("");
     const [busy, setBusy] = useState(false);
     const { confirm, dialog } = useConfirm();
@@ -115,6 +116,10 @@ export default function Workshop() {
 
     const rentalsIn = (status: RentalStatus) => (rentals.data ?? []).filter((r) => r.status === status);
     const buggiesIn = (statuses: BuggyStatus[]) => (buggies.data ?? []).filter((b) => statuses.includes(b.status));
+    const found = (statuses: BuggyStatus[]) => buggiesIn(statuses).filter((b) => matchesBuggyText(b, search));
+    // Shown instead of the tab's own empty text when only the search hides its rows
+    const noHits = search.trim() && (tab.rental ? rentalsIn(tab.rental) : buggiesIn(tab.buggies ?? [])).length
+        ? "Geen resultaten voor deze zoekopdracht." : undefined;
     const count = (t: Tab) => (t.rental ? rentalsIn(t.rental).length : buggiesIn(t.buggies ?? []).length);
 
     const loading = rentals.loading || buggies.loading;
@@ -160,24 +165,22 @@ export default function Workshop() {
                     ))}
                 </div>
 
-                {tab.rental && (
-                    <div className={s.search}>
-                        <input
-                            type="search"
-                            aria-label="Reservaties opzoeken"
-                            placeholder="Zoek op babytheek, gemeente, naam, buggy of code"
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                        />
-                        {search && (
-                            <button type="button" className={s.clear} aria-label="Zoekveld leegmaken" onClick={() => setSearch("")}>
-                                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                                    <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
-                                </svg>
-                            </button>
-                        )}
-                    </div>
-                )}
+                <div className={s.search}>
+                    <input
+                        type="search"
+                        aria-label={tab.rental ? "Reservaties opzoeken" : "Buggy’s opzoeken"}
+                        placeholder={tab.rental ? "Zoek op babytheek, gemeente, naam, buggy of code" : "Zoek op naam, merk, model of code"}
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+                    {search && (
+                        <button type="button" className={s.clear} aria-label="Zoekveld leegmaken" onClick={() => setSearch("")}>
+                            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                                <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+                            </svg>
+                        </button>
+                    )}
+                </div>
 
                 <section className={s.panel} id="werkplaats-panel" role="tabpanel" aria-labelledby={`werkplaats-tab-${tab.id}`}>
                     {loading && <p className={s.message} role="status">Laden…</p>}
@@ -186,24 +189,24 @@ export default function Workshop() {
                     {tab.rental && rentals.data && (
                         <RentalTable
                             rentals={rentalsIn(tab.rental).filter((r) => matchesRental(r, search))}
-                            empty={search.trim() && rentalsIn(tab.rental).length ? "Geen resultaten voor deze zoekopdracht." : undefined}
+                            empty={noHits}
                             isAdmin={isAdmin} busy={busy} act={act}/>
                     )}
                     {tab.id === "intake" && buggies.data && (
-                        <BuggyTable buggies={buggiesIn(["intake"])} detail="Te doen" extra="Paspoort"
-                                    empty="Geen nieuwe buggy’s in intake. Elke buggy die u toevoegt (een donatie of een aankoop, via Catalogusbeheer → Nieuwe buggy toevoegen) komt eerst hier, voor de eerste inspectie.">
+                        <BuggyTable buggies={found(["intake"])} detail="Te doen" extra="Paspoort"
+                                    empty={noHits ?? "Geen nieuwe buggy’s in intake. Elke buggy die u toevoegt (een donatie of een aankoop, via Catalogusbeheer → Nieuwe buggy toevoegen) komt eerst hier, voor de eerste inspectie."}>
                             {(b) => <Inspection key={b.id} buggy={b} busy={busy} act={act} askScrap={setScrapProposal}/>}
                         </BuggyTable>
                     )}
                     {tab.id === "inspectie" && buggies.data && (
-                        <BuggyTable buggies={buggiesIn(["te_inspecteren"])} detail="Te doen" extra="Paspoort"
-                                    empty="Geen buggy’s in inspectie.">
+                        <BuggyTable buggies={found(["te_inspecteren"])} detail="Te doen" extra="Paspoort"
+                                    empty={noHits ?? "Geen buggy’s in inspectie."}>
                             {(b) => <Inspection key={b.id} buggy={b} busy={busy} act={act} askScrap={setScrapProposal}/>}
                         </BuggyTable>
                     )}
                     {tab.id === "onderhoud" && buggies.data && (
-                        <BuggyTable buggies={buggiesIn(["te_herstellen", "in_reparatie"])} detail="Te doen" extra="Paspoort"
-                                    empty="Geen buggy’s in onderhoud.">
+                        <BuggyTable buggies={found(["te_herstellen", "in_reparatie"])} detail="Te doen" extra="Paspoort"
+                                    empty={noHits ?? "Geen buggy’s in onderhoud."}>
                             {(b) => (
                                 <BuggyTableRow key={b.id} buggy={b} extra={<PassportButton buggy={b}/>} detail={
                                     <ul className={s.todo}>
@@ -245,8 +248,8 @@ export default function Workshop() {
                         </BuggyTable>
                     )}
                     {tab.id === "buitengebruik" && buggies.data && (
-                        <BuggyTable buggies={buggiesIn(["af_te_schrijven"])} detail="Reden"
-                                    empty="Geen buggy’s buiten gebruik.">
+                        <BuggyTable buggies={found(["af_te_schrijven"])} detail="Reden"
+                                    empty={noHits ?? "Geen buggy’s buiten gebruik."}>
                             {(b) => (
                                 <BuggyTableRow key={b.id} buggy={b} detail={
                                     <span className={s.reason}>{b.scrapReason ?? "–"}</span>
@@ -276,14 +279,14 @@ export default function Workshop() {
                         </BuggyTable>
                     )}
                     {(tab.id === "beschikbaar" || tab.id === "omloop") && buggies.data && (
-                        <BuggyTable buggies={buggiesIn(tab.buggies ?? [])} detail="Status"
-                                    empty={tab.id === "beschikbaar" ? "Geen beschikbare buggy’s." : "Geen buggy’s in omloop."}>
+                        <BuggyTable buggies={found(tab.buggies ?? [])} detail="Status"
+                                    empty={noHits ?? tab.id === "beschikbaar" ? "Geen beschikbare buggy’s." : "Geen buggy’s in omloop."}>
                             {(b) => <BuggyTableRow key={b.id} buggy={b} detail={statusLabels[b.status]}>{null}</BuggyTableRow>}
                         </BuggyTable>
                     )}
                     {tab.id === "afgeschreven" && buggies.data && (
-                        <BuggyTable buggies={buggiesIn(["afgeschreven"])} detail="Verwijderd op"
-                                    empty="Geen afgeschreven buggy’s.">
+                        <BuggyTable buggies={found(["afgeschreven"])} detail="Verwijderd op"
+                                    empty={noHits ?? "Geen afgeschreven buggy’s."}>
                             {(b) => (
                                 <BuggyTableRow key={b.id} buggy={b} detail={b.scrappedAt ? deletedOn(b.scrappedAt) : "–"}>
                                     <button className={`btnSmall ${s.off}`} disabled={busy}
