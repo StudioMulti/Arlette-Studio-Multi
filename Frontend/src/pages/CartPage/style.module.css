@@ -14,8 +14,8 @@
 
 .layout {
   display: grid;
-  /* 2/3 items, 1/3 overview; fr tracks never shrink below min-content, so a card's two fields stay side by side */
-  grid-template-columns: 2fr 1fr;
+  /* 3/5 items, 2/5 overview; fr tracks never shrink below min-content, so a card's two fields stay side by side */
+  grid-template-columns: 3fr 2fr;
   gap: 2.5rem;
   align-items: start;
   width: 100%;
