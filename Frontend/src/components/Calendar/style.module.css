@@ -121,7 +121,17 @@
   background-color: var(--calendar-range-bg);
 }
 
-.selected .num {
+/* The band's ends are round caps around the dot */
+.rangeStart {
+  border-radius: 50% 0 0 50%;
+}
+
+.rangeEnd {
+  border-radius: 0 50% 50% 0;
+}
+
+.selected .num,
+.rangeEnd .num {
   background-color: var(--calendar-selected-bg);
   color: var(--calendar-selected-txt);
   font-weight: 700;

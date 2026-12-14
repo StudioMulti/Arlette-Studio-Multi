@@ -8,8 +8,10 @@ export interface DayState {
   selected: boolean;
   /** Inside the rental period (selected day up to and incl. rangeEnd). */
   inRange: boolean;
-  /** Selected day with a period after it: the band starts halfway the dot. */
+  /** Selected day with a period after it: the band starts with a round cap. */
   rangeStart: boolean;
+  /** Last day of the period: a dot, and the band ends with a round cap. */
+  rangeEnd: boolean;
 }
 
 interface Opts {
@@ -29,6 +31,7 @@ export function dayState(iso: string, { today, minDate, maxDate, value, rangeEnd
     selected,
     inRange: hasRange && iso >= value && iso <= rangeEnd!,
     rangeStart: selected && hasRange,
+    rangeEnd: hasRange && iso === rangeEnd,
   };
 }
 
