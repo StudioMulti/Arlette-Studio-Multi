@@ -22,7 +22,7 @@ const input = (overrides = {}) => ({
   compatibleWith: [],
   pricePerDay: 3,
   description: '',
-  isNew: false,
+ 
   ...overrides,
 });
 

@@ -29,7 +29,7 @@ export async function findBuggy(id) {
   return row && (await withCompatible([row]))[0];
 }
 
-export async function listBuggies({ q, statuses, zone, isNew } = {}) {
+export async function listBuggies({ q, statuses, zone } = {}) {
   const where = [];
   const params = [];
 
@@ -46,10 +46,6 @@ export async function listBuggies({ q, statuses, zone, isNew } = {}) {
   if (zone) {
     where.push('b.zone = ?');
     params.push(zone);
-  }
-  if (isNew !== undefined) {
-    where.push('b.is_new = ?');
-    params.push(isNew ? 1 : 0);
   }
 
   const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
@@ -83,9 +79,9 @@ export const createBuggy = (input) => db.transaction(async () => {
   const code = await nextCode(input.type, input.brand);
   const { id } = await db.run(`
     INSERT INTO buggies (code, intake_id, name, type_id, brand_id, model, color, seat_type, status, zone,
-      max_weight_kg, max_rental_months, price_per_day, description, is_new)
+      max_weight_kg, max_rental_months, price_per_day, description)
     VALUES (@code, @intakeId, @name, ${TYPE_ID}, ${BRAND_ID}, @model, @color, @seatType, @status, @zone,
-      @maxWeightKg, @maxRentalMonths, @pricePerDay, @description, @isNew)
+      @maxWeightKg, @maxRentalMonths, @pricePerDay, @description)
   `, { ...toRow(input), code });
   await setCompatible(id, input.compatibleWith);
   return findBuggy(id);
@@ -96,8 +92,7 @@ export const updateBuggy = (id, input) => db.transaction(async () => {
     UPDATE buggies SET intake_id = @intakeId, name = @name, type_id = ${TYPE_ID}, brand_id = ${BRAND_ID},
       model = @model, color = @color, seat_type = @seatType, status = @status, zone = @zone,
       max_weight_kg = @maxWeightKg, max_rental_months = @maxRentalMonths,
-      price_per_day = @pricePerDay, description = @description,
-      is_new = @isNew
+      price_per_day = @pricePerDay, description = @description
     WHERE id = @id
   `, { ...toRow(input), id });
   await setCompatible(id, input.compatibleWith);
@@ -178,6 +173,5 @@ function toRow(input) {
     maxRentalMonths: input.maxRentalMonths,
     pricePerDay: toCents(input.pricePerDay),
     description: (input.description ?? '').trim(),
-    isNew: input.isNew ? 1 : 0,
   };
 }

@@ -37,7 +37,6 @@ export function serializeBuggy(row) {
     pricePerDay: toEuros(row.price_per_day),
     description: row.description,
     images: JSON.parse(row.images),
-    isNew: Boolean(row.is_new),
     needsRepair: Boolean(row.needs_repair),
     needsCleaning: Boolean(row.needs_cleaning),
     repairDone: Boolean(row.repair_done),

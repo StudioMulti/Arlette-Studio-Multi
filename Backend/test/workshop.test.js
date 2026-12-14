@@ -13,7 +13,7 @@ const contact = { contactName: 'Sara Peeters', email: 'sara@example.com', phone:
 
 const newBuggy = async (name = 'Werkplaats') => (await createLendable(admin, {
   name, model: 'T1', type: 'plooibuggy', brand: 'Thule', status: 'beschikbaar', zone: '4A', maxWeightKg: 22,
-  maxRentalMonths: 12, compatibleWith: [], pricePerDay: 2, isNew: false,
+  maxRentalMonths: 12, compatibleWith: [], pricePerDay: 2,
 })).body;
 
 // Orders a fresh buggy; returns the buggy and its rental id
@@ -137,7 +137,7 @@ describe('inspection and maintenance', () => {
 describe('intake', () => {
   const input = (status) => ({
     name: 'Nieuw', model: 'T1', type: 'plooibuggy', brand: 'Thule', status, zone: '4A', maxWeightKg: 22,
-    maxRentalMonths: 12, compatibleWith: [], pricePerDay: 2, isNew: true,
+    maxRentalMonths: 12, compatibleWith: [], pricePerDay: 2,
   });
 
   test('a new buggy starts in intake, whatever status is sent, and is not lendable yet', async () => {

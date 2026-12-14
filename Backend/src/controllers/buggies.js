@@ -81,7 +81,6 @@ async function validateInput(body, id) {
     zone: (v) => !isNonEmptyString(v) && 'Locatie is verplicht',
     maxWeightKg: (v) => !isPositiveNumber(v) && 'Maximaal gewicht moet een positief getal zijn',
     maxRentalMonths: (v) => !(Number.isInteger(v) && v > 0) && 'Maximale uitleentijd moet een positief geheel getal zijn',
-    isNew: (v) => typeof v !== 'boolean' && 'Kies of de buggy nieuw is',
   });
   return { ...body, brand: (await findBrandByName(body.brand)).name, type: (await findTypeByName(body.type)).name };
 }
@@ -106,7 +105,6 @@ export async function list(req, res) {
     q: q?.trim(),
     zone: zone?.trim(),
     statuses,
-    isNew: parseBool(req.query.isNew),
   }));
 }
 
