@@ -272,43 +272,60 @@ img.check {
   flex-direction: column;
   gap: 0.35rem;
 
+  label {
+    font-size: 1.25rem;
+  }
+
   select {
-    height: 38px;
-    padding: 0 0.5rem;
+    width: 12rem;
+    height: 36px;
+    padding: 0 0.4rem;
+    border: 2px solid var(--accent-pink);
+    border-radius: 4px;
+    background: transparent;
   }
 }
 
-/* "Gewenste pickup": small title above the calendar */
+/* "Ophaaldatum": field that opens the calendar */
 .pickup {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 
-  h3 {
-    font-size: 1rem;
-    font-weight: 600;
+  label {
+    font-size: 1.25rem;
   }
 }
 
-.periodSummary {
-  font-size: 1rem;
+.dateField {
+  width: 12rem;
+  height: 36px;
+  padding: 0 0.6rem;
+  border: 2px solid var(--accent-pink);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0.75rem;
   padding-top: 0.75rem;
 }
 
 /* Side by side; wraps under each other when the column gets too narrow */
 .action {
-  flex: 1 1 9rem;
-  width: auto;
-  min-height: 56px;
+  width: min(100%, 19rem);
+  min-height: 88px;
   height: auto;
   padding: 0.5rem 1rem;
-  font-size: 1rem;
+  font-size: 1.35rem;
+  font-weight: 700;
   line-height: 1.2;
   scale: 1;
 }
