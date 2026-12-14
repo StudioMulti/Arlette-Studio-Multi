@@ -72,7 +72,7 @@ interface Buggy {
   name: string;               // "Belino Prima"
   type: BuggyTypeName;        // stored in its canonical spelling
   brand: string;              // must be in GET /api/brands; stored in its canonical spelling
-  model: string;              // "" = not filled in
+  model: string;              // required; the BuggyForm "Model" field sets it to the name
   color: BuggyColor | null;
   seatType: SeatType | null;
   status: BuggyStatus;
@@ -284,7 +284,7 @@ How the buggy "productfiche" works. Read this before you touch buggies, brands o
 - **Weight.** The form offers only 15 kg (± 3 jaar) and 22 kg (± 4 jaar). `maxWeightKg` is still a number, and any other stored value is shown as "Tot X kg".
 - **Price per day.** `pricePerDay` is in euros and must be at least `settings.minimumPrice`; raising the minimum raises every buggy below it. The product page hides the price when it is 0.
 - **Fixed text.** The product page always shows "Niet inbegrepen: accessoires en adapters".
-- **Optional fields.** `model`, `intakeId` and `description` may be `""`. `color` and `seatType` may be `null` ("Niet van toepassing").
+- **Optional fields.** `intakeId` and `description` may be `""`. `model` is required (the BuggyForm's "Model" field fills both `name` and `model`). `color` and `seatType` may be `null` ("Niet van toepassing").
 - **Breaking for old clients.** `POST`/`PUT /api/buggies` now require `type`, `compatibleWith` and `pricePerDay`. A request without them gets `400`.
 
 ### Mocking agreement
@@ -424,7 +424,7 @@ Since December 2026 (`f/buggy-passport-checklist`) the passport is the per-type 
 
 ### 12. Feedback web 12/12 (Figma section "feedbaCK WEB 12/12", 598:15526)
 Backend halves of the 🔗 items in "5. Feedback web 12/12" in `Frontend/TASKS.md` (comments by Kiara, 2026-12-13).
-- [ ] **Model required**: `validateInput` rejects an empty `model` (`fields.model`). Existing buggies without a model need one (list them, or a migration placeholder). Update the contract (`model` no longer `""`) in both files.
+- [x] **Model required**: `validateInput` rejects an empty `model` (`fields.model`). Migration `26-model-required` (MySQL `14-model-required`) fills empty models with the name. Restart the backend after pulling.
 - [x] **Reject a scrap proposal → previous status** (`25-status-before-scrap`, MySQL `13-status-before-scrap`; `Buggy.statusBeforeScrap`): `DELETE /api/buggies/:id/scrap-proposal` always goes back to `te_herstellen`. Store the status before the proposal (e.g. `status_before_scrap`) and return to it (intake / te_inspecteren / te_herstellen / in_reparatie). Update the contract row.
 - [ ] **Admin scraps directly**: allow an admin to go straight to `afgeschreven`/buiten gebruik without a proposal (e.g. `POST /api/buggies/:id/scrap` from the same statuses as a proposal, with `scrapReason`). Agree with frontend.
 - [x] **Volunteer code always generated**: `VolunteerInput.code` is ignored/rejected; the backend always generates it. Update the contract.

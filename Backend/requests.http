@@ -154,7 +154,7 @@ GET {{api}}/volunteers
 POST {{api}}/volunteers
 Content-Type: application/json
 
-{ "firstName": "Jan", "lastName": "Allen", "municipality": "Molenbeek" }
+{ "firstName": "Jan", "lastName": "Allen", "municipality": "Molenbeek", "babytheekId": 1 }
 
 ### Update volunteer
 PUT {{api}}/volunteers/2

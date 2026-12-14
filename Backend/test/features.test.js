@@ -7,7 +7,7 @@ const admin = request.agent(app);
 const volunteer = request.agent(app);
 
 const buggy = (features) => ({
-  name: 'Test', type: 'plooibuggy', brand: 'Thule', status: 'beschikbaar', zone: '1A', maxWeightKg: 22,
+  name: 'Test', model: 'T1', type: 'plooibuggy', brand: 'Thule', status: 'beschikbaar', zone: '1A', maxWeightKg: 22,
   maxRentalMonths: 12, features, compatibleWith: [], pricePerDay: 0, isNew: false,
 });
 

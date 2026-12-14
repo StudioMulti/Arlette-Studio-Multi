@@ -6,7 +6,7 @@ import { app, createLendable } from './setup.js';
 const admin = request.agent(app);
 
 const buggy = (type, brand) => ({
-  name: 'Test', type, brand, status: 'beschikbaar', zone: '1A', maxWeightKg: 22,
+  name: 'Test', model: 'T1', type, brand, status: 'beschikbaar', zone: '1A', maxWeightKg: 22,
   maxRentalMonths: 12, features: [], compatibleWith: [], pricePerDay: 0, isNew: false,
 });
 

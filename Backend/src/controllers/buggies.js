@@ -66,7 +66,7 @@ async function validateInput(body, id) {
     brand: async (v) =>
       (!isNonEmptyString(v) && 'Merk is verplicht') ||
       (!(await findBrandByName(v)) && 'Onbekend merk, voeg het eerst toe aan de merkenlijst'),
-    model: (v) => !isOptionalString(v) && 'Ongeldig model',
+    model: (v) => !isNonEmptyString(v) && 'Model is verplicht',
     color: (v) => !isOptionalOneOf(BUGGY_COLORS)(v) && 'Ongeldige kleur',
     seatType: (v) => !isOptionalOneOf(SEAT_TYPES)(v) && 'Ongeldig type zitje',
     compatibleWith: async (v) =>

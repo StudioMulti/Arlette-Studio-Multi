@@ -11,7 +11,7 @@ const input = (overrides = {}) => ({
   name: 'Bee 6',
   type: 'plooibuggy',
   brand: 'Bugaboo',
-  model: '',
+  model: 'Bee 6',
   color: null,
   seatType: null,
   status: 'te_herstellen',

@@ -39,7 +39,7 @@ export interface Buggy {
   name: string;               // "Belino Prima"
   type: BuggyType;
   brand: string;              // one of GET /api/brands (backend stores the canonical spelling)
-  model: string;              // free text, "" = not filled in
+  model: string;              // required; the BuggyForm "Model" field sets it to the name
   color: BuggyColor | null;
   seatType: SeatType | null;
   status: BuggyStatus;

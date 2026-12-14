@@ -72,7 +72,7 @@ interface Buggy {
   name: string;               // "Belino Prima"
   type: BuggyTypeName;        // stored in its canonical spelling
   brand: string;              // must be in GET /api/brands; stored in its canonical spelling
-  model: string;              // "" = not filled in
+  model: string;              // required; the BuggyForm "Model" field sets it to the name
   color: BuggyColor | null;
   seatType: SeatType | null;
   status: BuggyStatus;
@@ -285,7 +285,7 @@ How the buggy "productfiche" works. Read this before you touch buggies, brands o
 - **Weight.** The form offers only 15 kg (± 3 jaar) and 22 kg (± 4 jaar). `maxWeightKg` is still a number, and any other stored value is shown as "Tot X kg".
 - **Price per day.** `pricePerDay` is in euros and must be at least `settings.minimumPrice`; raising the minimum raises every buggy below it. The product page hides the price when it is 0.
 - **Fixed text.** The product page always shows "Niet inbegrepen: accessoires en adapters".
-- **Optional fields.** `model`, `intakeId` and `description` may be `""`. `color` and `seatType` may be `null` ("Niet van toepassing").
+- **Optional fields.** `intakeId` and `description` may be `""`. `model` is required (the BuggyForm's "Model" field fills both `name` and `model`). `color` and `seatType` may be `null` ("Niet van toepassing").
 - **Breaking for old clients.** `POST`/`PUT /api/buggies` now require `type`, `compatibleWith` and `pricePerDay`. A request without them gets `400`.
 
 ### Mocking agreement
@@ -394,7 +394,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [x] Werkplaats card: "In inspectie" → "Inspectie".
 - [x] Instellingen card: "Minimumprijs/dag" → "Minimumprijs per dag", "Buffer" → "Verhuur buffer".
 - [x] Accounts card (copy only): "Techniekers" → "Medewerkers Arlette", "Vrijwilligers" → "Vrijwilligers Babytheek".
-- [ ] 🔗 "Buggy met ontbrekende info": model must always be required, so this case can't happen. BuggyForm: make Model a required field.
+- [x] 🔗 "Buggy met ontbrekende info": model must always be required, so this case can't happen. BuggyForm: make Model a required field.
 
 **Werkplaats**
 - [ ] Intake tab (image 26, 599:15531): unclear how buggies get here ("Intake is enkel na donatie?"). Explain it in the empty state / subtitle, or link to "Nieuwe buggy toevoegen".

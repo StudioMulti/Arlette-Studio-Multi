@@ -50,6 +50,13 @@ describe('product fiche', () => {
     assert.deepEqual(Object.keys(res.body.error.fields).sort(), ['brand', 'color', 'type']);
   });
 
+  test('model is required', async () => {
+    for (const model of ['', '  ', undefined]) {
+      const res = await createLendable(admin, input({ model }));
+      assert.deepEqual([res.status, Object.keys(res.body.error.fields)], [400, ['model']]);
+    }
+  });
+
   test('"past met" is mutual and cleaned up on delete', async () => {
     const a = (await createLendable(admin, input({ type: 'onderstel' }))).body;
     const b = (await createLendable(admin, input({ type: 'draagmand', compatibleWith: [a.id] }))).body;

@@ -194,7 +194,8 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   const submit = async (e: SyntheticEvent): Promise<void> => {
     e.preventDefault();
     setSaved(false);
-    const payload: BuggyInput = { ...input };
+    // The form has one "Model" field (Figma): it is both the buggy's name and its model, so model is never empty
+    const payload: BuggyInput = { ...input, model: input.name };
     await save(async () => {
       if (mode === "add") {
         // Confirm in a popup; the user picks the list or the new buggy's edit page
@@ -414,7 +415,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
               label="Model"
               required
               value={input.name}
-              error={fieldErrors.name}
+              error={fieldErrors.name ?? fieldErrors.model}
               onChange={(e) => set({ name: e.target.value })}
             />
             <SelectField

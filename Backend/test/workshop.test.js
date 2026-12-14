@@ -12,7 +12,7 @@ const volunteer = request.agent(app);
 const contact = { contactName: 'Sara Peeters', email: 'sara@example.com', phone: '+32470123456' };
 
 const newBuggy = async (name = 'Werkplaats') => (await createLendable(admin, {
-  name, type: 'plooibuggy', brand: 'Thule', status: 'beschikbaar', zone: '4A', maxWeightKg: 22,
+  name, model: 'T1', type: 'plooibuggy', brand: 'Thule', status: 'beschikbaar', zone: '4A', maxWeightKg: 22,
   maxRentalMonths: 12, features: [], compatibleWith: [], pricePerDay: 2, isNew: false,
 })).body;
 
@@ -136,7 +136,7 @@ describe('inspection and maintenance', () => {
 
 describe('intake', () => {
   const input = (status) => ({
-    name: 'Nieuw', type: 'plooibuggy', brand: 'Thule', status, zone: '4A', maxWeightKg: 22,
+    name: 'Nieuw', model: 'T1', type: 'plooibuggy', brand: 'Thule', status, zone: '4A', maxWeightKg: 22,
     maxRentalMonths: 12, features: [], compatibleWith: [], pricePerDay: 2, isNew: true,
   });
 
