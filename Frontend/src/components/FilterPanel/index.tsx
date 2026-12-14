@@ -142,7 +142,7 @@ export default function FilterPanel({
                 <button type="button" className={s.reset} onClick={onReset} aria-label="Filters wissen">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"
                          strokeLinecap="round" aria-hidden="true">
-                        <path d="M3 4h18l-7 9v7l-4-2v-5z"/>
+                        <path d="M3 4h18l-7 9v7l-4-2v-5z" fill="currentColor"/>
                         <path d="m17 15 5 5m0-5-5 5"/>
                     </svg>
                 </button>
