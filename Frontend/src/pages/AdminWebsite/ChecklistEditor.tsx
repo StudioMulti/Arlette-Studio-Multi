@@ -103,6 +103,11 @@ export default function ChecklistEditor() {
     setRows(rows);
   };
 
+  const removePart = async (key: string, name: string) => {
+    if (!(await confirm({ text: `Onderdeel "${name}" verwijderen?`, confirmLabel: "Verwijderen" }))) return;
+    setRows((draft?.rows ?? []).filter((r) => r.key !== key));
+  };
+
   const addPart = (e: SyntheticEvent) => {
     e.preventDefault();
     const text = newPart.trim();
@@ -236,7 +241,7 @@ export default function ChecklistEditor() {
                     <button
                       type="button"
                       aria-label={`${name} verwijderen`}
-                      onClick={() => setRows(draft.rows.filter((r) => r.key !== row.key))}
+                      onClick={() => void removePart(row.key, name)}
                     >
                       Verwijderen
                     </button>

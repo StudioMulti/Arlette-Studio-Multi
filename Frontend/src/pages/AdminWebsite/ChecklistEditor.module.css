@@ -1,10 +1,7 @@
 /* "Checklist paspoort" under the Types list: its own beige block, apart from the type cards */
 .editor {
   max-width: 950px;
-  margin: 2.5rem 0 0;
-  padding: 1.75rem;
-  border-radius: 16px;
-  background-color: var(--bg-light);
+  margin: 4rem 0 0;
 
   h2 {
     padding-bottom: 0.75rem;
