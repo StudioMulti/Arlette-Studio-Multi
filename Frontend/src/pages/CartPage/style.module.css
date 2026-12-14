@@ -132,7 +132,8 @@
     border-radius: 3px;
     background-color: var(--bg-light);
   }
-  input {
+  input,
+  select {
     border-color: var(--accent-greenblue);
   }
 }
