@@ -28,7 +28,10 @@ interface CartState {
 interface CartContextValue extends CartState {
   count: number;
   add: (item: CartItem) => void;
-  updateItem: (buggyId: number, patch: Partial<Pick<CartItem, "startDate" | "months">>) => void;
+  updateItem: (
+    buggyId: number,
+    patch: Partial<Pick<CartItem, "startDate" | "months" | "pricePerDay" | "maxRentalMonths">>,
+  ) => void;
   remove: (buggyId: number) => void;
   setContact: (patch: Partial<CartContact>) => void;
   clear: () => void;

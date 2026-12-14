@@ -1,6 +1,6 @@
-import { useId, useRef, useState, type SyntheticEvent } from "react";
+import { useEffect, useId, useRef, useState, type SyntheticEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { createOrder, getSettings } from "@/api";
+import { createOrder, getBuggy, getSettings } from "@/api";
 import BackButton from "@/components/BackButton";
 import BuggyFrame from "@/components/BuggyFrame";
 import Calendar from "@/components/Calendar";
@@ -27,6 +27,23 @@ export default function CartPage() {
   const [privacyInformed, setPrivacyInformed] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const privacyErrorId = useId();
+
+  // The cart keeps a buggy's price from when it was added; refetch so a changed price (e.g. a raised minimum) shows
+  // before ordering. A buggy that fails to load keeps its stored values; the order itself is priced by the server.
+  const ids = cart.items.map((i) => i.buggyId).join(",");
+  const fresh = useApi(
+    () => Promise.all(cart.items.map((i) => getBuggy(i.buggyId).catch(() => null))),
+    [ids],
+  );
+  const { updateItem } = cart;
+  useEffect(() => {
+    for (const buggy of fresh.data ?? []) {
+      if (buggy?.pricePerDay !== undefined) {
+        updateItem(buggy.id, { pricePerDay: buggy.pricePerDay, maxRentalMonths: buggy.maxRentalMonths });
+      }
+    }
+  }, [fresh.data, updateItem]);
+  const refreshing = fresh.loading && cart.items.length > 0;
 
   const { min: minDate, max: maxDate } = startDateRange(settings);
   const maxRentalDays = settings?.maxRentalDays ?? Infinity; // no limit only while loading
@@ -187,7 +204,7 @@ export default function CartPage() {
               <ErrorText className={s.error} id={privacyErrorId}>{errors.privacy}</ErrorText>
 
               <ErrorText className={s.error}>{errors.items}</ErrorText>
-              <button className={`btn ${s.submit}`} type="submit" disabled={submitting} aria-busy={submitting}>
+              <button className={`btn ${s.submit}`} type="submit" disabled={submitting || refreshing} aria-busy={submitting}>
                 {submitting && <span className={s.spinner} aria-hidden="true" />}
                 {submitting ? "Versturen…" : "Bestelling plaatsen"}
               </button>
