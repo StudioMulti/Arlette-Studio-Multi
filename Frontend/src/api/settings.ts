@@ -21,3 +21,16 @@ export function confirmMinimumPrice(): Promise<Settings> {
 export function getBuggiesBelowMinimum(price: number): Promise<BelowMinimumBuggy[]> {
   return api<BelowMinimumBuggy[]>(`/api/settings/below-minimum-price?price=${price}`);
 }
+
+/** "Waarom kiezen voor de Buggytheek" on the product page, in order. */
+export function getPromises(): Promise<string[]> {
+  return api<string[]>("/api/promises");
+}
+
+export function updatePromises(promises: string[]): Promise<string[]> {
+  return api<string[]>("/api/promises", { method: "PUT", json: promises });
+}
+
+/** Limits the backend checks (constants/settings.js). */
+export const MAX_PROMISES = 6;
+export const MAX_PROMISE_LENGTH = 200;

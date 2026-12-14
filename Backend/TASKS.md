@@ -212,6 +212,8 @@ interface Order {
 | GET | `/api/me` | any | – | `User`, or **401** if not logged in |
 | GET | `/api/theme` | **public** | – | `Theme` (login page also needs it) |
 | PUT | `/api/theme` | admin | `Theme` | `Theme` |
+| GET | `/api/promises` | any logged-in | – | `string[]`: "Waarom kiezen voor de Buggytheek" on the product page, in order; the design texts until an admin saves |
+| PUT | `/api/promises` | admin | `string[]` | `string[]` trimmed. 1–6 texts of ≤ 200 chars; 400 with `fields["promises.<i>"]` for an empty/too long text, `fields.promises` for a wrong count |
 | GET | `/api/settings` | any | – | `Settings` |
 | GET | `/api/settings/below-minimum-price` | admin | – query `price` | `BelowMinimumBuggy[]` (buggies a new minimum would raise) |
 | PUT | `/api/settings` | admin | `Settings` | `Settings` |

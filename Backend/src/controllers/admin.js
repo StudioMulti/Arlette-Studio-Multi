@@ -1,6 +1,8 @@
 import db from '../config/db.js';
+import ApiError from '../utils/ApiError.js';
 import { validate, isHexColor, isEmail } from '../utils/validate.js';
 import { getSetting, readSettings, setSetting } from '../models/settings.js';
+import { MAX_PROMISE_LENGTH, MAX_PROMISES, PROMISE_DEFAULTS } from '../constants/settings.js';
 import { BUGGY_STATUSES } from '../constants/buggy.js';
 import { ROLES } from '../constants/roles.js';
 import { toCents, toEuros } from '../utils/money.js';
@@ -117,4 +119,24 @@ export async function updateTheme(req, res) {
   ));
   const theme = Object.fromEntries(THEME_KEYS.map((key) => [key, req.body[key].toUpperCase()]));
   res.json(await setSetting('theme', theme));
+}
+
+/** "Waarom kiezen voor de Buggytheek" on the product page: the stored texts, or the design defaults. */
+export async function getPromises(req, res) {
+  res.json((await getSetting('promises')) ?? PROMISE_DEFAULTS);
+}
+
+/** Admin replaces the whole list: 1 to MAX_PROMISES non-empty texts, in display order. */
+export async function updatePromises(req, res) {
+  const list = req.body;
+  if (!Array.isArray(list) || list.length < 1 || list.length > MAX_PROMISES) {
+    throw ApiError.validation({ promises: `Geef 1 tot ${MAX_PROMISES} beloftes op` });
+  }
+  const fields = {};
+  list.forEach((text, i) => {
+    if (typeof text !== 'string' || !text.trim()) fields[`promises.${i}`] = 'Vul een tekst in';
+    else if (text.trim().length > MAX_PROMISE_LENGTH) fields[`promises.${i}`] = `Maximaal ${MAX_PROMISE_LENGTH} tekens`;
+  });
+  if (Object.keys(fields).length) throw ApiError.validation(fields);
+  res.json(await setSetting('promises', list.map((text) => text.trim())));
 }

@@ -27,6 +27,7 @@ import TypeManager from "./TypeManager";
 import FeatureManager from "./FeatureManager";
 import BabytheekManager from "./BabytheekManager";
 import MailTemplateManager from "./MailTemplateManager";
+import PromiseManager from "./PromiseManager";
 import s from "./style.module.css";
 
 const formatDay = (iso: string): string => new Date(`${iso.slice(0, 10)}T00:00:00`).toLocaleDateString("nl-BE");
@@ -51,6 +52,7 @@ const numberValue = (n: number | undefined): number | "" => (n === undefined || 
 const SECTIONS: { id: string; label: string }[] = [
   { id: "instellingen", label: "Instellingen" },
   { id: "kleuren", label: "Kleuren" },
+  { id: "beloftes", label: "Beloftes" },
   { id: "merken", label: "Merken" },
   { id: "types", label: "Types" },
   { id: "kenmerken", label: "Kenmerken" },
@@ -86,7 +88,7 @@ function useActiveSection(ids: string[]): string {
   return active;
 }
 
-/** "Overzicht website": instellingen, 7 kleuren, merken, types, kenmerken, babytheken, e-mails. Side menu jumps to each. */
+/** "Overzicht website": instellingen, 7 kleuren, beloftes, merken, types, kenmerken, babytheken, e-mails. Side menu jumps to each. */
 export default function AdminWebsite() {
   const active = useActiveSection(SECTION_IDS);
   const navigate = useNavigate();
@@ -348,6 +350,7 @@ export default function AdminWebsite() {
 
         </div>
 
+        <div className={s.block} id="beloftes"><PromiseManager /></div>
         <div className={s.block} id="merken"><BrandManager /></div>
         <div className={s.block} id="types"><TypeManager /></div>
         <div className={s.block} id="kenmerken"><FeatureManager /></div>

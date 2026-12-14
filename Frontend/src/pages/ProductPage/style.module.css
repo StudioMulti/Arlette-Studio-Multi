@@ -200,6 +200,16 @@
   white-space: pre-line;
 }
 
+/* "Waarom kiezen voor de Buggytheek": title above the checkmark list */
+.promisesBlock {
+  margin-top: 1rem;
+}
+
+.promisesTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
 /* Checkmark list: the check is two text lines high */
 .promises {
   display: flex;
