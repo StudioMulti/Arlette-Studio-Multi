@@ -32,7 +32,7 @@ const volunteers = [
 
 // [name, type, brand, model, color, seatType, status, zone, kg, months, price, compatible (indexes)]
 const buggies = [
-  ['Mood', 'plooibuggy', 'Mutsy', 'Mood 2023', 'grijs', 'met_rijrichting', 'gereserveerd', '1A', 15, 12, 1.2, []],
+  ['Nexo', 'plooibuggy', 'Mutsy', 'Nexo', 'grijs', 'met_rijrichting', 'gereserveerd', '1A', 15, 12, 1.2, []],
   ['Oxford Cabin Lightweight Travel Stroller', 'plooibuggy', 'Maxi-Cosi', 'Oxford Cabin', 'beige', 'met_rijrichting', 'beschikbaar', '1B', 22, 12, 1.0, []],
   ['Lara 2', 'plooibuggy', 'Maxi-Cosi', 'Lara2', 'blauw', 'met_rijrichting', 'uitgeleend', '1A', 22, 6, 0.9, []],
   ['Geo3', 'onderstel', 'Joolz', 'Geo3 Mono', 'groen', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.5, []],
@@ -46,7 +46,7 @@ const buggies = [
   ['Kite', 'plooibuggy', 'Joolz', 'Aer+ Kite', 'grijs', 'met_rijrichting', 'intake', '4A', 22, 12, 1.2, []],
   // 11+: one per remaining werkplaats/dashboard scenario (see `states` and `rentals` below)
   ['Dragonfly', 'onderstel', 'Bugaboo', 'Dragonfly', 'zwart', 'omkeerbaar', 'intake', '4A', 22, 12, 1.3, []],
-  ['Mood Groen', 'plooibuggy', 'Mutsy', 'Mood 2022', 'groen', 'met_rijrichting', 'uitgeleend', '1A', 15, 12, 1.0, []],
+  ['Nio', 'plooibuggy', 'Mutsy', 'Nio', 'groen', 'met_rijrichting', 'uitgeleend', '1A', 15, 12, 1.0, []],
   ['Lara Rood', 'plooibuggy', 'Maxi-Cosi', 'Lara2', 'rood', 'met_rijrichting', 'uitgeleend', '1B', 22, 6, 0.9, []],
   ['Geo3 Zwart', 'onderstel', 'Joolz', 'Geo3 Mono', 'zwart', 'omkeerbaar', 'gereserveerd', '2A', 15, 12, 1.5, []],
   ['Fox 3', 'onderstel', 'Bugaboo', 'Fox 3', 'grijs', 'omkeerbaar', 'gereserveerd', '2B', 22, 12, 1.8, []],
@@ -58,7 +58,7 @@ const buggies = [
   ['Balios Rood', 'zitje', 'Cybex', 'Balios S Lux', 'rood', 'omkeerbaar', 'af_te_schrijven', '5A', 22, 12, 0.8, []],
   ['Sleek Grijs', 'draagmand', 'Thule', 'Sleek Bassinet', 'grijs', 'tegen_rijrichting', 'af_te_schrijven', '5A', 9, 6, 0.7, []],
   ['Kite Oud', 'plooibuggy', 'Joolz', 'Aer+ Kite', 'beige', 'met_rijrichting', 'af_te_schrijven', '5A', 22, 12, 1.0, []],
-  ['Mood Oud', 'plooibuggy', 'Mutsy', 'Mood 2019', 'zwart', 'met_rijrichting', 'afgeschreven', '5B', 15, 12, 0.7, [], 0, []],
+  ['Evo Oud', 'plooibuggy', 'Mutsy', 'Evo', 'zwart', 'met_rijrichting', 'afgeschreven', '5B', 15, 12, 0.7, [], 0, []],
   ['Geo2', 'onderstel', 'Joolz', 'Geo2', 'blauw', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.2, [], 0, []],
 ];
 
@@ -110,13 +110,14 @@ const rentals = [
   [21, 0, 'Kobe Jacobs', 'kobe.jacobs@example.com', '+32479001122', monthsAgo(4), 3, 'afgerond'],
 ];
 
-const SEED_IMAGE = path.join(import.meta.dirname, 'assets', 'example_buggy.png');
+// Product photos of each buggy's real model (buggy-N matches the Nth buggy above), portraits from randomuser.me
+const SEED_IMAGES = path.join(import.meta.dirname, 'assets', 'seed');
 
 // Own copy per record, deletes remove files
 function seedImage(name) {
   fs.mkdirSync(env.uploads.dir, { recursive: true });
-  const filename = `seed-${name}.png`;
-  fs.copyFileSync(SEED_IMAGE, path.join(env.uploads.dir, filename));
+  const filename = `seed-${name}.jpg`;
+  fs.copyFileSync(path.join(SEED_IMAGES, `${name}.jpg`), path.join(env.uploads.dir, filename));
   return imageUrl(filename);
 }
 
