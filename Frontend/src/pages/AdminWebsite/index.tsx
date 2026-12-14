@@ -180,13 +180,14 @@ export default function AdminWebsite() {
       {dialog}
       <Container>
         <div className={s.layout}>
-        {/* "Terug" above the menu, title in line with the content column */}
+        {/* Title in line with the content column; "Terug" lives in the sticky menu (here only on small screens) */}
         <header className={s.heading}>
-          <BackButton label="Terug" />
+          <span className={s.headingBack}><BackButton label="Terug" /></span>
           <h1>Overzicht website</h1>
         </header>
 
         <nav className={s.sideNav} aria-label="Onderdelen van deze pagina">
+          <span className={s.navBack}><BackButton label="Terug" /></span>
           <ul>
             {SECTIONS.map(({ id, label }) => (
               <li key={id}>
