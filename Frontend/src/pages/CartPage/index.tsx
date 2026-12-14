@@ -165,7 +165,7 @@ export default function CartPage() {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="naam@voorbeeld.be"
+                  placeholder="email@mail.com"
                   required
                   value={cart.contact.email}
                   error={errors.email}
