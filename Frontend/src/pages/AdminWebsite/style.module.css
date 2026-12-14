@@ -411,6 +411,12 @@
   }
 }
 
+/* Editing a row: the name gets the room, the short code stays narrow */
+.brandList li .shortInput {
+  flex: 0 0 4rem;
+  max-width: 4rem;
+}
+
 
 /* Babytheken: three fields per entry, so one entry per row */
 .babytheekList {
