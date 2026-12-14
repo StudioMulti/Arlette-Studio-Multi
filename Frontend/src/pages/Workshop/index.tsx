@@ -20,7 +20,7 @@ import {useAuth} from "@/context/AuthContext";
 import {useApi} from "@/hooks/useApi";
 import { useConfirm } from "@/hooks/useConfirm";
 import {errorMessage} from "@/lib/errors";
-import {deletedOn, SCRAPPED_RETENTION_DAYS, statusLabels} from "@/lib/labels";
+import {deletedOn, SCRAPPED_RETENTION_DAYS} from "@/lib/labels";
 import { formatPhone, todayIso } from "@/lib/format";
 import {matchesRental} from "./search";
 import s from "./style.module.css";
@@ -182,17 +182,14 @@ export default function Workshop() {
                                     empty="Geen buggy’s in onderhoud.">
                             {(b) => (
                                 <BuggyTableRow key={b.id} buggy={b} extra={<PassportButton buggy={b}/>} detail={
-                                    <>
-                                        <ul className={s.todo}>
-                                            {(b.needsRepair || b.repairDone) && (
-                                                <li>Herstellen{b.repairDone && <Done/>}</li>
-                                            )}
-                                            {(b.needsCleaning || b.cleaningDone) && (
-                                                <li>Kuisen{b.cleaningDone && <Done/>}</li>
-                                            )}
-                                        </ul>
-                                        <div className={s.muted}>{statusLabels[b.status]}</div>
-                                    </>
+                                    <ul className={s.todo}>
+                                        {(b.needsRepair || b.repairDone) && (
+                                            <li>Herstellen{b.repairDone && <Done/>}</li>
+                                        )}
+                                        {(b.needsCleaning || b.cleaningDone) && (
+                                            <li>Kuisen{b.cleaningDone && <Done/>}</li>
+                                        )}
+                                    </ul>
                                 }>
                                     {b.needsRepair && b.needsCleaning && (
                                         <button className="btnSmall" disabled={busy}
