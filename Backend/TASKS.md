@@ -228,8 +228,8 @@ interface Order {
 | PUT | `/api/brands/:id` | admin | `{ name, short? }` | `Brand` (also renames it on every buggy) |
 | DELETE | `/api/brands/:id` | admin | – | `204` (409 while a buggy uses it) |
 | GET | `/api/buggy-types` | any | – | `BuggyType[]` |
-| POST | `/api/buggy-types` | admin | `{ name }` | `201` `BuggyType` (400 if name or first 2 letters taken) |
-| PUT | `/api/buggy-types/:id` | admin | `{ name }` | `BuggyType` (also renames it on every buggy; keeps the checklist) |
+| POST | `/api/buggy-types` | admin | `{ name, prefix? }` (prefix = 2 letters, derived from the name if missing) | `201` `BuggyType` (400 if name or prefix taken) |
+| PUT | `/api/buggy-types/:id` | admin | `{ name, prefix? }` | `BuggyType` (also renames it on every buggy; keeps the checklist) |
 | PUT | `/api/buggy-types/:id/checklist` | admin | `{ subtitle, parts }` | `BuggyType`. subtitle 1–60 chars; parts 1–40, each 1–80 chars, no duplicates (case-insensitive). Errors in `fields.subtitle` / `fields.parts` |
 | DELETE | `/api/buggy-types/:id` | admin | – | `204` (409 while a buggy uses it) |
 | POST | `/api/buggies` | admin, technieker | `BuggyInput` (`status` ignored) | `201` `Buggy` in `intake`, repair + cleaning to do: passes the inspection in the werkplaats before it is beschikbaar |
@@ -429,6 +429,6 @@ Backend halves of the 🔗 items in "5. Feedback web 12/12" in `Frontend/TASKS.m
 - [ ] **Admin scraps directly**: allow an admin to go straight to `afgeschreven`/buiten gebruik without a proposal (e.g. `POST /api/buggies/:id/scrap` from the same statuses as a proposal, with `scrapReason`). Agree with frontend.
 - [x] **Volunteer code always generated**: `VolunteerInput.code` is ignored/rejected; the backend always generates it. Update the contract.
 - [x] **Babytheek required for a volunteer**: no "Geen"; validate `babytheekId` on create/update. Check why the dropdown was empty (no babytheken seeded on the server?).
-- [ ] **Type afkorting optional**: `POST`/`PUT /api/buggy-types` accept an optional `prefix` (2 letters, unique), derived from the name when left out. Update the contract.
+- [x] **Type afkorting optional**: `POST`/`PUT /api/buggy-types` accept an optional `prefix` (2 letters, unique), derived from the name when left out. Update the contract.
 - [ ] **Remove kenmerken**: features are dropped from the site. The needs wizard is now just an extension of the catalogue filters (`GET /api/buggies` query params), so `POST /api/match` goes too. Remove `features` from `Buggy`/`BuggyInput`, the `/api/features` and `/api/feature-categories` endpoints and the tables (migration).
 - [ ] Optional: `overdue` flag on `StaffRental` (endDate < today, not returned), if the frontend shouldn't compute "Te laat" itself.

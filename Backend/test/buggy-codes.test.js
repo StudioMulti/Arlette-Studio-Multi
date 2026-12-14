@@ -60,3 +60,18 @@ test('types are managed like brands', async () => {
   assert.equal((await admin.get(`/api/buggies/${created.id}`)).body.type, 'Kinderwagen');
   assert.equal((await createLendable(admin, buggy('fiets', 'Thule'))).status, 400);
 });
+
+test('a type can get its own afkorting (prefix)', async () => {
+  const post = (body) => admin.post('/api/buggy-types').send(body);
+  const own = await post({ name: 'Wandelbuggy', prefix: 'wb' });
+  assert.equal(own.status, 201);
+  assert.equal(own.body.prefix, 'WB');
+  const clash = await post({ name: 'Wandelfiets' });
+  assert.equal(clash.status, 201, 'derived WA, still free after the rename above');
+  const taken = await post({ name: 'Iets', prefix: 'WB' });
+  assert.deepEqual([taken.status, Object.keys(taken.body.error.fields)], [400, ['prefix']]);
+  assert.equal((await post({ name: 'Iets', prefix: 'W1' })).status, 400);
+  assert.equal((await post({ name: 'Iets', prefix: 'WBX' })).status, 400);
+  const blank = await post({ name: 'Duo', prefix: ' ' });
+  assert.equal(blank.body.prefix, 'DU', 'blank = derived');
+});

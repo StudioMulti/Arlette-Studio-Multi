@@ -54,6 +54,7 @@ describe.each([
   ["updateBrand with short", () => updateBrand(4, "Joie", "JOI"), "PUT", "/api/brands/4", { name: "Joie", short: "JOI" }],
   ["createBuggyType", () => createBuggyType("Duobuggy"), "POST", "/api/buggy-types", { name: "Duobuggy" }],
   ["renameBuggyType", () => renameBuggyType(2, "Duo"), "PUT", "/api/buggy-types/2", { name: "Duo" }],
+  ["createBuggyType with prefix", () => createBuggyType("Duobuggy", "DB"), "POST", "/api/buggy-types", { name: "Duobuggy", prefix: "DB" }],
   ["getBuggyTypes", () => getBuggyTypes(), "GET", "/api/buggy-types", undefined],
   ["updateBuggyTypeChecklist", () => updateBuggyTypeChecklist(2, { subtitle: "Duo", parts: ["Frame", "Rem"] }), "PUT", "/api/buggy-types/2/checklist", { subtitle: "Duo", parts: ["Frame", "Rem"] }],
   ["getFeatureCategories", () => getFeatureCategories(), "GET", "/api/feature-categories", undefined],

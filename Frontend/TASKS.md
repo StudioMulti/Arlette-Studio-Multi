@@ -228,8 +228,8 @@ interface Order {
 | PUT | `/api/brands/:id` | admin | `{ name, short? }` | `Brand` (also renames it on every buggy) |
 | DELETE | `/api/brands/:id` | admin | – | `204` (409 while a buggy uses it) |
 | GET | `/api/buggy-types` | any | – | `BuggyType[]` |
-| POST | `/api/buggy-types` | admin | `{ name }` | `201` `BuggyType` (400 if name or first 2 letters taken) |
-| PUT | `/api/buggy-types/:id` | admin | `{ name }` | `BuggyType` (also renames it on every buggy; keeps the checklist) |
+| POST | `/api/buggy-types` | admin | `{ name, prefix? }` (prefix = 2 letters, derived from the name if missing) | `201` `BuggyType` (400 if name or prefix taken) |
+| PUT | `/api/buggy-types/:id` | admin | `{ name, prefix? }` | `BuggyType` (also renames it on every buggy; keeps the checklist) |
 | PUT | `/api/buggy-types/:id/checklist` | admin | `{ subtitle, parts }` | `BuggyType`. subtitle 1–60 chars; parts 1–40, each 1–80 chars, no duplicates (case-insensitive). Errors in `fields.subtitle` / `fields.parts` |
 | DELETE | `/api/buggy-types/:id` | admin | – | `204` (409 while a buggy uses it) |
 | POST | `/api/buggies` | admin, technieker | `BuggyInput` (`status` ignored) | `201` `Buggy` in `intake`, repair + cleaning to do: passes the inspection in the werkplaats before it is beschikbaar |
@@ -416,7 +416,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 **Overzicht website (image 38–44)**
 - [ ] Side menu (image 38, 600:15569): remove the indent, line it up with "Instellingen".
 - [ ] Side menu (image 44, 600:15587): put the "Terug" button in the (sticky) side menu list, so it stays reachable while scrolling.
-- [ ] Types (image 39, 600:15572): 🔗 afkorting (prefix) can optionally be filled in when adding a type.
+- [x] Types (image 39, 600:15572): 🔗 afkorting (prefix) can optionally be filled in when adding a type.
 - [ ] Types (image 39): confirm dialog/warning before "Verwijderen".
 - [ ] Checklist paspoort (image 39): padding back (block sits tight against the type cards); **designer (J G)** finds it unclear, wait for their input.
 - [ ] Checklist paspoort (image 40, 600:15575): check the spacing between "Toevoegen" and "Opslaan/Annuleren".

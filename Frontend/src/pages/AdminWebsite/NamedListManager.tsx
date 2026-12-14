@@ -23,7 +23,7 @@ export interface NamedInput {
 interface CodePart<T> {
   label: string;               // "Afkorting"
   read: (item: T) => string;   // brand.short / type.prefix
-  /** Brands: typed in (optional, the backend derives one). Types: derived from the name, shown only. */
+  /** Typed in (optional, the backend derives one from the name). */
   editable: boolean;
   maxLength: number;
 }
@@ -91,7 +91,7 @@ export default function NamedListManager<T extends Item>({
 
   const { run, error } = useRun((err) => {
     const fields = errorFields(err);
-    return fields?.name ?? fields?.short ?? errorMessage(err);
+    return fields?.name ?? fields?.short ?? fields?.prefix ?? errorMessage(err);
   });
 
   const add = (e: SyntheticEvent): void => {

@@ -3,18 +3,26 @@ import { validate, isNonEmptyString } from '../utils/validate.js';
 import { typePrefix } from '../utils/codes.js';
 import * as Types from '../models/types.js';
 
-// Prefix = first 2 letters, must be unique
+const givenPrefix = (v) => (typeof v === 'string' && v.trim() ? v.trim().toUpperCase() : null);
+
+// Prefix (afkorting) = 2 letters, must be unique: given by the admin, or the first 2 letters of the name
 async function readInput(body, id) {
   await validate(body, {
-    name: (v) => !(isNonEmptyString(v) && typePrefix(v).length === 2) && 'Naam moet minstens 2 letters hebben',
+    name: (v, b) => !(isNonEmptyString(v) && (givenPrefix(b?.prefix) || typePrefix(v).length === 2))
+      && 'Naam moet minstens 2 letters hebben',
+    prefix: (v) => v !== undefined && v !== null && !(typeof v === 'string' && (!v.trim() || /^[A-Z]{2}$/i.test(v.trim())))
+      && 'Afkorting moet 2 letters zijn',
   });
   const name = body.name.trim();
   const existing = await Types.findTypeByName(name);
   if (existing && existing.id !== id) throw ApiError.validation({ name: 'Dit type bestaat al' });
 
-  const prefix = typePrefix(name);
+  const own = givenPrefix(body.prefix);
+  const prefix = own ?? typePrefix(name);
   if (await Types.prefixTaken(prefix, id)) {
-    throw ApiError.validation({ name: `Een ander type begint al met "${prefix}"` });
+    throw ApiError.validation(own
+      ? { prefix: `Afkorting "${prefix}" is al in gebruik` }
+      : { name: `Een ander type begint al met "${prefix}": kies een afkorting` });
   }
   return { name, prefix };
 }

@@ -110,13 +110,14 @@ export function getBuggyTypes(): Promise<BuggyTypeEntry[]> {
   return api<BuggyTypeEntry[]>("/api/buggy-types");
 }
 
-export function createBuggyType(name: string): Promise<BuggyTypeEntry> {
-  return api<BuggyTypeEntry>("/api/buggy-types", { method: "POST", json: { name } });
+/** prefix (afkorting, 2 letters) is optional: left out, the backend takes the first 2 letters of the name. */
+export function createBuggyType(name: string, prefix?: string): Promise<BuggyTypeEntry> {
+  return api<BuggyTypeEntry>("/api/buggy-types", { method: "POST", json: { name, ...(prefix && { prefix }) } });
 }
 
-/** Renames it on every buggy too. */
-export function renameBuggyType(id: number, name: string): Promise<BuggyTypeEntry> {
-  return api<BuggyTypeEntry>(`/api/buggy-types/${id}`, { method: "PUT", json: { name } });
+/** Renames it on every buggy too. A left-out prefix is derived from the new name again. */
+export function renameBuggyType(id: number, name: string, prefix?: string): Promise<BuggyTypeEntry> {
+  return api<BuggyTypeEntry>(`/api/buggy-types/${id}`, { method: "PUT", json: { name, ...(prefix && { prefix }) } });
 }
 
 /** PUT /api/buggy-types/:id/checklist body. */
