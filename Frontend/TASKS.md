@@ -417,7 +417,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [ ] Side menu (image 38, 600:15569): remove the indent, line it up with "Instellingen".
 - [ ] Side menu (image 44, 600:15587): put the "Terug" button in the (sticky) side menu list, so it stays reachable while scrolling.
 - [x] Types (image 39, 600:15572): 🔗 afkorting (prefix) can optionally be filled in when adding a type.
-- [ ] Types (image 39): confirm dialog/warning before "Verwijderen".
+- [x] Types (image 39): confirm dialog/warning before "Verwijderen". A type or brand still in use now explains why it can't go instead of a greyed-out button.
 - [ ] Checklist paspoort (image 39): padding back (block sits tight against the type cards); **designer (J G)** finds it unclear, wait for their input.
 - [ ] Checklist paspoort (image 40, 600:15575): check the spacing between "Toevoegen" and "Opslaan/Annuleren".
 - [ ] 🔗 Kenmerken (image 41, 600:15578): remove the whole section; kenmerken go away everywhere on the website (BuggyForm, product page, catalogue filter, FeatureManager). The "Wat zijn uw noden?" wizard becomes an extension of the existing catalogue filters (sets the same URL filter params and opens the catalogue), so the match result page and `/api/match` go too.

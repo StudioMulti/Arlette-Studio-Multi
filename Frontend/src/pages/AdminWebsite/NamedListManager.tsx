@@ -114,6 +114,16 @@ export default function NamedListManager<T extends Item>({
   };
 
   const removeItem = async (item: T): Promise<void> => {
+    // In use: say why it can't go, instead of a greyed-out button nobody understands
+    if (item.buggyCount > 0) {
+      const count = `${item.buggyCount} ${item.buggyCount === 1 ? "buggy" : "buggy’s"}`;
+      await confirm({
+        title: "Kan niet verwijderd worden",
+        text: `"${format(item.name)}" wordt nog gebruikt door ${count}. Geef die eerst een ander ${noun}.`,
+        confirmLabel: "Begrepen",
+      });
+      return;
+    }
     const text = `${noun.charAt(0).toUpperCase() + noun.slice(1)} "${format(item.name)}" verwijderen?`;
     if (!(await confirm({ text, confirmLabel: "Verwijderen" }))) return;
     void run(async () => {
@@ -223,9 +233,7 @@ export default function NamedListManager<T extends Item>({
                   </button>
                   <button
                     type="button"
-                    disabled={item.buggyCount > 0}
                     aria-label={`${format(item.name)} verwijderen`}
-                    title={item.buggyCount > 0 ? "Nog in gebruik" : undefined}
                     onClick={() => void removeItem(item)}
                   >
                     Verwijderen
