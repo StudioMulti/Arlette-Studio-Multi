@@ -245,8 +245,7 @@ a.tile {
 }
 
 /* status colours, shared by the tiles and the select (the chevron follows color) */
-.te_herstellen,
-.onderhoud {
+.te_herstellen {
   background-color: var(--status-te_herstellen-bg);
   color: var(--status-te_herstellen-txt);
 }

@@ -16,11 +16,12 @@ import s from "./style.module.css";
  * Status tiles; gereserveerd = reserved by an order, onderhoud = te herstellen + in reparatie (one tile, named
  * like the werkplaats tab). Uitgeleend is for admins only.
  */
-type TileId = "gereserveerd" | "uitgeleend" | "onderhoud" | "beschikbaar";
+type TileId = "gereserveerd" | "uitgeleend" | "te_herstellen" | "in_reparatie" | "beschikbaar";
 const TILES: { id: TileId; label: string; statuses: BuggyStatus[]; to?: string; adminOnly?: boolean }[] = [
   { id: "gereserveerd", label: "Reservaties", statuses: ["gereserveerd"], to: "/admin/werkplaats?tab=reservaties" },
   { id: "uitgeleend", label: "Uitgeleend", statuses: ["uitgeleend"], adminOnly: true },
-  { id: "onderhoud", label: "Onderhoud", statuses: ["te_herstellen", "in_reparatie"], to: "/admin/werkplaats?tab=onderhoud" },
+  { id: "te_herstellen", label: "Te herstellen", statuses: ["te_herstellen"], to: "/admin/werkplaats?tab=onderhoud" },
+  { id: "in_reparatie", label: "In onderhoud", statuses: ["in_reparatie"], to: "/admin/werkplaats?tab=onderhoud" },
   { id: "beschikbaar", label: "Beschikbaar", statuses: ["beschikbaar"] },
 ];
 /** The repair list's select: both repair statuses read as Onderhoud, the difference stays visible. */
@@ -231,7 +232,7 @@ function RepairList({
               </strong>
             </>
           );
-          // Reservaties and Onderhoud open their werkplaats tab
+          // Reservaties and the two repair tiles open their werkplaats tab
           return tile.to ? (
             <Link key={tile.id} className={`${s.tile} ${s[tile.id]}`} to={tile.to}>
               {label}
