@@ -398,9 +398,9 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 
 **Werkplaats**
 - [ ] Intake tab (image 26, 599:15531): unclear how buggies get here ("Intake is enkel na donatie?"). Explain it in the empty state / subtitle, or link to "Nieuwe buggy toevoegen".
-- [ ] Buggy link in a werkplaats row (image 27/28, 599:15539): opening the buggy and pressing "Terug" must return to the werkplaats (same tab), not elsewhere.
+- [x] Buggy link in a werkplaats row (image 27/28, 599:15539): opening the buggy and pressing "Terug" must return to the werkplaats (same tab), not elsewhere.
 - [ ] Search bar (image 29, 600:15541): rounded and pink like the other inputs; text colour must be the regular font black (`#2F3130`?).
-- [ ] Uitgeleend tab (image 30, 600:15545): mark a rental "Te laat" when today is past its end date (and/or offer a "te laat binnen" option). Computed from `endDate`.
+- [x] Uitgeleend tab (image 30, 600:15545): mark a rental "Te laat" when today is past its end date. Already built ("Te laat terug", from `endDate`); the screenshot's rentals weren't late yet.
 - [x] Onderhoud tab (image 31, 600:15548): when only "Kuisen" is to do, it still shows "Te herstellen" under it. Drop that line.
 - [ ] "Buiten gebruik stellen" dialog (image 32, 600:15551): fine for a technieker (propose). For an admin it should be the direct "Buiten gebruik" action, not a proposal.
 - [x] 🔗 Buiten gebruik tab (image 33, 600:15554): "Houden, terug naar onderhoud" is wrong when the buggy came from inspectie. Label it after where it goes back to.

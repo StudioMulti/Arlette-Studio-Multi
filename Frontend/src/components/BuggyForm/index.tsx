@@ -1,5 +1,5 @@
 import { useState, type SyntheticEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { assetUrl } from "@/api/client";
 import {
   createBrand,
@@ -101,6 +101,9 @@ interface Props {
  */
 export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Props) {
   const navigate = useNavigate();
+  // Opened from the werkplaats: "Terug" and "Annuleren" go back to that tab
+  const from = (useLocation().state as { from?: unknown } | null)?.from;
+  const backTo = typeof from === "string" && from.startsWith("/admin/") ? from : "/admin/buggies";
   const { confirm, dialog } = useConfirm();
   // A technieker can't set prices, add brands or delete buggies (the backend enforces it too)
   const isAdmin = useAuth().user?.role === "admin";
@@ -245,7 +248,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
 
   const cancel = async (): Promise<void> => {
     if (dirty && !(await confirm(DISCARD))) return;
-    navigate("/admin/buggies");
+    navigate(backTo);
   };
 
   return (
@@ -253,7 +256,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
       {dialog}
       <Container>
         <div className={s.back}>
-          <BackButton label="Terug" to="/admin/buggies" />
+          <BackButton label="Terug" to={backTo} />
         </div>
         {mode === "edit" && <h1 className={s.title}>Buggy ID: {buggy?.code}</h1>}
 

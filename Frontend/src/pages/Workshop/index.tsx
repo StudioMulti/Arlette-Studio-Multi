@@ -1,5 +1,5 @@
 import {useState, type FormEvent, type KeyboardEvent, type ReactNode} from "react";
-import {Link, useNavigate, useSearchParams} from "react-router-dom";
+import {Link, useLocation, useNavigate, useSearchParams} from "react-router-dom";
 import {
     finishMaintenance,
     getBuggies,
@@ -360,6 +360,7 @@ function RentalTable({rentals, empty = "Niets te doen in deze stap.", isAdmin, b
     act: Act
 }) {
     const { confirm, dialog } = useConfirm();
+    const here = useHere();
     if (!rentals.length) return <p className={s.message}>{empty}</p>;
 
     return (
@@ -382,7 +383,7 @@ function RentalTable({rentals, empty = "Niets te doen in deze stap.", isAdmin, b
                     return (
                         <tr key={r.id}>
                             <td>
-                                <Link to={`/admin/buggies/${r.buggy.id}`}>{r.buggy.name}</Link>
+                                <Link to={`/admin/buggies/${r.buggy.id}`} state={{from: here}}>{r.buggy.name}</Link>
                                 <div className={s.code}>{r.buggy.code}</div>
                             </td>
                             <td>{r.buggy.zone}</td>
@@ -436,6 +437,12 @@ function RentalTable({rentals, empty = "Niets te doen in deze stap.", isAdmin, b
 }
 
 /** Buggy tabs: same table as the rental tabs, with one column that differs per tab. */
+/** This werkplaats tab, so "Terug" on the buggy page comes back to it (sent as Link state `from`). */
+function useHere(): string {
+    const {pathname, search} = useLocation();
+    return pathname + search;
+}
+
 function BuggyTable({buggies, detail, extra, empty, children}: {
     buggies: Buggy[];
     detail: string;
@@ -470,10 +477,11 @@ function BuggyTableRow({buggy, detail, extra, children}: {
     extra?: ReactNode;  // last column, after Actie
     children: ReactNode;
 }) {
+    const here = useHere();
     return (
         <tr>
             <td>
-                <Link to={`/admin/buggies/${buggy.id}`}>{buggy.brand} - {buggy.name}</Link>
+                <Link to={`/admin/buggies/${buggy.id}`} state={{from: here}}>{buggy.brand} - {buggy.name}</Link>
                 <div className={s.code}>{buggy.code}</div>
             </td>
             <td>{buggy.zone}</td>
