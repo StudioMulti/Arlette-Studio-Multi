@@ -14,6 +14,7 @@ import { CheckIcon } from "@/components/Icons";
 import SubmitButton from "@/components/SubmitButton";
 import { useApi } from "@/hooks/useApi";
 import { useOnChange } from "@/hooks/useOnChange";
+import { useReportUnsaved } from "@/hooks/useUnsavedChanges";
 import { errorFields, errorMessage } from "@/lib/errors";
 import s from "./style.module.css";
 
@@ -39,6 +40,7 @@ export default function PromiseManager() {
   });
 
   const dirty = texts !== null && saved !== null && texts.join("\n") !== saved.join("\n");
+  useReportUnsaved(dirty);
 
   const edit = (next: string[]): void => {
     setTexts(next);
