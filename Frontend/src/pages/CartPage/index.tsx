@@ -138,7 +138,7 @@ export default function CartPage() {
               <ul className={s.periods}>
                 {cart.items.map((item, i) => (
                   <li key={item.buggyId}>
-                    <span>{item.name}</span>
+                    <span><i>{item.name}</i></span>
                     <span>
                       {formatEuros(prices[i].total / (periods[i].months || 1))} × {periods[i].months} = {formatEuros(prices[i].total)}
                     </span>
