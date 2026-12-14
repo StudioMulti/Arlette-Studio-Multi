@@ -6,14 +6,11 @@ import Container from "@/components/Container";
 import ErrorText from "@/components/ErrorText";
 import { useApi } from "@/hooks/useApi";
 import { useBuggyFilters } from "@/hooks/useBuggyFilters";
-import { matchesListFilters } from "@/lib/filters";
+import { failedListFilters, matchesListFilters } from "@/lib/filters";
 import { BYB_AGES, BYB_PATH, BYB_TYPES } from "@/lib/byb";
 import { Link } from "react-router-dom";
 import type { Buggy } from "@/api/types";
 import s from "./style.module.css";
-
-/** "Bekijk ook" holds at most this many buggies. */
-const SEE_ALSO_MAX = 8;
 
 function BuggyGrid({ buggies }: { buggies: Buggy[] }) {
     return (
@@ -77,12 +74,9 @@ export default function Catalog() {
         [filtersKey],
     );
     const buggies = fetched?.filter((b) => matchesListFilters(b, filters)) ?? null;
-    // After the wizard: the other buggies of the same search, whatever type and age.
-    const seeAlso = filters.byb && fetched && buggies
-        ? fetched
-            .filter((b) => !buggies.includes(b)
-                && matchesListFilters(b, { ...filters, types: undefined, ages: undefined }))
-            .slice(0, SEE_ALSO_MAX)
+    // After the wizard: the buggies that miss exactly one of the set filters (N-1)
+    const seeAlso = filters.byb && fetched
+        ? fetched.filter((b) => failedListFilters(b, filters) === 1)
         : [];
     // Unfiltered: feeds the filter options and counts.
     const { data: allBuggies } = useApi(() => getBuggies(), []);

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { BuggyFilters } from "@/api/buggies";
 import type { Buggy } from "@/api/types";
 import { publicStatusLabels, statusLabels } from "./labels";
-import { countActiveFilters, encodeFilters, matchesListFilters, parseFilters } from "./filters";
+import { countActiveFilters, encodeFilters, failedListFilters, matchesListFilters, parseFilters } from "./filters";
 
 describe("filters codec", () => {
   it("round-trips a full filter set", () => {
@@ -90,5 +90,16 @@ describe("colour filter", () => {
     expect(matchesListFilters(none, { colors: ["geen"] })).toBe(true);
     expect(matchesListFilters(green, { colors: ["geen"] })).toBe(false);
     expect(matchesListFilters(green, { colors: ["geen", "groen"] })).toBe(true);
+  });
+});
+
+describe("failedListFilters", () => {
+  const buggy = { brand: "Joolz", color: "grijs", type: "plooibuggy", maxWeightKg: 22 } as Buggy;
+
+  it("counts the set sections the buggy misses", () => {
+    expect(failedListFilters(buggy, {})).toBe(0);
+    expect(failedListFilters(buggy, { types: ["plooibuggy"], ages: ["8-18m"] })).toBe(0);
+    expect(failedListFilters(buggy, { types: ["duo_tandem"], ages: ["8-18m"] })).toBe(1);
+    expect(failedListFilters(buggy, { types: ["duo_tandem"], ages: ["0-8m"], brands: ["Thule"] })).toBe(3);
   });
 });
