@@ -59,8 +59,6 @@ interface StaffRental {
   email?: string; months?: number | null; days?: number | null; pricePerDay?: number | null; price?: number | null; // admin only
 }
 
-type FeatureId = number;      // id from GET /api/features
-
 type BuggyTypeName = string;  // must be in GET /api/buggy-types; defaults "plooibuggy" | "onderstel" | "draagmand" | "zitje"
 type BuggyColor = "beige" | "blauw" | "bruin" | "grijs" | "groen" | "oranje" | "multi";
 type SeatType = "tegen_rijrichting" | "met_rijrichting" | "omkeerbaar";
@@ -79,7 +77,6 @@ interface Buggy {
   zone: string;               // "1A"
   maxWeightKg: number;        // 15
   maxRentalMonths: number;    // 12 => frontend renders "Tot 1 jaar"
-  features: FeatureId[];      // sorted ids
   compatibleWith: number[];   // "past met" buggy ids; mutual (saving A updates B's list too)
   pricePerDay?: number;       // euro per dag, >= settings.minimumPrice. Left out for a technieker
   description: string;        // "" = none
@@ -155,16 +152,6 @@ interface DashboardStats {
   buggies: Record<BuggyStatus, number>;       // every status, 0 if none
 }
 
-interface FeatureCategory { id: number; name: string; featureCount: number }  // "draagmand", "wielen", ...
-interface Feature {           // a buggy feature = an option in the "Wat zijn uw noden?" wizard
-  id: number;
-  label: string;              // "Geschikt voor zandstrand"
-  info: string;               // explanation text shown in the panel
-  categoryId: number;
-  category: string;           // "wielen"
-  buggyCount: number;
-}
-
 interface RentalRequest {
   buggyId: number;
   contactName: string;
@@ -238,13 +225,6 @@ interface Order {
 | DELETE | `/api/buggies/:id` | admin | – | `204` |
 | POST | `/api/buggies/:id/images` | admin, technieker | multipart, field `image` (jpg/png/webp, ≤5MB) | `Buggy` (updated `images`) |
 | DELETE | `/api/buggies/:id/images/:index` | admin, technieker | – | `Buggy` |
-| GET | `/api/feature-categories` | any | – | `FeatureCategory[]` |
-| POST/PUT | `/api/feature-categories(/:id)` | admin | `{ name }` | `FeatureCategory` (400 if name taken) |
-| DELETE | `/api/feature-categories/:id` | admin | – | `204` (409 while it has features) |
-| GET | `/api/features` | any | – | `Feature[]` (by category, then id) |
-| POST/PUT | `/api/features(/:id)` | admin | `{ categoryId, label, info? }` | `Feature` (400 if label taken in that category) |
-| DELETE | `/api/features/:id` | admin | – | `204` (also unlinks it from every buggy) |
-| POST | `/api/match` | any | `{ "features": FeatureId[] }` | `{ "match": Buggy \| null, "alsoSee": Buggy[] }` |
 | POST | `/api/orders` | vrijwilliger/admin | `OrderRequest` | `201` `Order`; every buggy becomes `gereserveerd`. Item errors are keyed `fields["items.<i>.<field>"]` (e.g. `items.0.startDate`); `fields.items` when the list is empty |
 | GET | `/api/rentals` | admin, technieker | – query `status` (comma separated `RentalStatus`; default: gereserveerd, klaar, opgehaald, terug) | `StaffRental[]` (soonest start first) |
 | PATCH | `/api/rentals/:id/status` | admin, technieker | `{ status }`: next step only (gereserveerd → klaar → opgehaald → terug); `geannuleerd` admin only, before pickup | `StaffRental`. 409 for any other step. opgehaald → buggy uitgeleend; terug → buggy te_inspecteren with repair + cleaning to do; geannuleerd → buggy beschikbaar |
@@ -265,7 +245,7 @@ interface Order {
 | DELETE | `/api/admins/:id` | admin | – | `204`. 404 unless admin/technieker; 409 for yourself. Sessions go with it; their rentals and orders keep `volunteer_id = NULL` |
 
 **`GET /api/buggies` query params** (all optional, combinable):
-`q` (search name, brand, model, code, intake ID, or `#id`) · `status` (`BuggyStatus`, repeatable) · `features` (comma separated `FeatureId`, buggy must have all) · `zone` · `all=true` (staff only: every status, for the admin buggy list; otherwise only `beschikbaar` is returned) · `isNew=true|false`.
+`q` (search name, brand, model, code, intake ID, or `#id`) · `status` (`BuggyStatus`, repeatable) · `zone` · `all=true` (staff only: every status, for the admin buggy list; otherwise only `beschikbaar` is returned) · `isNew=true|false`.
 
 > Filter labels "Aantal kinderen", "Leeftijd en gewicht", "Onderdeel" exist in Figma but have no data model yet → **TODO: decide with designers**. Until decided, frontend shows them disabled, backend ignores them.
 
@@ -302,7 +282,7 @@ Until an endpoint is done, the frontend uses mock data **shaped exactly like the
 - [x] Set `cors({ origin: allowedOrigins, credentials: true })` (needed if the frontend ever calls the backend without the proxy).
 - [x] Error handler → output the contract error shape. Add `class ApiError(status, code, message, fields?)` in `src/utils/`, plus a 404 fallback for unknown `/api/*`.
 - [x] Small validation helper (or `zod`) that throws `VALIDATION_ERROR` with `fields`.
-- [x] Helper `toCamel(row)` / per-entity serializers so responses match the types exactly (e.g. `features` stored as JSON text → array, `is_new` 0/1 → boolean).
+- [x] Helper `toCamel(row)` / per-entity serializers so responses match the types exactly (e.g. `images` stored as JSON text → array, `is_new` 0/1 → boolean).
 - [x] Bug fix: `src/migrations/01-create-user.js` uses MySQL syntax (`BIGINT UNSIGNED AUTO_INCREMENT`), which SQLite does not auto-increment. Use `INTEGER PRIMARY KEY AUTOINCREMENT`. Nothing is deployed yet, so just rewrite migration 01 (and delete your local `data/data.db`).
 
 ### 1. Database (migrations in `src/migrations/`)
@@ -324,9 +304,9 @@ Until an endpoint is done, the frontend uses mock data **shaped exactly like the
 ### 3. Buggies
 - [x] CRUD per contract; backend generates `code` (10 digits, unique).
 - [x] Filtering via query params (see contract). Vrijwilliger never sees `in_reparatie`/`te_herstellen` buggies.
-- [x] `related`: same features overlap / same brand, excluding itself, available only, max 4.
+- [x] `related`: same brand / same type, excluding itself, available only, max 4.
 - [x] Image upload with `multer` → `UPLOAD_DIR`, serve statically at `/api/uploads`. Validate mime + size. Delete files on buggy delete.
-- [x] Passport print (`/passport`): simple HTML page with name, brand, code (+ QR/barcode optional), features. Frontend opens it in a new tab and calls `window.print()`.
+- [x] Passport print (`/passport`): simple HTML page with name, brand, code (+ QR/barcode optional). Frontend opens it in a new tab and calls `window.print()`.
 - [ ] **Obsolete since `f/buggy-passport-checklist`:** the passport is now the per-type inspection sheet rendered by the frontend (`Frontend/src/pages/BuggyPassport`, checklists in `Frontend/src/lib/passport.ts`). `GET /api/buggies/:id/passport` and `src/views/passport.js` are unused. Follow-ups: see "11. Open issues (passport)".
 - [x] Product fiche (`08-buggy-fiche`): intake ID, type, model, kleur, type zitje, mutual "past met", prijs per dag, omschrijving. See "Product fiche" in the contract.
 - [x] Brands table + `/api/brands` CRUD (rename carries over to buggies, delete blocked while in use).
@@ -334,10 +314,7 @@ Until an endpoint is done, the frontend uses mock data **shaped exactly like the
 - [x] Buggy code = type prefix + brand short + per-brand counter (`09-buggy-codes`). Old 10-digit codes are kept. Changing a buggy's type or brand keeps its code. Frontend: brand short field and type manager done (December 2026).
 
 ### 4. Needs wizard / matching
-- [x] Features and needs merged (`10-features-table`): `feature_categories` → `features` (label, info) → `buggy_features` link table. The old `needs` table and hardcoded feature list are gone. Admins tick features on a buggy; the wizard shows the same features grouped by category.
-- [x] `POST /api/match`: score available buggies by number of chosen features they have, return best as `match`, next 4 as `alsoSee`.
-- [x] Frontend: FilterPanel, product page and wizard use `/api/features`.
-- [x] Frontend: "Kenmerken Buggy" checkboxes in BuggyForm and an admin screen for categories and features (December 2026).
+- [x] Kenmerken removed (`27-drop-features`): the wizard is now Build your buggy, an extension of the catalogue filters. No `features` on buggies, no `/api/features`, `/api/feature-categories` or `/api/match`.
 
 ### 5. Rentals (ProductPageForm)
 - [x] Validate email/phone, `startDate >= today + settings.bufferDays` → else `VALIDATION_ERROR` with `fields.startDate` = "U kunt alleen een startdatum kiezen die {n} dagen vanaf vandaag ligt.".
@@ -360,7 +337,7 @@ Until an endpoint is done, the frontend uses mock data **shaped exactly like the
 - [x] `GET/PUT /api/settings`, `GET/PUT /api/theme` (validate hex `^#[0-9a-fA-F]{6}$`). `GET /api/theme` is public — the frontend `ThemeProvider` already polls it every 60s.
 
 ### Technieker role: what a technieker gets
-- Werkplaats (`/api/rentals`, inspection, maintenance, scrap proposals), buggy create/edit and images, read-only brands, types and features, the dashboard's buggy counts.
+- Werkplaats (`/api/rentals`, inspection, maintenance, scrap proposals), buggy create/edit and images, read-only brands and types, the dashboard's buggy counts.
 - **Not:** prices (`pricePerDay` is left out of every buggy response, `minimumPrice` out of `GET /api/settings`), customer email, ordering (`POST /api/orders` and `/api/rentals` are admin/vrijwilliger only), volunteers (the list holds login codes), volunteer photos, settings, theme, accounts, deleting or scrapping buggies.
 
 ### Obsolete after the werkplaats change
@@ -430,5 +407,5 @@ Backend halves of the 🔗 items in "5. Feedback web 12/12" in `Frontend/TASKS.m
 - [x] **Volunteer code always generated**: `VolunteerInput.code` is ignored/rejected; the backend always generates it. Update the contract.
 - [x] **Babytheek required for a volunteer**: no "Geen"; validate `babytheekId` on create/update. Check why the dropdown was empty (no babytheken seeded on the server?).
 - [x] **Type afkorting optional**: `POST`/`PUT /api/buggy-types` accept an optional `prefix` (2 letters, unique), derived from the name when left out. Update the contract.
-- [ ] **Remove kenmerken**: features are dropped from the site. The needs wizard is now Build your buggy (BYB, Figma section "byb"), just an extension of the catalogue filters (`GET /api/buggies` query params), so `POST /api/match` goes too. Remove `features` from `Buggy`/`BuggyInput`, the `/api/features` and `/api/feature-categories` endpoints and the tables (migration).
+- [x] **Remove kenmerken**: features are dropped from the site. The needs wizard is now Build your buggy (BYB, Figma section "byb"), just an extension of the catalogue filters (`GET /api/buggies` query params), so `POST /api/match` goes too. Remove `features` from `Buggy`/`BuggyInput`, the `/api/features` and `/api/feature-categories` endpoints and the tables (migration).
 - [x] ~~Optional: `overdue` flag on `StaffRental`~~ Not needed: the frontend already shows "Te laat terug" from `endDate`. Was: `overdue` flag on `StaffRental` (endDate < today, not returned), if the frontend shouldn't compute "Te laat" itself.

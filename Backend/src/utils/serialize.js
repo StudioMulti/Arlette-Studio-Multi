@@ -33,7 +33,6 @@ export function serializeBuggy(row) {
     zone: row.zone,
     maxWeightKg: row.max_weight_kg,
     maxRentalMonths: row.max_rental_months,
-    features: row.features,
     compatibleWith: row.compatibleWith,
     pricePerDay: toEuros(row.price_per_day),
     description: row.description,

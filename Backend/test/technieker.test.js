@@ -18,7 +18,7 @@ const input = (overrides = {}) => ({
   zone: '1A',
   maxWeightKg: 22,
   maxRentalMonths: 12,
-  features: [],
+ 
   compatibleWith: [],
   pricePerDay: 3,
   description: '',
@@ -83,15 +83,13 @@ describe('technieker', () => {
     assert.equal((await tech.delete(`/api/buggies/${buggy.id}`)).status, 403);
   });
 
-  test('has no access to volunteers; reads brands and features but cannot change them', async () => {
+  test('has no access to volunteers; reads brands but cannot change them', async () => {
     assert.equal((await tech.get('/api/volunteers')).status, 403, 'the list holds login codes');
     assert.equal((await tech.post('/api/volunteers').send({ firstName: 'A', lastName: 'B' })).status, 403);
     assert.equal((await tech.delete('/api/volunteers/1')).status, 403);
 
     assert.equal((await tech.get('/api/brands')).status, 200);
     assert.equal((await tech.post('/api/brands').send({ name: 'Nieuw' })).status, 403);
-    assert.equal((await tech.get('/api/features')).status, 200);
-    assert.equal((await tech.post('/api/features').send({ label: 'X' })).status, 403);
     assert.equal((await tech.post('/api/buggy-types').send({ name: 'x' })).status, 403);
   });
 

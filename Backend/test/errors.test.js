@@ -61,8 +61,4 @@ test('odd request bodies are validation errors, not crashes', async () => {
   const settings = await admin.put('/api/settings');
   assert.equal(settings.status, 400);
   assert.ok(settings.body.error.fields.bufferDays);
-
-  const feature = await admin.post('/api/features').send({ categoryId: { id: 1 }, label: 'X' });
-  assert.equal(feature.status, 400);
-  assert.ok(feature.body.error.fields.categoryId);
 });

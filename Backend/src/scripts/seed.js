@@ -30,34 +30,34 @@ const volunteers = [
   ['Mohamed', 'El Amrani', '552013', 'Anderlecht', 0],
 ];
 
-// [name, type, brand, model, color, seatType, status, zone, kg, months, price, labels, isNew, compatible (indexes)]
+// [name, type, brand, model, color, seatType, status, zone, kg, months, price, isNew, compatible (indexes)]
 const buggies = [
-  ['Mood', 'plooibuggy', 'Mutsy', 'Mood 2023', 'grijs', 'met_rijrichting', 'gereserveerd', '1A', 15, 12, 1.2, ['Opvouwbaar', 'Past in de auto', 'Extra opbergruimte'], 1, []],
-  ['Oxford Cabin Lightweight Travel Stroller', 'plooibuggy', 'Maxi-Cosi', 'Oxford Cabin', 'beige', 'met_rijrichting', 'beschikbaar', '1B', 22, 12, 1.0, ['Opvouwbaar', 'Past in de auto', 'Trap- en stoeprandvriendelijk'], 0, []],
-  ['Lara 2', 'plooibuggy', 'Maxi-Cosi', 'Lara2', 'blauw', 'met_rijrichting', 'uitgeleend', '1A', 22, 6, 0.9, ['Opvouwbaar', 'Past in de auto'], 0, []],
-  ['Geo3', 'onderstel', 'Joolz', 'Geo3 Mono', 'groen', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.5, ['Uitneembare veiligheidsbeugel', 'Afneembare, wasbare bekleding'], 1, []],
-  ['Aer2', 'onderstel', 'Joolz', 'Aer+', 'bruin', 'omkeerbaar', 'uitgeleend', '2A', 22, 12, 1.4, ['Geschikt voor zandstrand', 'Trap- en stoeprandvriendelijk', 'Extra opbergruimte'], 0, []],
-  ['Fox 5', 'onderstel', 'Bugaboo', 'Fox 5', 'multi', 'omkeerbaar', 'gereserveerd', '2B', 22, 24, 2.0, ['Geschikt voor zandstrand', 'Trap- en stoeprandvriendelijk', 'Extra opbergruimte', 'Afneembare, wasbare bekleding'], 0, []],
-  ['Butterfly', 'plooibuggy', 'Bugaboo', 'Butterfly 2', 'oranje', 'met_rijrichting', 'te_herstellen', '3A', 22, 12, 1.1, ['Opvouwbaar', 'Past in de auto', 'Uitneembare veiligheidsbeugel'], 0, []],
-  ['Balios S Lux', 'zitje', 'Cybex', 'Balios S Lux', 'grijs', 'omkeerbaar', 'te_inspecteren', '3A', 22, 12, 0.8, ['Trap- en stoeprandvriendelijk', 'Afneembare, wasbare bekleding', 'Extra opbergruimte'], 1, [3]],
-  ['Eezy S Twist+ 2', 'zitje', 'Cybex', 'Eezy S Twist+ 2', 'blauw', 'omkeerbaar', 'in_reparatie', '3B', 22, 6, 0.8, ['Opvouwbaar', 'Uitneembare veiligheidsbeugel'], 0, [4]],
-  ['Sleek Bassinet', 'draagmand', 'Thule', 'Sleek Bassinet', 'beige', 'tegen_rijrichting', 'beschikbaar', '3B', 9, 6, 0.7, ['Opvouwbaar', 'Past in de auto', 'Afneembare, wasbare bekleding'], 0, [3, 5]],
+  ['Mood', 'plooibuggy', 'Mutsy', 'Mood 2023', 'grijs', 'met_rijrichting', 'gereserveerd', '1A', 15, 12, 1.2, 1, []],
+  ['Oxford Cabin Lightweight Travel Stroller', 'plooibuggy', 'Maxi-Cosi', 'Oxford Cabin', 'beige', 'met_rijrichting', 'beschikbaar', '1B', 22, 12, 1.0, 0, []],
+  ['Lara 2', 'plooibuggy', 'Maxi-Cosi', 'Lara2', 'blauw', 'met_rijrichting', 'uitgeleend', '1A', 22, 6, 0.9, 0, []],
+  ['Geo3', 'onderstel', 'Joolz', 'Geo3 Mono', 'groen', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.5, 1, []],
+  ['Aer2', 'onderstel', 'Joolz', 'Aer+', 'bruin', 'omkeerbaar', 'uitgeleend', '2A', 22, 12, 1.4, 0, []],
+  ['Fox 5', 'onderstel', 'Bugaboo', 'Fox 5', 'multi', 'omkeerbaar', 'gereserveerd', '2B', 22, 24, 2.0, 0, []],
+  ['Butterfly', 'plooibuggy', 'Bugaboo', 'Butterfly 2', 'oranje', 'met_rijrichting', 'te_herstellen', '3A', 22, 12, 1.1, 0, []],
+  ['Balios S Lux', 'zitje', 'Cybex', 'Balios S Lux', 'grijs', 'omkeerbaar', 'te_inspecteren', '3A', 22, 12, 0.8, 1, [3]],
+  ['Eezy S Twist+ 2', 'zitje', 'Cybex', 'Eezy S Twist+ 2', 'blauw', 'omkeerbaar', 'in_reparatie', '3B', 22, 6, 0.8, 0, [4]],
+  ['Sleek Bassinet', 'draagmand', 'Thule', 'Sleek Bassinet', 'beige', 'tegen_rijrichting', 'beschikbaar', '3B', 9, 6, 0.7, 0, [3, 5]],
   // New, waiting for its intake in the werkplaats
-  ['Kite', 'plooibuggy', 'Joolz', 'Aer+ Kite', 'grijs', 'met_rijrichting', 'intake', '4A', 22, 12, 1.2, ['Opvouwbaar', 'Past in de auto'], 1, []],
+  ['Kite', 'plooibuggy', 'Joolz', 'Aer+ Kite', 'grijs', 'met_rijrichting', 'intake', '4A', 22, 12, 1.2, 1, []],
   // 11+: one per remaining werkplaats/dashboard scenario (see `states` and `rentals` below)
-  ['Dragonfly', 'onderstel', 'Bugaboo', 'Dragonfly', 'zwart', 'omkeerbaar', 'intake', '4A', 22, 12, 1.3, ['Trap- en stoeprandvriendelijk'], 0, []],
-  ['Mood Groen', 'plooibuggy', 'Mutsy', 'Mood 2022', 'groen', 'met_rijrichting', 'uitgeleend', '1A', 15, 12, 1.0, ['Opvouwbaar'], 0, []],
-  ['Lara Rood', 'plooibuggy', 'Maxi-Cosi', 'Lara2', 'rood', 'met_rijrichting', 'uitgeleend', '1B', 22, 6, 0.9, ['Opvouwbaar', 'Past in de auto'], 0, []],
-  ['Geo3 Zwart', 'onderstel', 'Joolz', 'Geo3 Mono', 'zwart', 'omkeerbaar', 'gereserveerd', '2A', 15, 12, 1.5, ['Extra opbergruimte'], 0, []],
-  ['Fox 3', 'onderstel', 'Bugaboo', 'Fox 3', 'grijs', 'omkeerbaar', 'gereserveerd', '2B', 22, 12, 1.8, ['Geschikt voor zandstrand'], 0, []],
-  ['Fox 3 Zitje', 'zitje', 'Bugaboo', 'Fox 3 Seat', 'grijs', 'omkeerbaar', 'gereserveerd', '2B', 22, 12, 0.8, ['Afneembare, wasbare bekleding'], 0, [15]],
-  ['Butterfly Blauw', 'plooibuggy', 'Bugaboo', 'Butterfly', 'blauw', 'met_rijrichting', 'te_inspecteren', '3A', 22, 12, 1.1, ['Opvouwbaar'], 0, []],
-  ['Oxford Groen', 'plooibuggy', 'Maxi-Cosi', 'Oxford Cabin', 'groen', 'met_rijrichting', 'te_herstellen', '3A', 22, 12, 1.0, ['Opvouwbaar', 'Past in de auto'], 0, []],
-  ['Aer Grijs', 'onderstel', 'Joolz', 'Aer+', 'grijs', 'omkeerbaar', 'te_herstellen', '3B', 22, 12, 1.4, ['Trap- en stoeprandvriendelijk'], 0, []],
-  ['Eezy Zwart', 'zitje', 'Cybex', 'Eezy S Twist+ 2', 'zwart', 'omkeerbaar', 'in_reparatie', '3B', 22, 6, 0.8, ['Uitneembare veiligheidsbeugel'], 0, []],
-  ['Balios Rood', 'zitje', 'Cybex', 'Balios S Lux', 'rood', 'omkeerbaar', 'af_te_schrijven', '5A', 22, 12, 0.8, ['Afneembare, wasbare bekleding'], 0, []],
-  ['Sleek Grijs', 'draagmand', 'Thule', 'Sleek Bassinet', 'grijs', 'tegen_rijrichting', 'af_te_schrijven', '5A', 9, 6, 0.7, ['Extra opbergruimte'], 0, []],
-  ['Kite Oud', 'plooibuggy', 'Joolz', 'Aer+ Kite', 'beige', 'met_rijrichting', 'af_te_schrijven', '5A', 22, 12, 1.0, ['Opvouwbaar'], 0, []],
+  ['Dragonfly', 'onderstel', 'Bugaboo', 'Dragonfly', 'zwart', 'omkeerbaar', 'intake', '4A', 22, 12, 1.3, 0, []],
+  ['Mood Groen', 'plooibuggy', 'Mutsy', 'Mood 2022', 'groen', 'met_rijrichting', 'uitgeleend', '1A', 15, 12, 1.0, 0, []],
+  ['Lara Rood', 'plooibuggy', 'Maxi-Cosi', 'Lara2', 'rood', 'met_rijrichting', 'uitgeleend', '1B', 22, 6, 0.9, 0, []],
+  ['Geo3 Zwart', 'onderstel', 'Joolz', 'Geo3 Mono', 'zwart', 'omkeerbaar', 'gereserveerd', '2A', 15, 12, 1.5, 0, []],
+  ['Fox 3', 'onderstel', 'Bugaboo', 'Fox 3', 'grijs', 'omkeerbaar', 'gereserveerd', '2B', 22, 12, 1.8, 0, []],
+  ['Fox 3 Zitje', 'zitje', 'Bugaboo', 'Fox 3 Seat', 'grijs', 'omkeerbaar', 'gereserveerd', '2B', 22, 12, 0.8, 0, [15]],
+  ['Butterfly Blauw', 'plooibuggy', 'Bugaboo', 'Butterfly', 'blauw', 'met_rijrichting', 'te_inspecteren', '3A', 22, 12, 1.1, 0, []],
+  ['Oxford Groen', 'plooibuggy', 'Maxi-Cosi', 'Oxford Cabin', 'groen', 'met_rijrichting', 'te_herstellen', '3A', 22, 12, 1.0, 0, []],
+  ['Aer Grijs', 'onderstel', 'Joolz', 'Aer+', 'grijs', 'omkeerbaar', 'te_herstellen', '3B', 22, 12, 1.4, 0, []],
+  ['Eezy Zwart', 'zitje', 'Cybex', 'Eezy S Twist+ 2', 'zwart', 'omkeerbaar', 'in_reparatie', '3B', 22, 6, 0.8, 0, []],
+  ['Balios Rood', 'zitje', 'Cybex', 'Balios S Lux', 'rood', 'omkeerbaar', 'af_te_schrijven', '5A', 22, 12, 0.8, 0, []],
+  ['Sleek Grijs', 'draagmand', 'Thule', 'Sleek Bassinet', 'grijs', 'tegen_rijrichting', 'af_te_schrijven', '5A', 9, 6, 0.7, 0, []],
+  ['Kite Oud', 'plooibuggy', 'Joolz', 'Aer+ Kite', 'beige', 'met_rijrichting', 'af_te_schrijven', '5A', 22, 12, 1.0, 0, []],
   ['Mood Oud', 'plooibuggy', 'Mutsy', 'Mood 2019', 'zwart', 'met_rijrichting', 'afgeschreven', '5B', 15, 12, 0.7, [], 0, []],
   ['Geo2', 'onderstel', 'Joolz', 'Geo2', 'blauw', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.2, [], 0, []],
 ];
@@ -120,25 +120,6 @@ function seedImage(name) {
   return imageUrl(filename);
 }
 
-// Category → [label, info]. TODO: info texts from Figma
-const features = {
-  draagmand: [
-    ['Extra opbergruimte', 'Een ruime zitting en extra opbergruimte voor alles wat u onderweg nodig hebt.'],
-  ],
-  zitje: [
-    ['Uitneembare veiligheidsbeugel', 'Een stevige zitting met veiligheidsbeugel die uw kind goed ondersteunt.'],
-    ['Afneembare, wasbare bekleding', 'Bekleding die u eraf haalt en wast.'],
-  ],
-  wielen: [
-    ['Geschikt voor zandstrand', 'Grote, stevige wielen die ook over zand rijden.'],
-    ['Trap- en stoeprandvriendelijk', 'Wielen die makkelijk over trappen en stoepranden gaan.'],
-  ],
-  frame: [
-    ['Opvouwbaar', 'Een lichte buggy die snel opvouwt.'],
-    ['Past in de auto', 'Past opgeplooid in de koffer van de auto.'],
-  ],
-};
-
 const theme = {
   background1: '#F4EFD7',
   background2: '#95CBBD',
@@ -152,7 +133,7 @@ const theme = {
 const passwordHash = await bcrypt.hash(env.admin.password, 12);
 
 await db.transaction(async () => {
-  for (const table of ['rentals', 'orders', 'sessions', 'buggy_features', 'buggies', 'users', 'babytheken', 'features', 'feature_categories', 'settings']) {
+  for (const table of ['rentals', 'orders', 'sessions', 'buggies', 'users', 'babytheken', 'settings']) {
     await db.run(`DELETE FROM ${table}`);
   }
 
@@ -187,23 +168,14 @@ await db.transaction(async () => {
     volunteerIds.push(id);
   }
 
-  const featureIds = {};
-  for (const [category, list] of Object.entries(features)) {
-    const { id: categoryId } = await db.run('INSERT INTO feature_categories (name) VALUES (?)', category);
-    for (const [label, info] of list) {
-      ({ id: featureIds[label] } = await db.run('INSERT INTO features (category_id, label, info) VALUES (?, ?, ?)', categoryId, label, info));
-    }
-  }
-
   await db.run('UPDATE brands SET last_number = 0');
   const buggyIds = [];
   for (const [i, [name, type, brand, model, color, seatType, status, zone, maxWeightKg, maxRentalMonths,
-    pricePerDay, labels, isNew, compatible]] of buggies.entries()) {
+    pricePerDay, isNew, compatible]] of buggies.entries()) {
     const { id } = await createBuggy({
       intakeId: `INT-${String(i + 1).padStart(3, '0')}`,
       name, type, brand, model, color, seatType, status, zone, maxWeightKg, maxRentalMonths, pricePerDay, isNew,
-      description: `${brand} ${model}: ${labels.join(', ').toLowerCase()}.`,
-      features: labels.map((label) => featureIds[label]),
+      description: `${brand} ${model}.`,
       compatibleWith: compatible.map((j) => buggyIds[j]),
     });
     await setBuggyImages(id, [seedImage(`buggy-${i + 1}`)]);

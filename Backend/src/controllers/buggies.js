@@ -9,7 +9,6 @@ import { finishReturnedRental } from '../models/rentals.js';
 import { rentalStep } from '../services/notify.js';
 import { findBrandByName } from '../models/brands.js';
 import { findTypeByName } from '../models/types.js';
-import { isFeatureIdList } from '../models/features.js';
 import * as Buggies from '../models/buggies.js';
 import { readSettings } from '../models/settings.js';
 import { imageUrl, removeImageFile } from '../middleware/upload.js';
@@ -82,7 +81,6 @@ async function validateInput(body, id) {
     zone: (v) => !isNonEmptyString(v) && 'Locatie is verplicht',
     maxWeightKg: (v) => !isPositiveNumber(v) && 'Maximaal gewicht moet een positief getal zijn',
     maxRentalMonths: (v) => !(Number.isInteger(v) && v > 0) && 'Maximale uitleentijd moet een positief geheel getal zijn',
-    features: async (v) => !(await isFeatureIdList(v)) && 'Ongeldige kenmerken',
     isNew: (v) => typeof v !== 'boolean' && 'Kies of de buggy nieuw is',
   });
   return { ...body, brand: (await findBrandByName(body.brand)).name, type: (await findTypeByName(body.type)).name };
@@ -108,7 +106,6 @@ export async function list(req, res) {
     q: q?.trim(),
     zone: zone?.trim(),
     statuses,
-    features: toList(req.query.features).map(Number).filter(Number.isInteger),
     isNew: parseBool(req.query.isNew),
   }));
 }
@@ -124,9 +121,7 @@ export async function related(req, res) {
     .filter((other) => other.id !== buggy.id)
     .map((other) => ({
       other,
-      score:
-        other.features.filter((f) => buggy.features.includes(f)).length +
-        (other.brand === buggy.brand ? 2 : 0),
+      score: (other.brand === buggy.brand ? 2 : 0) + (other.type === buggy.type ? 1 : 0),
     }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score);

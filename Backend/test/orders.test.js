@@ -22,7 +22,7 @@ before(async () => {
   for (const [maxRentalMonths, pricePerDay] of [[24, 1], [3, 2.75]]) {
     const res = await createLendable(admin, {
       name: 'Order test', model: 'T1', type: 'plooibuggy', brand: 'Thule', status: 'beschikbaar', zone: '1A',
-      maxWeightKg: 22, maxRentalMonths, features: [], compatibleWith: [], pricePerDay, isNew: false,
+      maxWeightKg: 22, maxRentalMonths, compatibleWith: [], pricePerDay, isNew: false,
     });
     buggyIds.push(res.body.id);
   }
