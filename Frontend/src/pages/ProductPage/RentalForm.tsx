@@ -30,7 +30,7 @@ export function PeriodPanel({
 
   return (
     <form className={s.period} onSubmit={handleSubmit} noValidate>
-      <h2>Huurperiode</h2>
+      <h3>Huurperiode</h3>
 
       <div className={s.months}>
         <label htmlFor={monthsId}>Huurperiode:</label>
