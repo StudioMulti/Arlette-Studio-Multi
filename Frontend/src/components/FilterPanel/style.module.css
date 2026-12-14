@@ -64,13 +64,69 @@
   }
 }
 
+/* "Meer filters": merk and kleur, folded shut by default. */
 .more {
-  padding: 0 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
 
-  summary {
-    cursor: pointer;
-    font-weight: 600;
-    text-decoration: underline;
+/* Same chevron and fold as the SidebarFilter sections above, without their background; chevron in front, where
+   the <details> triangle used to be */
+.moreToggle {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.moreChevron {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  flex-shrink: 0;
+  transform: translate(0, -2px) rotate(45deg) scale(1);
+  transition: transform 0.5s;
+}
+
+.moreBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s;
+}
+
+.moreInner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 0;
+  overflow: hidden;
+
+  /* room above the first section, inside the folding part */
+  &::before {
+    content: "";
+    flex: 0 0 0;
+  }
+}
+
+.moreOpen {
+  .moreBody {
+    grid-template-rows: 1fr;
+  }
+
+  .moreChevron {
+    transform: translate(0, 2px) rotate(45deg) scale(-1);
   }
 }
 

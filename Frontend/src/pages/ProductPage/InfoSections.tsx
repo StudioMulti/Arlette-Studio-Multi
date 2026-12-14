@@ -1,4 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
+import { getPromises } from "@/api";
+import { CheckIcon } from "@/components/Icons";
+import { useApi } from "@/hooks/useApi";
 import s from "./style.module.css";
 
 /** Yellow fold-out block of the middle column ("Specificaties", "Omschrijving"), animated like the catalogue filters. */
@@ -24,25 +27,28 @@ export function Accordion({ title, children }: { title: string; children: ReactN
   );
 }
 
-/** Selling points under the fold-outs, each with a checkmark. Text as in the design. */
-const PROMISES = [
-  "Een kinderwagen op maat van uw gezin",
-  "Veilig nagekeken en hersteld na elke huurperiode / Professioneel gereinigd & technisch gecontroleerd in eigen werkplaats",
-  "Een kinderwagen op maat van uw gezin",
-];
-
+/**
+ * "Waarom kiezen voor de Buggytheek": selling points under the fold-outs, each with a checkmark.
+ * Texts come from the backend (admins edit them under Overzicht website); nothing shows until they load.
+ * An h2, like the fold-outs it sits beside: an h3 would read as part of "Omschrijving".
+ */
 export function Promises() {
+  const titleId = useId();
+  const { data } = useApi(getPromises, []);
+  if (!data?.texts.length) return null;
+
   return (
-    <ul className={s.promises}>
-      {PROMISES.map((text, i) => (
-        <li key={i}>
-          <svg className={s.check} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"
-               strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 13l6 6L21 5" />
-          </svg>
-          <span>{text}</span>
-        </li>
-      ))}
-    </ul>
+    <section className={s.promisesBlock} aria-labelledby={titleId}>
+      <h2 id={titleId} className={s.promisesTitle}>Waarom kiezen voor de Buggytheek</h2>
+      <ul className={s.promises}>
+        {data.texts.map((text, i) => (
+          <li key={i}>
+            {/* An uploaded icon gets the checkmark's exact box: scaled down or cropped, never bigger */}
+            {data.icon ? <img className={s.check} src={data.icon} alt="" /> : <CheckIcon className={s.check} />}
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

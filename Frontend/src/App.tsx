@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, type ComponentType } from 'react';
 import ErrorBoundary from "./components/ErrorBoundary";
 import ErrorPage from "./components/ErrorPage";
 import RequireRole from "@/components/RequireRole";
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { createBrowserRouter, Navigate, Outlet, Route, RouterProvider, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import Catalog from './pages/Catalog';
@@ -74,8 +74,8 @@ function NotFoundPage() {
   return <ErrorPage kind="notFound" />;
 }
 
-// we sure we want declarative instead of data mode?
-// Feel free to change it to whatever you want; I just made it like this bc copied from diff project of mine
+// The routes stay declarative (<Routes> below); the data router around them only exists so pages can use
+// useBlocker (unsaved-changes guard), which needs one.
 function AppRoutes() {
   const { pathname } = useLocation();
   // tab title per route; pages that set their own (passport) get null
@@ -138,14 +138,17 @@ function AppRoutes() {
   );
 }
 
+const router = createBrowserRouter([
+  // errorElement: a crash outside a page's own ErrorBoundary gets our page, not React Router's developer screen
+  { path: "*", element: <AppRoutes />, errorElement: <ErrorPage kind="crash" /> },
+]);
+
 export default function App() {
   return (
     <ThemeProvider pollMs={60000}>
       <AuthProvider>
         <CartProvider>
-          <BrowserRouter>
-            <AppRoutes />
-          </BrowserRouter>
+          <RouterProvider router={router} />
         </CartProvider>
       </AuthProvider>
     </ThemeProvider>

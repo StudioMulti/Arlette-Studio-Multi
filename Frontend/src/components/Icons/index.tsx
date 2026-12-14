@@ -18,6 +18,16 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
+/** Checkmark in front of each promise ("Waarom kiezen voor de Buggytheek"), unless an admin uploaded their own. */
+export function CheckIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"
+         strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M3 13l6 6L21 5" />
+    </svg>
+  );
+}
+
 /** Calendar, for date fields. */
 export function CalendarIcon(props: IconProps) {
   return (

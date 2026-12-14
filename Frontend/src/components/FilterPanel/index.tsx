@@ -15,7 +15,6 @@ import {
     type ListFilterKey,
 } from "@/lib/filters";
 import {colorLabels, colorSwatches, publicStatusLabels, statusLabels} from "@/lib/labels";
-// "Meer filters" is switched off for now (see below).
 import SidebarFilter from "@/components/SidebarFilter";
 import { compareNl } from "@/lib/list";
 import s from "./style.module.css";
@@ -49,9 +48,9 @@ const STATUSES: Record<Role, BuggyStatus[]> = {
 
 /**
  * Catalogue filters ("filters" in Figma), filled from live data. Can be
- * minimised on mobile. Merk, kleur, onderdeel, type, aantal kinderen and
- * leeftijd are applied in the browser (matchesListFilters): the backend has
- * no query params for them.
+ * minimised on mobile. Onderdeel, type, aantal kinderen, leeftijd first;
+ * merk and kleur under "Meer filters" (folded shut). These six are applied
+ * in the browser (matchesListFilters): the backend has no query params for them.
  */
 export default function FilterPanel({
                                         filters,
@@ -66,6 +65,9 @@ export default function FilterPanel({
     const bodyId = useId();
     const [open, setOpen] = useState(false);
     const {data: brands} = useApi(getBrands, []);
+    // Read once: after that the user opens and closes "Meer filters" themself.
+    const [moreOpen, setMoreOpen] = useState(() => !!(filters.brands?.length || filters.colors?.length));
+    const moreId = useId();
 
     const statuses = STATUSES[role];
     const labels = showRepairDetail ? statusLabels : publicStatusLabels;
@@ -169,31 +171,51 @@ export default function FilterPanel({
                     />
                 )}
 
-                {brandNames.length > 0 &&
-                    listSection(
-                        "Merk",
-                        "brands",
-                        brandNames.map((name) => ({id: name, label: name, test: (b) => b.brand === name})),
-                    )}
-
                 {listSection("Onderdeel", "parts", PART_OPTIONS)}
-                {listSection("Type", "types", TYPE_OPTIONS)}
+                {listSection("Type buggy", "types", TYPE_OPTIONS)}
                 {listSection("Aantal kinderen", "children", CHILDREN_OPTIONS)}
                 {listSection("Leeftijd en gewicht", "ages", AGE_OPTIONS)}
 
-                {(colors.length > 0 || showRepairDetail) &&
-                    listSection("Kleur", "colors", [
-                        ...colors.map((c) => ({
-                            id: c,
-                            label: colorLabels[c],
-                            swatch: colorSwatches[c],
-                            test: (b: Buggy) => b.color === c,
-                        })),
-                        // Admin only: find the buggies whose colour still has to be filled in.
-                        ...(showRepairDetail
-                            ? [{id: NO_COLOR, label: "Geen kleur", test: (b: Buggy) => !b.color}]
-                            : []),
-                    ])}
+                {/* Folded shut, unless a merk or kleur is already selected (e.g. from the URL). */}
+                {(brandNames.length > 0 || colors.length > 0 || showRepairDetail) && (
+                    <div className={`${s.more} ${moreOpen ? s.moreOpen : ""}`}>
+                        <button
+                            type="button"
+                            className={s.moreToggle}
+                            aria-expanded={moreOpen}
+                            aria-controls={moreId}
+                            onClick={() => setMoreOpen(!moreOpen)}
+                        >
+                            <span className={s.moreChevron} aria-hidden="true"/>
+                            <span>Meer filters</span>
+                        </button>
+                        {/* Stays in the DOM so it can animate like the sections above; inert while closed */}
+                        <div id={moreId} className={s.moreBody} inert={!moreOpen}>
+                        <div className={s.moreInner}>
+                            {brandNames.length > 0 &&
+                                listSection(
+                                    "Merk",
+                                    "brands",
+                                    brandNames.map((name) => ({id: name, label: name, test: (b) => b.brand === name})),
+                                )}
+
+                            {(colors.length > 0 || showRepairDetail) &&
+                                listSection("Kleur", "colors", [
+                                    ...colors.map((c) => ({
+                                        id: c,
+                                        label: colorLabels[c],
+                                        swatch: colorSwatches[c],
+                                        test: (b: Buggy) => b.color === c,
+                                    })),
+                                    // Admin only: find the buggies whose colour still has to be filled in.
+                                    ...(showRepairDetail
+                                        ? [{id: NO_COLOR, label: "Geen kleur", test: (b: Buggy) => !b.color}]
+                                        : []),
+                                ])}
+                        </div>
+                        </div>
+                    </div>
+                )}
 
                 {showRepairDetail && zones.length > 0 && (
                     <SidebarFilter

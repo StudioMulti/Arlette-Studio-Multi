@@ -139,6 +139,12 @@ export interface Settings {
   minimumPriceCheckedAt?: string | null; // admin only: "YYYY-MM-DD" the minimum price was last set or confirmed
 }
 
+/** GET /api/promises: "Waarom kiezen voor de Buggytheek" on the product page. */
+export interface Promises {
+  texts: string[];
+  icon: string | null;        // URL of the admin's own SVG (versioned); null = built-in checkmark
+}
+
 export interface Theme {             // "Website-Kleuren", all hex "#RRGGBB"
   background1: string;
   background2: string;

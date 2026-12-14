@@ -21,11 +21,12 @@ import { useApi } from "@/hooks/useApi";
 import { formatEuros } from "@/lib/format";
 import { useFormSubmit } from "@/hooks/useFormSubmit";
 import { useOnChange } from "@/hooks/useOnChange";
-import { DISCARD, useConfirm } from "@/hooks/useConfirm";
+import UnsavedChangesProvider from "@/components/UnsavedChangesProvider";
 import BrandManager from "./BrandManager";
 import TypeManager from "./TypeManager";
 import BabytheekManager from "./BabytheekManager";
 import MailTemplateManager from "./MailTemplateManager";
+import PromiseManager from "./PromiseManager";
 import s from "./style.module.css";
 
 const formatDay = (iso: string): string => new Date(`${iso.slice(0, 10)}T00:00:00`).toLocaleDateString("nl-BE");
@@ -50,6 +51,7 @@ const numberValue = (n: number | undefined): number | "" => (n === undefined || 
 const SECTIONS: { id: string; label: string }[] = [
   { id: "instellingen", label: "Instellingen" },
   { id: "kleuren", label: "Kleuren" },
+  { id: "beloftes", label: "Beloftes" },
   { id: "merken", label: "Merken" },
   { id: "types", label: "Types" },
   { id: "babytheken", label: "Babytheken" },
@@ -84,11 +86,10 @@ function useActiveSection(ids: string[]): string {
   return active;
 }
 
-/** "Overzicht website": instellingen, 7 kleuren, merken, types, babytheken, e-mails. Side menu jumps to each. */
+/** "Overzicht website": instellingen, 7 kleuren, beloftes, merken, types, babytheken, e-mails. Side menu jumps to each. */
 export default function AdminWebsite() {
   const active = useActiveSection(SECTION_IDS);
   const navigate = useNavigate();
-  const { confirm, dialog } = useConfirm();
   const { refresh: refreshTheme } = useTheme();
 
   const {
@@ -168,14 +169,13 @@ export default function AdminWebsite() {
     });
   };
 
-  const cancel = async (): Promise<void> => {
-    if (dirty && !(await confirm(DISCARD))) return;
+  // Unsaved edits anywhere on the page: the leave guard asks first
+  const cancel = (): void => {
     navigate("/admin");
   };
 
   return (
-    <div>
-      {dialog}
+    <UnsavedChangesProvider dirty={dirty}>
       <Container>
         <div className={s.layout}>
         {/* Title in line with the content column; "Terug" lives in the sticky menu (here only on small screens) */}
@@ -289,7 +289,7 @@ export default function AdminWebsite() {
               <SubmitButton busy={saving} disabled={!dirty}>
                 Opslaan
               </SubmitButton>
-              <button className="btn btnOutline" type="button" onClick={() => void cancel()}>
+              <button className="btn btnOutline" type="button" onClick={cancel}>
                 Annuleren
               </button>
             </div>
@@ -346,6 +346,7 @@ export default function AdminWebsite() {
 
         </div>
 
+        <div className={s.block} id="beloftes"><PromiseManager /></div>
         <div className={s.block} id="merken"><BrandManager /></div>
         <div className={s.block} id="types"><TypeManager /></div>
         <div className={s.block} id="babytheken"><BabytheekManager /></div>
@@ -353,7 +354,7 @@ export default function AdminWebsite() {
         </div>
         </div>
       </Container>
-    </div>
+    </UnsavedChangesProvider>
   );
 }
 

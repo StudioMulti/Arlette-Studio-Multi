@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dayState } from "./days";
+import { dayState, monthGrid } from "./days";
 
 const opts = { today: "2026-01-01", minDate: "2026-01-16", maxDate: "2026-06-30", value: "2026-01-16", rangeEnd: "2026-02-16" };
 
@@ -28,5 +28,21 @@ describe("calendar dayState", () => {
 
   it("disables days after maxDate", () => {
     expect(dayState("2026-07-01", opts).disabled).toBe(true);
+  });
+});
+
+describe("calendar monthGrid", () => {
+  const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+  it("holds only the weeks the month touches", () => {
+    // December 2026: Tue 1st to Thu 31st, five weeks
+    const dec = monthGrid(2026, 11);
+    expect(dec).toHaveLength(35);
+    expect(iso(dec[0])).toBe("2026-11-30");
+    expect(iso(dec.at(-1)!)).toBe("2027-01-03");
+    // February 2027 starts on a Monday and has 28 days: exactly four weeks
+    expect(monthGrid(2027, 1)).toHaveLength(28);
+    // August 2026: Sat 1st to Mon 31st, six weeks
+    expect(monthGrid(2026, 7)).toHaveLength(42);
   });
 });

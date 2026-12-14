@@ -443,3 +443,163 @@
 .brandList .codeError {
   margin: 0;
 }
+
+/* "Beloftes": one 4-line text area per promise, its remove link on the label row */
+.promiseForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.promiseList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.promiseField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  textarea {
+    width: 100%;
+    resize: vertical;
+    line-height: 1.4;
+  }
+}
+
+.promiseLabelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  label {
+    font-weight: 600;
+  }
+}
+
+.promiseError {
+  color: var(--txt-error);
+  font-size: 0.85rem;
+}
+
+/* text link, like the Wijzigen/Verwijderen links in the lists below */
+.promiseRemove {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+/* "Belofte toevoegen": an empty dashed slot at the end of the list, not a regular button */
+.promiseAdd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  padding: 0.85rem 1rem;
+  border: 2px dashed var(--input-border-accent);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--button-bg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+
+  svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--button-bg) 8%, transparent);
+  }
+
+  &:focus-visible {
+    border-style: solid;
+  }
+}
+
+/* Same order as the settings form above: Annuleren, then Opslaan */
+.promiseActions {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 0.75rem;
+
+  :global(.btn) {
+    width: auto;
+  }
+}
+
+/* "Icoon": preview in the product page's checkmark box (2.8em at its 0.95rem text) */
+.promiseIcon {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: 1.5rem;
+
+  .hint {
+    padding-bottom: 0;
+  }
+}
+
+.promiseIconLabel {
+  font-weight: 600;
+}
+
+.promiseIconRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+
+  :global(.btn) {
+    width: auto;
+  }
+}
+
+.promiseIconPreview {
+  display: grid;
+  place-items: center;
+  box-sizing: content-box;
+  width: 2.8em;
+  height: 2.8em;
+  padding: 0.4rem;
+  border: 2px dashed var(--divider);
+  border-radius: 5px;
+  font-size: 0.95rem;
+  color: var(--product-check);
+
+  svg,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    overflow: hidden;
+  }
+}

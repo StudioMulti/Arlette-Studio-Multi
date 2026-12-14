@@ -1,4 +1,10 @@
 # Apache hosting only: send page URLs such as /catalogus to the React app.
+
+# Private tool: no page, file or API answer goes into search results.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
