@@ -61,6 +61,9 @@ export const AGE_OPTIONS: FilterOption[] = [
   { id: "0-4j", label: "0-4 jaar (tot 22 kg)", test: (b) => b.maxWeightKg === 22 },
 ];
 
+/** URL flag: the filters come from the Build your buggy wizard (`?byb`). */
+export const BYB_PARAM = "byb";
+
 /** Array-valued filters FilterPanel toggles one value of. */
 export type ListFilterKey = "status" | "brands" | "colors" | "parts" | "types" | "children" | "ages";
 
@@ -85,17 +88,23 @@ const OPTIONS_BY_KEY: Record<"parts" | "types" | "children" | "ages", FilterOpti
 };
 
 /**
- * The filters the backend does not know (merk, kleur, onderdeel, ...).
- * Several values in one section: any may match; sections combine with AND.
+ * How many of the set filter sections the buggy fails (merk, kleur, onderdeel, ...:
+ * the ones the backend does not know). Several values in one section: any may match.
  */
-export function matchesListFilters(buggy: Buggy, filters: BuggyFilters): boolean {
-  if (filters.brands?.length && !filters.brands.includes(buggy.brand)) return false;
-  if (filters.colors?.length && !filters.colors.includes(buggy.color ?? NO_COLOR)) return false;
-  return (Object.keys(OPTIONS_BY_KEY) as (keyof typeof OPTIONS_BY_KEY)[]).every((key) => {
+export function failedListFilters(buggy: Buggy, filters: BuggyFilters): number {
+  let failed = 0;
+  if (filters.brands?.length && !filters.brands.includes(buggy.brand)) failed++;
+  if (filters.colors?.length && !filters.colors.includes(buggy.color ?? NO_COLOR)) failed++;
+  for (const key of Object.keys(OPTIONS_BY_KEY) as (keyof typeof OPTIONS_BY_KEY)[]) {
     const ids = filters[key];
-    if (!ids?.length) return true;
-    return OPTIONS_BY_KEY[key].some((o) => ids.includes(o.id) && o.test(buggy));
-  });
+    if (ids?.length && !OPTIONS_BY_KEY[key].some((o) => ids.includes(o.id) && o.test(buggy))) failed++;
+  }
+  return failed;
+}
+
+/** Passes every set filter section (sections combine with AND). */
+export function matchesListFilters(buggy: Buggy, filters: BuggyFilters): boolean {
+  return failedListFilters(buggy, filters) === 0;
 }
 
 /** URL -> filters. Unknown or invalid values are dropped silently. */
@@ -112,6 +121,8 @@ export function parseFilters(params: URLSearchParams): BuggyFilters {
 
   const zone = params.get("zone")?.trim();
   if (zone) filters.zone = zone;
+
+  if (params.has(BYB_PARAM)) filters.byb = true;
 
   for (const key of LOCAL_KEYS) {
     const { param, options } = LOCAL_LISTS[key];
@@ -155,5 +166,6 @@ export function encodeFilters(filters: BuggyFilters): URLSearchParams {
   for (const key of LOCAL_KEYS) {
     for (const value of filters[key] ?? []) params.append(LOCAL_LISTS[key].param, value);
   }
+  if (filters.byb) params.set(BYB_PARAM, "");
   return params;
 }

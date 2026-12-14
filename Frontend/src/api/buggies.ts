@@ -15,6 +15,7 @@ export interface BuggyFilters {
   types?: string[];            // TYPE_OPTIONS ids
   children?: string[];         // CHILDREN_OPTIONS ids ("Aantal kinderen")
   ages?: string[];             // AGE_OPTIONS ids ("Leeftijd van het kind")
+  byb?: boolean;               // set up with the Build your buggy wizard (catalogue shows "Bekijk ook")
 }
 
 export function getBuggies(filters: BuggyFilters = {}): Promise<Buggy[]> {

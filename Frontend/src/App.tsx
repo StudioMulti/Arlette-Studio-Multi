@@ -37,6 +37,7 @@ const VolunteerAdd = lazy(() => import("./pages/VolunteerAdd"));
 const VolunteerEdit = lazy(() => import("./pages/VolunteerEdit"));
 const StaffEdit = lazy(() => import("./pages/StaffEdit"));
 const Workshop = lazy(() => import("./pages/Workshop"));
+const BuildYourBuggy = lazy(() => import("./pages/BuildYourBuggy"));
 
 function HomeRedirect() {
   const { user, loading } = useAuth();
@@ -99,6 +100,7 @@ function AppRoutes() {
             {/* volunteers order; admins also browse the catalogue. A technieker has no prices, so no catalogue */}
             <Route element={<RequireRole role={["admin", "vrijwilliger"]} />}>
               <Route path="/catalogus" element={page(Catalog)} />
+              <Route path="/bouw-je-buggy" element={page(BuildYourBuggy)} />
               <Route path="/buggy/:id" element={page(ProductPage)} />
               <Route path="/winkelwagen" element={page(CartPage)} />
               <Route path="/winkelwagen/bevestiging" element={page(OrderResultPage)} />
