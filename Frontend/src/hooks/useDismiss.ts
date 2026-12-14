@@ -3,9 +3,13 @@ import { useEffect, useRef, type RefObject } from "react";
 // Open popups, innermost last: only that one reacts
 const stack: object[] = [];
 
-/** True when the pointer is outside el's box (a dialog's backdrop counts as outside). */
-function outside(el: Element, e: PointerEvent): boolean {
+/**
+ * True when the pointer is outside el. A modal <dialog>'s backdrop is part of the element, so for a dialog a
+ * pointer outside its box counts too. Not for other elements: a popover may hang outside its wrapper's box.
+ */
+export function outside(el: Element, e: Pick<PointerEvent, "target" | "clientX" | "clientY">): boolean {
   if (!el.contains(e.target as Node)) return true;
+  if (!(el instanceof HTMLDialogElement)) return false;
   const r = el.getBoundingClientRect();
   return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
 }
