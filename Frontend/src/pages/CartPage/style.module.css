@@ -14,9 +14,8 @@
 
 .layout {
   display: grid;
-  /* items column grows past 565px if needed, so a card's two fields stay side by side */
-  grid-template-columns: minmax(min-content, 565px) minmax(0, 317px);
-  justify-content: space-between;
+  /* 3/5 items, 2/5 overview; fr tracks never shrink below min-content, so a card's two fields stay side by side */
+  grid-template-columns: 3fr 2fr;
   gap: 2.5rem;
   align-items: start;
   width: 100%;
@@ -240,6 +239,7 @@
   padding: 0;
   list-style: none;
 
+  /* name on its own line, its price calculation below it against the right edge */
   li {
     display: flex;
     flex-direction: column;
@@ -252,7 +252,9 @@
   }
 
   .itemCalc {
+    align-self: flex-end;
     font-size: 0.8rem;
+    white-space: nowrap;
   }
 }
 
@@ -299,9 +301,9 @@
     margin-bottom: 1rem;
   }
 
+  /* fill the overview, in line with the item lines and total above */
   input {
     width: 100%;
-    max-width: 240px;
     height: 34px;
     border-color: var(--accent-greenblue);
   }
@@ -366,6 +368,11 @@
     margin-inline: -1.5rem;
     padding: 2rem 1.5rem 3rem;
     border-radius: 0;
+  }
+
+  /* the band spans the whole screen here: keep the fields a readable width */
+  .contact input {
+    max-width: 24rem;
   }
 }
 
