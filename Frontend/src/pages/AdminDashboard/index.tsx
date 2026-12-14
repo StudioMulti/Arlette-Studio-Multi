@@ -17,12 +17,12 @@ import s from "./style.module.css";
  * like the werkplaats tab). Uitgeleend is for admins only.
  */
 type TileId = "gereserveerd" | "uitgeleend" | "te_herstellen" | "in_reparatie" | "beschikbaar";
-const TILES: { id: TileId; label: string; statuses: BuggyStatus[]; to?: string; adminOnly?: boolean }[] = [
+const TILES: { id: TileId; label: string; statuses: BuggyStatus[]; to: string; adminOnly?: boolean }[] = [
   { id: "gereserveerd", label: "Reservaties", statuses: ["gereserveerd"], to: "/admin/werkplaats?tab=reservaties" },
-  { id: "uitgeleend", label: "Uitgeleend", statuses: ["uitgeleend"], adminOnly: true },
+  { id: "uitgeleend", label: "Uitgeleend", statuses: ["uitgeleend"], to: "/admin/werkplaats?tab=uitgeleend", adminOnly: true },
   { id: "te_herstellen", label: "Te herstellen", statuses: ["te_herstellen"], to: "/admin/werkplaats?tab=onderhoud" },
   { id: "in_reparatie", label: "Onderhoud", statuses: ["in_reparatie"], to: "/admin/werkplaats?tab=onderhoud" },
-  { id: "beschikbaar", label: "Beschikbaar", statuses: ["beschikbaar"] },
+  { id: "beschikbaar", label: "Beschikbaar", statuses: ["beschikbaar"], to: "/admin/werkplaats?tab=beschikbaar" },
 ];
 /** The repair list's select: both repair statuses read as Onderhoud, the difference stays visible. */
 const SELECT_LABELS: Partial<Record<BuggyStatus, string>> = {
@@ -232,15 +232,11 @@ function RepairList({
               </strong>
             </>
           );
-          // Reservaties and the two repair tiles open their werkplaats tab
-          return tile.to ? (
+          // Every tile opens its werkplaats tab
+          return (
             <Link key={tile.id} className={`${s.tile} ${s[tile.id]}`} to={tile.to}>
               {label}
             </Link>
-          ) : (
-            <div key={tile.id} className={`${s.tile} ${s[tile.id]}`}>
-              {label}
-            </div>
           );
         })}
       </div>
