@@ -54,7 +54,7 @@ export function PeriodPanel({
       </ErrorText>
 
       <div className={s.pickup}>
-        <label htmlFor={pickupId}>Ophaaldatum:</label>
+        <label htmlFor={pickupId}>Ophaaldatum</label>
         <button
           id={pickupId}
           type="button"
@@ -62,7 +62,20 @@ export function PeriodPanel({
           aria-expanded={calendarOpen}
           onClick={() => setCalendarOpen((open) => !open)}
         >
-          {startDate ? formatDateNl(startDate) : "Kies een datum"}
+          <span>{startDate ? formatDateNl(startDate) : "Kies een datum"}</span>
+          <svg
+            className={s.dateIcon}
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
         </button>
         {calendarOpen && (
           <div className={s.calendarPopup}>
