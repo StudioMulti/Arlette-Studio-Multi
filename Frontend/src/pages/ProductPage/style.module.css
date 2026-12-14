@@ -184,14 +184,15 @@
   gap: 0.4rem;
   margin: 0;
 
-  div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+  /* Label and value as running text: a long value starts beside its label and wraps below it */
+  dt,
+  dd {
+    display: inline;
   }
 
   dt {
     font-weight: 600;
+    margin-right: 0.4rem;
   }
 
   dd {
