@@ -154,6 +154,7 @@ export default function CartPage() {
                   label="Contactnaam"
                   name="contactName"
                   autoComplete="name"
+                  placeholder="Jan Peeters"
                   required
                   value={cart.contact.contactName}
                   error={errors.contactName}
@@ -164,6 +165,7 @@ export default function CartPage() {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  placeholder="naam@voorbeeld.be"
                   required
                   value={cart.contact.email}
                   error={errors.email}
