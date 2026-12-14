@@ -4,15 +4,18 @@ import path from 'node:path';
 import bcrypt from 'bcrypt';
 import { after } from 'node:test';
 
-// Isolated database per test run
+// Isolated database per test run; never the real database or SMTP server from .env
+// (dotenv leaves variables that are already set alone, empty ones included)
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arlette-test-'));
 Object.assign(process.env, {
   PORT: '0',
   NODE_ENV: 'test',
   BASE_URL: 'http://localhost',
   FRONTEND_URL: 'http://localhost:5173',
+  DB_ENGINE: 'sqlite',
   DB_PATH: path.join(dir, 'test.db'),
   UPLOAD_DIR: path.join(dir, 'uploads'),
+  SMTP_HOST: '',
 });
 
 const { default: app } = await import('../src/app.js');
