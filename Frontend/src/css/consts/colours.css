@@ -88,6 +88,13 @@
     --scrollbar-thumb: var(--accent-pink);
     --scrollbar-track: var(--bg-light);
 
+    /* ---------- Build your buggy (wizard + catalogue banner) ---------- */
+    --byb-hero-bg: var(--accent-yellow);
+    --byb-bg: var(--accent-greenblue);
+    --byb-txt: var(--txt-light);
+    --byb-choice-txt: var(--txt-dark);
+    --byb-check: var(--accent-pink);
+
     /* ---------- filters (FilterPanel, SidebarFilter) ---------- */
     --filter-panel-bg: var(--accent-yellow);
     --filter-reset-icon: var(--accent-pink);

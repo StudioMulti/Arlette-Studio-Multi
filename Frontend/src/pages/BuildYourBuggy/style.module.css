@@ -1,0 +1,185 @@
+.hero {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 1.5rem 2rem;
+  background: var(--byb-hero-bg);
+}
+
+.logo {
+  width: min(320px, 70vw);
+  height: auto;
+}
+
+.body {
+  background: var(--byb-bg);
+}
+
+/* step 2 has no logo band: the teal fills the window down to the footer */
+.body:only-of-type {
+  min-height: calc(100svh - 88px - 50px);
+}
+
+.layout {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  min-height: 520px;
+  padding-block: 4rem;
+}
+
+/* ---------- tiles ---------- */
+.choices {
+  flex: 1.4;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.types {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 1.5rem;
+}
+
+.ages {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1rem;
+  align-items: end;
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  color: var(--byb-choice-txt);
+  border-radius: 12px;
+  padding: 0.5rem;
+}
+
+.ages .choice {
+  color: var(--byb-txt);
+  font-size: 20px;
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.iconWrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.icon {
+  height: 96px;
+  width: auto;
+  max-width: 100%;
+  transition: scale 180ms cubic-bezier(.2, .8, .2, 1), opacity 180ms ease;
+}
+
+/* the group of three faces is taller */
+.ages .choice:last-child .icon {
+  height: 150px;
+}
+
+.choice:hover .icon {
+  scale: 1.06;
+}
+
+.checked .icon {
+  opacity: 0.45;
+}
+
+.check {
+  position: absolute;
+  top: -10px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  color: var(--byb-check);
+}
+
+.label {
+  font-size: inherit;
+}
+
+.detail {
+  font-size: 0.9em;
+}
+
+/* ---------- text + button ---------- */
+.text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: var(--byb-txt);
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.hint {
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.next {
+  width: auto;
+  min-width: 170px;
+  margin-top: 1rem;
+}
+
+.next:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  scale: 1;
+}
+
+.back {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  color: var(--byb-txt);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding-block: 2rem;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .ages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
