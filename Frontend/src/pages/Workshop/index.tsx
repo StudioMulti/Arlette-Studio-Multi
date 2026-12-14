@@ -277,6 +277,7 @@ export default function Workshop() {
                 {scrapProposal && (
                     <ScrapReasonModal
                         buggy={scrapProposal.buggy}
+                        isAdmin={isAdmin}
                         busy={busy}
                         onClose={() => setScrapProposal(null)}
                         onSubmit={async (reason) => {
@@ -301,8 +302,10 @@ interface ScrapProposal {
 const SCRAP_REASON_MAX = 500; // Backend SCRAP_REASON_MAX
 
 /** Asks why a buggy should be taken out of use; the admin sees the reason in "Buiten gebruik". */
-function ScrapReasonModal({buggy, busy, onClose, onSubmit}: {
+function ScrapReasonModal({buggy, isAdmin, busy, onClose, onSubmit}: {
     buggy: Buggy;
+    /** An admin decides themselves: no "proposal", it goes straight to Buiten gebruik. */
+    isAdmin: boolean;
     busy: boolean;
     onClose: () => void;
     /** Resolves to the error message, or null once the proposal is sent. */
@@ -335,7 +338,7 @@ function ScrapReasonModal({buggy, busy, onClose, onSubmit}: {
                 <ErrorText id="scrap-reason-error" className={s.modalError}>{error}</ErrorText>
                 <div className={s.actions}>
                     <button className="btnSmall" type="submit" disabled={busy || !reason.trim()}>
-                        Voorstellen
+                        {isAdmin ? "Buiten gebruik stellen" : "Voorstellen"}
                     </button>
                     <button className={`btnSmall ${s.off}`} type="button" onClick={onClose}>
                         Annuleren
