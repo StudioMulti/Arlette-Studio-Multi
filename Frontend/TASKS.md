@@ -397,7 +397,7 @@ Comments by Kiara on screenshots of the live site, 2026-12-13. The image node is
 - [x] 🔗 "Buggy met ontbrekende info": model must always be required, so this case can't happen. BuggyForm: make Model a required field.
 
 **Werkplaats**
-- [ ] Intake tab (image 26, 599:15531): unclear how buggies get here ("Intake is enkel na donatie?"). Explain it in the empty state / subtitle, or link to "Nieuwe buggy toevoegen".
+- [x] Intake tab (image 26, 599:15531): unclear how buggies get here ("Intake is enkel na donatie?"). Explain it in the empty state / subtitle, or link to "Nieuwe buggy toevoegen". Done in the empty state; **designer:** a permanent line above the tab content needs a mockup.
 - [x] Buggy link in a werkplaats row (image 27/28, 599:15539): opening the buggy and pressing "Terug" must return to the werkplaats (same tab), not elsewhere.
 - [ ] Search bar (image 29, 600:15541): rounded and pink like the other inputs; text colour must be the regular font black (`#2F3130`?).
 - [x] Uitgeleend tab (image 30, 600:15545): mark a rental "Te laat" when today is past its end date. Already built ("Te laat terug", from `endDate`); the screenshot's rentals weren't late yet.
