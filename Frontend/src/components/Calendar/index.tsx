@@ -55,13 +55,17 @@ export default function Calendar({ value, onChange, minDate, maxDate, rangeEnd, 
     <div className={s.calendar} role="group" aria-label={label}>
       <div className={s.head}>
         <button type="button" className={s.nav} onClick={() => shift(-1)} disabled={atFirstMonth} aria-label="Vorige maand">
-          ‹
+          <svg className={s.chevron} viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
         </button>
         <span className={s.month} aria-live="polite">
           {MONTHS[view.month]} {view.year}
         </span>
         <button type="button" className={s.nav} onClick={() => shift(1)} disabled={atLastMonth} aria-label="Volgende maand">
-          ›
+          <svg className={s.chevron} viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
         </button>
       </div>
 

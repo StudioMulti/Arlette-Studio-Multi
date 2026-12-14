@@ -18,19 +18,29 @@
 }
 
 .nav {
+  display: grid;
+  place-items: center;
   border: none;
   background: transparent;
   color: inherit;
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 1;
-  padding: 0 0.4rem;
+  padding: 0.2rem;
   cursor: pointer;
 
   &:disabled {
     opacity: 0.35;
     cursor: default;
   }
+}
+
+/* Soft chevron: round caps and joins instead of the sharp ‹ › glyphs */
+.chevron {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .grid {
