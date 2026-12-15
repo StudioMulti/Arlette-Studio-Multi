@@ -194,6 +194,31 @@ interface Order {
     price: number;            // euro, pricePerDay × days rounded to cents (confirmed by the client)
   })[];
 }
+
+/** GET /api/orders/:id (admin only: holds the family's email). */
+interface OrderDetail {
+  id: number;
+  contactName: string;          // "Geanonimiseerd" once erased
+  email: string;                // "" once erased
+  phone: string;                // "" once erased
+  babytheek: string | null;     // name; null = none
+  volunteer: { id: number; name: string } | null; // who placed it; null = account deleted
+  createdAt: string;            // ISO time
+  anonymisedAt: string | null;  // ISO time the contact details were erased
+  rentals: {
+    id: number;
+    buggy: { id: number; code: string; name: string };
+    startDate: string;          // YYYY-MM-DD
+    endDate: string | null;     // planned return; null for old rentals without months
+    months: number | null;
+    status: RentalStatus;
+    price: number | null;       // euro; null for old rentals without a price
+    returnedAt: string | null;  // YYYY-MM-DD
+  }[];
+}
+
+/** PATCH /api/orders/:id: at least one field, same rules as OrderRequest. */
+type OrderContactInput = { contactName?: string; email?: string; phone?: string };
 ```
 
 ### Endpoints
@@ -245,6 +270,10 @@ interface Order {
 | DELETE | `/api/buggies/:id/images/:index` | admin, technieker | – | `Buggy` |
 | POST | `/api/rentals` | vrijwilliger/admin (reserves the buggy) | `RentalRequest` | `201` `{ "id": number, ...RentalRequest }`. Legacy, the UI uses `/api/orders` |
 | POST | `/api/orders` | vrijwilliger/admin | `OrderRequest` | `201` `Order`; every buggy becomes `gereserveerd`. Item errors are keyed `fields["items.<i>.<field>"]` (e.g. `items.0.startDate`); `fields.items` when the list is empty |
+| GET | `/api/orders/:id` | admin | – | `OrderDetail`: everything we hold about one order and its family (GDPR art. 15). 404 for an unknown order |
+| GET | `/api/orders/:id/export` | admin | – | the same JSON as a download: `Content-Disposition: attachment; filename=gegevens-bestelling-<id>.json` (that header is not readable from another origin) |
+| PATCH | `/api/orders/:id` | admin | `OrderContactInput` | `OrderDetail`. Only the given fields change, trimmed, same rules as `POST /api/orders` (400 `fields.<name>`; 400 without any field). 409 once anonymised |
+| DELETE | `/api/orders/:id/personal-data` | admin | – | `204`, also when already anonymised. Erases for good (GDPR art. 17): `contactName` becomes "Geanonimiseerd", `email` and `phone` become `""`, `anonymisedAt` is set. Rentals, prices and buggy history stay until the 24-month purge. 409 while a rental of the order is gereserveerd, klaar, opgehaald or terug. An anonymised order sends no mails |
 | GET | `/api/rentals` | admin, technieker | – query `status` (comma separated `RentalStatus`; default: gereserveerd, klaar, opgehaald, terug) | `StaffRental[]` (soonest start first) |
 | PATCH | `/api/rentals/:id/status` | admin, technieker | `{ status }`: next step only (gereserveerd → klaar → opgehaald → terug); `geannuleerd` admin only, before pickup | `StaffRental`. 409 for any other step. opgehaald → buggy uitgeleend; terug → buggy te_inspecteren with repair + cleaning to do; geannuleerd → buggy beschikbaar |
 | POST | `/api/buggies/:id/inspection` | admin, technieker | `{ needsRepair, needsCleaning, proposeScrap?, scrapReason? }` | `Buggy`: nothing → beschikbaar (rental afgerond); else te_herstellen; proposeScrap → af_te_schrijven (scrapReason required, max 500). 409 unless intake or te_inspecteren |
@@ -531,7 +560,7 @@ Correction (December 2026): this used to say there were no third-party fonts, bu
 
 **High priority**
 - [x] **No privacy notice.** Done December 2026: public `/privacy` page (`pages/PrivacyPage`), linked from the footer on every page (login included) and from the cart form. Details the client still has to give live in `lib/organisation.ts` and show as "nog in te vullen" on the page until then. Original issue: `RentalForm` collects name, email and phone without saying who stores it, why, how long, or what rights people have (art. 13). There is no `/privacy` page. Volunteers fill the form in for families, so the families also need the information some other way (text the volunteer shows them, or a leaflet).
-- [ ] **Rental data can't be managed.** Retention is done: finished rentals are deleted 24 months after the return (`purgeOldRentals`, daily). Still: there is no endpoint to view, export, correct or delete them, so we can't answer an access or deletion request (art. 15–17) or apply a retention period (art. 5(1)(e)). Deleting a buggy also cascade-deletes its rentals, without anyone noticing.
+- [x] **Rental data can't be managed.** Done December 2026: an admin opens an order from the Werkplaats ("Bestelling #…" in every rental row; returned, finished and cancelled ones are in the admin-only tab Historiek) at `/admin/bestellingen/:id` and can view, download, correct or erase the family's contact details (`/api/orders/:id`, migrations SQLite 30 / MySQL 18). Erasing replaces name, email and phone, keeps the rentals, and waits until every rental is afgerond or geannuleerd. Not covered: mails already sent, server logs and backups. Finished rentals are still deleted 24 months after the return (`purgeOldRentals`, daily). Still true: deleting a buggy also cascade-deletes its rentals, without anyone noticing. Original issue: there was no endpoint to view, export, correct or delete them, so we couldn't answer an access or deletion request (art. 15–17).
 - [x] ~~**Volunteer photos are public.**~~ `/api/uploads` is now mounted after `loadUser`, behind `requireAuth` + `canSeeUpload` (`Backend/src/routes/index.js:23`).
 - [ ] **Weak volunteer login.** A 6-digit code is the only credential (1 million possibilities). The rate limit is 10 attempts per IP per 15 minutes. With `TRUST_PROXY` set on the server, that is the visitor's own IP instead of the proxy's, so users no longer get locked out together. An attacker with many IPs still isn't stopped: a code has no account to count by (art. 32).
 
