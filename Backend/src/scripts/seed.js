@@ -133,6 +133,7 @@ const theme = {
 
 const passwordHash = await bcrypt.hash(env.admin.password, 12);
 
+// TODO before real data: the root package.json `serve` script runs this seed, so every server start wipes the database
 await db.transaction(async () => {
   for (const table of ['rentals', 'orders', 'sessions', 'buggies', 'users', 'babytheken', 'settings']) {
     await db.run(`DELETE FROM ${table}`);
