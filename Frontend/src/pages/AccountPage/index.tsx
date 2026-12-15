@@ -118,7 +118,10 @@ function ProfileForm({ me, onSaved, onDirty }: { me: Me; onSaved: (me: Me) => vo
           />
         </div>
       </div>
-      <ErrorText className={s.error}>{fieldErrors.image ? null : generalError}</ErrorText>
+      {/* Only when no field shows its own error, see PasswordForm */}
+      <ErrorText className={s.error}>
+        {fieldErrors.image || fieldErrors.firstName || fieldErrors.lastName ? null : generalError}
+      </ErrorText>
       <Success>{done}</Success>
       <div className={s.actions}>
         <SubmitButton busy={saving}>Opslaan</SubmitButton>
@@ -180,7 +183,10 @@ function EmailForm({ me, onSaved, onDirty }: { me: Me; onSaved: (me: Me) => void
           }}
         />
       </div>
-      <ErrorText className={s.error}>{generalError}</ErrorText>
+      {/* Only when no field shows its own error, see PasswordForm */}
+      <ErrorText className={s.error}>
+        {fieldErrors.email || fieldErrors.currentPassword ? null : generalError}
+      </ErrorText>
       <Success>{done}</Success>
       <div className={s.actions}>
         <SubmitButton busy={saving}>Opslaan</SubmitButton>
