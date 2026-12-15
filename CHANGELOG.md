@@ -69,4 +69,4 @@ The lists below cover only the last changes before this release.
 ### Known limitations
 
 - The root `serve` script runs the seed, which **clears the database and fills it with demo data at every start**. It must be changed before real data is kept.
-- Open security and privacy issues are listed in the security sections of [Backend/TASKS.md](Backend/TASKS.md) and [Frontend/TASKS.md](Frontend/TASKS.md).
+- Known security and privacy issues are still open. They are listed in "13. Security improvements (open)" in [Backend/TASKS.md](Backend/TASKS.md) and "Open issues (GDPR / AVG)" in [Frontend/TASKS.md](Frontend/TASKS.md).
