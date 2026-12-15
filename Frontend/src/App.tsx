@@ -45,6 +45,7 @@ const AdminVolunteers = lazy(() => import("./pages/AdminVolunteers"));
 const VolunteerAdd = lazy(() => import("./pages/VolunteerAdd"));
 const VolunteerEdit = lazy(() => import("./pages/VolunteerEdit"));
 const StaffEdit = lazy(() => import("./pages/StaffEdit"));
+const AdminOrder = lazy(() => import("./pages/AdminOrder"));
 const Workshop = lazy(() => import("./pages/Workshop"));
 const BuildYourBuggy = lazy(() => import("./pages/BuildYourBuggy"));
 const AccountPage = lazy(() => import("./pages/AccountPage"));
@@ -142,6 +143,7 @@ function AppRoutes() {
             <Route element={<RequireRole role="admin" />}>
               <Route element={<AdminBg />}>
                 <Route path="/admin/website" element={page(AdminWebsite)} />
+                <Route path="/admin/bestellingen/:id" element={page(AdminOrder)} />
                 <Route path="/admin/vrijwilligers" element={page(AdminVolunteers)}>
                   {/* dialogs over the overview */}
                   <Route path="nieuw" element={page(VolunteerAdd)} />

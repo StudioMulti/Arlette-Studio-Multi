@@ -92,3 +92,29 @@ export function serializeStaffRental(row, role) {
     price: row.price == null ? null : toEuros(row.price),
   };
 }
+
+/** An order with its family and rentals (models/orders.js → findOrder), for an admin answering a GDPR request. */
+export function serializeOrder(row) {
+  return {
+    id: row.id,
+    contactName: row.contact_name,
+    email: row.email,
+    phone: row.phone,
+    babytheek: row.babytheek_name ?? null,
+    volunteer: row.volunteer_id == null
+      ? null
+      : { id: row.volunteer_id, name: [row.first_name, row.last_name].filter(Boolean).join(' ') },
+    createdAt: row.created_at,
+    anonymisedAt: row.anonymised_at ?? null,
+    rentals: row.rentals.map((r) => ({
+      id: r.id,
+      buggy: { id: r.buggy_id, code: r.buggy_code, name: r.buggy_name },
+      startDate: r.start_date,
+      endDate: rentalEnd(r),
+      months: r.months,
+      status: r.status,
+      price: r.price == null ? null : toEuros(r.price),
+      returnedAt: r.returned_at,
+    })),
+  };
+}

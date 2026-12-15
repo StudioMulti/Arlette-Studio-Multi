@@ -2,12 +2,14 @@ import db from '../config/db.js';
 import ApiError from '../utils/ApiError.js';
 import { validate, isIsoDate } from '../utils/validate.js';
 import { findBuggy, setBuggyStatus } from '../models/buggies.js';
+import * as Orders from '../models/orders.js';
 import { addMonths, startDateError } from '../utils/dates.js';
 import { allowedMonths, rentalPrice, sumPrices } from '../constants/rental.js';
 import { readSettings } from '../models/settings.js';
 import { visibleFor, isLendable } from './buggies.js';
 import { contactRules } from './rentals.js';
 import { toCents } from '../utils/money.js';
+import { serializeOrder } from '../utils/serialize.js';
 import { orderPlaced } from '../services/notify.js';
 
 // Checks every cart item; errors are keyed "items.<i>.<field>" so the UI can mark the row
@@ -100,4 +102,55 @@ export async function create(req, res) {
   // After the commit: a mail problem must not undo the order
   await orderPlaced(order.id).catch((err) => console.error('order mails failed:', err));
   res.status(201).json(order);
+}
+
+// GDPR requests of a family (art. 15-17): view, export, correct and erase the contact details of an order
+
+async function orderOr404(req) {
+  const id = Number(req.params.id);
+  const order = Number.isInteger(id) ? await Orders.findOrder(id) : undefined;
+  if (!order) throw ApiError.notFound('Bestelling niet gevonden');
+  return order;
+}
+
+export async function show(req, res) {
+  const order = await orderOr404(req);
+  res.set('Cache-Control', 'no-store').json(serializeOrder(order));
+}
+
+/** Same data as show, as a file. */
+export async function exportData(req, res) {
+  const order = await orderOr404(req);
+  res.set('Cache-Control', 'no-store')
+    .attachment(`gegevens-bestelling-${order.id}.json`)
+    .json(serializeOrder(order));
+}
+
+const ANONYMISED = 'De persoonsgegevens van deze bestelling zijn gewist en kunnen niet meer aangepast worden';
+
+/** Corrects one or more contact fields; same rules as a new order. */
+export async function update(req, res) {
+  const { id, anonymised_at: anonymisedAt } = await orderOr404(req);
+  if (anonymisedAt) throw new ApiError('CONFLICT', ANONYMISED);
+
+  const keys = Object.keys(contactRules).filter((key) => req.body?.[key] !== undefined);
+  if (!keys.length) throw ApiError.validation({}, 'Geen gegevens om aan te passen');
+  await validate(req.body, Object.fromEntries(keys.map((key) => [key, contactRules[key]])));
+  await Orders.updateContact(id, Object.fromEntries(keys.map((key) => [key, req.body[key].trim()])));
+
+  const order = await orderOr404(req);
+  // Erased by someone else in the meantime: nothing was changed
+  if (order.anonymised_at) throw new ApiError('CONFLICT', ANONYMISED);
+  res.json(serializeOrder(order));
+}
+
+/** Erases the contact details for good. Repeating it is harmless. */
+export async function erase(req, res) {
+  const id = Number(req.params.id);
+  const result = Number.isInteger(id) ? await Orders.anonymiseOrder(id) : 'missing';
+  if (result === 'missing') throw ApiError.notFound('Bestelling niet gevonden');
+  if (result === 'running') {
+    throw new ApiError('CONFLICT', 'De persoonsgegevens kunnen pas gewist worden als elke verhuur van deze bestelling afgerond of geannuleerd is');
+  }
+  res.status(204).end();
 }

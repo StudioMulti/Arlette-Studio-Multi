@@ -20,19 +20,19 @@ import {useAuth} from "@/context/AuthContext";
 import {useApi} from "@/hooks/useApi";
 import { useConfirm } from "@/hooks/useConfirm";
 import {errorMessage} from "@/lib/errors";
-import {deletedOn, SCRAPPED_RETENTION_DAYS, statusLabels} from "@/lib/labels";
+import {deletedOn, rentalStatusLabels, SCRAPPED_RETENTION_DAYS, statusLabels} from "@/lib/labels";
 import { formatPhone, todayIso } from "@/lib/format";
 import {matchesRental} from "./search";
 import {matchesBuggyText} from "@/lib/search";
 import s from "./style.module.css";
 
 type TabId = "intake" | "reservaties" | "ophalen" | "uitgeleend" | "inspectie" | "onderhoud" | "buitengebruik" | "afgeschreven"
-    | "beschikbaar" | "omloop";
+    | "beschikbaar" | "omloop" | "historiek";
 
 interface Tab {
     id: TabId;
     label: string;
-    rental?: RentalStatus;      // rental tabs: rentals in this status
+    rentals?: RentalStatus[];   // rental tabs: rentals in these statuses
     buggies?: BuggyStatus[];    // buggy tabs: buggies in these statuses
     adminOnly?: boolean;
 }
@@ -44,9 +44,9 @@ const IN_CIRCULATION: BuggyStatus[] = [
 // The order a buggy goes through: (intake when new), prep, pickup, with the family, inspection, maintenance, (scrap)
 const TABS: Tab[] = [
     {id: "intake", label: "Intake", buggies: ["intake"]},
-    {id: "reservaties", label: "Reservaties", rental: "gereserveerd"},
-    {id: "ophalen", label: "Klaar om op te halen", rental: "klaar"},
-    {id: "uitgeleend", label: "Uitgeleend", rental: "opgehaald"},
+    {id: "reservaties", label: "Reservaties", rentals: ["gereserveerd"]},
+    {id: "ophalen", label: "Klaar om op te halen", rentals: ["klaar"]},
+    {id: "uitgeleend", label: "Uitgeleend", rentals: ["opgehaald"]},
     {id: "inspectie", label: "Inspectie", buggies: ["te_inspecteren"]},
     {id: "onderhoud", label: "Onderhoud", buggies: ["te_herstellen", "in_reparatie"]},
     {id: "buitengebruik", label: "Buiten gebruik", buggies: ["af_te_schrijven"]},
@@ -54,6 +54,8 @@ const TABS: Tab[] = [
     // Overviews, no work: what can go out now, and every buggy still in use (not buiten gebruik or afgeschreven)
     {id: "beschikbaar", label: "Beschikbaar", buggies: ["beschikbaar"]},
     {id: "omloop", label: "In omloop", buggies: IN_CIRCULATION},
+    // Rentals no other tab lists by family: the way to their order when a family asks to see or erase its data
+    {id: "historiek", label: "Historiek", rentals: ["terug", "afgerond", "geannuleerd"], adminOnly: true},
 ];
 
 // Opened when the url names no tab: the daily work, not the intake in front of it
@@ -81,7 +83,11 @@ export default function Workshop() {
     const [params, setParams] = useSearchParams();
     const tab = tabs.find((t) => t.id === (params.get("tab") ?? DEFAULT_TAB)) ?? tabs.find((t) => t.id === DEFAULT_TAB)!;
 
-    const rentals = useApi(() => getStaffRentals(), []);
+    // A technieker only needs the running ones; an admin also gets Historiek
+    const rentals = useApi(
+        () => getStaffRentals(isAdmin ? (Object.keys(rentalStatusLabels) as RentalStatus[]) : []),
+        [isAdmin],
+    );
     const buggies = useApi(
         // only what the visible tabs show: a technieker gets no onderhoud or afgeschreven buggies
         () => getBuggies({all: true, status: tabs.flatMap((t) => t.buggies ?? [])}),
@@ -114,13 +120,14 @@ export default function Workshop() {
         }
     };
 
-    const rentalsIn = (status: RentalStatus) => (rentals.data ?? []).filter((r) => r.status === status);
+    const rentalsIn = (statuses: RentalStatus[]) => (rentals.data ?? []).filter((r) => statuses.includes(r.status));
+    const listed = rentalsIn(tab.rentals ?? []).filter((r) => matchesRental(r, search));
     const buggiesIn = (statuses: BuggyStatus[]) => (buggies.data ?? []).filter((b) => statuses.includes(b.status));
     const found = (statuses: BuggyStatus[]) => buggiesIn(statuses).filter((b) => matchesBuggyText(b, search));
     // Shown instead of the tab's own empty text when only the search hides its rows
-    const noHits = search.trim() && (tab.rental ? rentalsIn(tab.rental) : buggiesIn(tab.buggies ?? [])).length
+    const noHits = search.trim() && (tab.rentals ? rentalsIn(tab.rentals) : buggiesIn(tab.buggies ?? [])).length
         ? "Geen resultaten voor deze zoekopdracht." : undefined;
-    const count = (t: Tab) => (t.rental ? rentalsIn(t.rental).length : buggiesIn(t.buggies ?? []).length);
+    const count = (t: Tab) => (t.rentals ? rentalsIn(t.rentals).length : buggiesIn(t.buggies ?? []).length);
 
     const loading = rentals.loading || buggies.loading;
 
@@ -168,8 +175,8 @@ export default function Workshop() {
                 <div className={s.search}>
                     <input
                         type="search"
-                        aria-label={tab.rental ? "Reservaties opzoeken" : "Buggy’s opzoeken"}
-                        placeholder={tab.rental ? "Zoek op babytheek, gemeente, naam, buggy of code" : "Zoek op naam, merk, model of code"}
+                        aria-label={tab.rentals ? "Reservaties opzoeken" : "Buggy’s opzoeken"}
+                        placeholder={tab.rentals ? "Zoek op babytheek, gemeente, naam, buggy of code" : "Zoek op naam, merk, model of code"}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
@@ -186,10 +193,12 @@ export default function Workshop() {
                     {loading && <p className={s.message} role="status">Laden…</p>}
                     <ErrorText className={s.message}>{error}</ErrorText>
 
-                    {tab.rental && rentals.data && (
+                    {tab.rentals && rentals.data && (
                         <RentalTable
-                            rentals={rentalsIn(tab.rental).filter((r) => matchesRental(r, search))}
-                            empty={noHits}
+                            // Soonest start first is for work to do; in Historiek the latest matters most
+                            rentals={tab.id === "historiek" ? [...listed].reverse() : listed}
+                            empty={noHits ?? (tab.id === "historiek" ? "Nog geen teruggebrachte of geannuleerde buggy’s." : undefined)}
+                            showStatus={tab.id === "historiek"}
                             isAdmin={isAdmin} busy={busy} act={act}/>
                     )}
                     {tab.id === "intake" && buggies.data && (
@@ -380,9 +389,10 @@ const NEXT_STEP: Partial<Record<RentalStatus, { status: RentalStatus; label: str
     opgehaald: {status: "terug", label: "Terug binnen"},
 };
 
-function RentalTable({rentals, empty = "Niets te doen in deze stap.", isAdmin, busy, act}: {
+function RentalTable({rentals, empty = "Niets te doen in deze stap.", showStatus, isAdmin, busy, act}: {
     rentals: StaffRental[];
     empty?: string;
+    showStatus?: boolean;  // for a tab that mixes statuses
     isAdmin: boolean;
     busy: boolean;
     act: Act
@@ -424,10 +434,14 @@ function RentalTable({rentals, empty = "Niets te doen in deze stap.", isAdmin, b
                                         {[r.babytheek, r.municipality].filter(Boolean).join(" · ")}
                                     </div>
                                 )}
+                                {isAdmin && r.orderId !== null && (
+                                    <div><Link to={`/admin/bestellingen/${r.orderId}`}>Bestelling #{r.orderId}</Link></div>
+                                )}
                             </td>
                             <td>
                                 {formatDate(r.startDate)} – {formatDate(r.endDate)}
                                 {overdue && <div className={s.overdue}>Te laat terug</div>}
+                                {showStatus && <div className={s.muted}>{rentalStatusLabels[r.status]}</div>}
                             </td>
                             <td>
                                 <div className={s.actions}>

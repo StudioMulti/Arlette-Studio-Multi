@@ -194,6 +194,31 @@ interface Order {
     price: number;            // euro, pricePerDay × days rounded to cents (confirmed by the client)
   })[];
 }
+
+/** GET /api/orders/:id (admin only: holds the family's email). */
+interface OrderDetail {
+  id: number;
+  contactName: string;          // "Geanonimiseerd" once erased
+  email: string;                // "" once erased
+  phone: string;                // "" once erased
+  babytheek: string | null;     // name; null = none
+  volunteer: { id: number; name: string } | null; // who placed it; null = account deleted
+  createdAt: string;            // ISO time
+  anonymisedAt: string | null;  // ISO time the contact details were erased
+  rentals: {
+    id: number;
+    buggy: { id: number; code: string; name: string };
+    startDate: string;          // YYYY-MM-DD
+    endDate: string | null;     // planned return; null for old rentals without months
+    months: number | null;
+    status: RentalStatus;
+    price: number | null;       // euro; null for old rentals without a price
+    returnedAt: string | null;  // YYYY-MM-DD
+  }[];
+}
+
+/** PATCH /api/orders/:id: at least one field, same rules as OrderRequest. */
+type OrderContactInput = { contactName?: string; email?: string; phone?: string };
 ```
 
 ### Endpoints
@@ -244,6 +269,10 @@ interface Order {
 | POST | `/api/buggies/:id/images` | admin, technieker | multipart, field `image` (jpg/png/webp, ≤5MB) | `Buggy` (updated `images`) |
 | DELETE | `/api/buggies/:id/images/:index` | admin, technieker | – | `Buggy` |
 | POST | `/api/orders` | vrijwilliger/admin | `OrderRequest` | `201` `Order`; every buggy becomes `gereserveerd`. Item errors are keyed `fields["items.<i>.<field>"]` (e.g. `items.0.startDate`); `fields.items` when the list is empty |
+| GET | `/api/orders/:id` | admin | – | `OrderDetail`: everything we hold about one order and its family (GDPR art. 15). 404 for an unknown order |
+| GET | `/api/orders/:id/export` | admin | – | the same JSON as a download: `Content-Disposition: attachment; filename=gegevens-bestelling-<id>.json` (that header is not readable from another origin) |
+| PATCH | `/api/orders/:id` | admin | `OrderContactInput` | `OrderDetail`. Only the given fields change, trimmed, same rules as `POST /api/orders` (400 `fields.<name>`; 400 without any field). 409 once anonymised |
+| DELETE | `/api/orders/:id/personal-data` | admin | – | `204`, also when already anonymised. Erases for good (GDPR art. 17): `contactName` becomes "Geanonimiseerd", `email` and `phone` become `""`, `anonymisedAt` is set. Rentals, prices and buggy history stay until the 24-month purge. 409 while a rental of the order is gereserveerd, klaar, opgehaald or terug. An anonymised order sends no mails |
 | GET | `/api/rentals` | admin, technieker | – query `status` (comma separated `RentalStatus`; default: gereserveerd, klaar, opgehaald, terug) | `StaffRental[]` (soonest start first) |
 | PATCH | `/api/rentals/:id/status` | admin, technieker | `{ status }`: next step only (gereserveerd → klaar → opgehaald → terug); `geannuleerd` admin only, before pickup | `StaffRental`. 409 for any other step. opgehaald → buggy uitgeleend; terug → buggy te_inspecteren with repair + cleaning to do; geannuleerd → buggy beschikbaar |
 | POST | `/api/buggies/:id/inspection` | admin, technieker | `{ needsRepair, needsCleaning, proposeScrap?, scrapReason? }` | `Buggy`: nothing → beschikbaar (rental afgerond); else te_herstellen; proposeScrap → af_te_schrijven (scrapReason required, max 500). 409 unless intake or te_inspecteren |
