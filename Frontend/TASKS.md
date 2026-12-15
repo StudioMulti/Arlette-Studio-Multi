@@ -23,7 +23,7 @@ Backend counterpart: `../Backend/TASKS.md`. **Section "API contract" is identica
   { "error": { "code": "VALIDATION_ERROR", "message": "Human readable (Dutch ok)", "fields": { "email": "Ongeldig e-mailadres" } } }
   ```
   `fields` is only present for `VALIDATION_ERROR`.
-  Codes: `VALIDATION_ERROR` (400), `UNAUTHENTICATED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT` (409), `INTERNAL` (500).
+  Codes: `VALIDATION_ERROR` (400), `UNAUTHENTICATED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT` (409), `TOO_MANY_REQUESTS` (429, with `Retry-After`), `INTERNAL` (500).
 - List endpoints return a plain array (dataset is small; no pagination for now).
 
 ### Shared types

@@ -6,6 +6,7 @@ describe("errorMessage", () => {
   it("passes through the backend's user-facing contract message", () => {
     expect(errorMessage(new ApiError(400, "VALIDATION_ERROR", "Ongeldig"))).toBe("Ongeldig");
     expect(errorMessage(new ApiError(409, "CONFLICT", "Al gereserveerd"))).toBe("Al gereserveerd");
+    expect(errorMessage(new ApiError(429, "TOO_MANY_REQUESTS", "Te veel pogingen"))).toBe("Te veel pogingen");
     expect(errorMessage(new ApiError(404, "NOT_FOUND", "Buggy niet gevonden"))).toBe("Buggy niet gevonden");
   });
 

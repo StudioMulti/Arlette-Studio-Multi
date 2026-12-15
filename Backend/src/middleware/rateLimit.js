@@ -15,7 +15,7 @@ export function rateLimit({ max, windowMs }) {
 
     if (++entry.count > max) {
       res.set('Retry-After', Math.ceil((entry.resetAt - now) / 1000));
-      throw new ApiError('UNAUTHENTICATED', 'Te veel pogingen, probeer later opnieuw');
+      throw new ApiError('TOO_MANY_REQUESTS', 'Te veel pogingen, probeer later opnieuw');
     }
     next();
   };
