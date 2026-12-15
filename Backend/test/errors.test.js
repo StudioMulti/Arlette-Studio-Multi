@@ -62,3 +62,17 @@ test('odd request bodies are validation errors, not crashes', async () => {
   assert.equal(settings.status, 400);
   assert.ok(settings.body.error.fields.bufferDays);
 });
+
+test('rate limit answers 429 TOO_MANY_REQUESTS with Retry-After', async () => {
+  const { default: express } = await import('express');
+  const { rateLimit } = await import('../src/middleware/rateLimit.js');
+  const limited = express();
+  limited.get('/', rateLimit({ max: 2, windowMs: 60000 }), (req, res) => res.status(204).end());
+  limited.use(errorHandler);
+  assert.equal((await request(limited).get('/')).status, 204);
+  assert.equal((await request(limited).get('/')).status, 204);
+  const res = await request(limited).get('/');
+  assert.equal(res.status, 429);
+  assert.equal(res.body.error.code, 'TOO_MANY_REQUESTS');
+  assert.ok(Number(res.headers['retry-after']) > 0);
+});

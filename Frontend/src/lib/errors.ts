@@ -10,6 +10,7 @@ const USER_FACING: ReadonlySet<ApiErrorCode> = new Set([
   "FORBIDDEN",
   "NOT_FOUND",
   "CONFLICT",
+  "TOO_MANY_REQUESTS",
 ]);
 
 /**
