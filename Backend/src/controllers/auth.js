@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import bcrypt from 'bcrypt';
 import db from '../config/db.js';
 import env from '../utils/env.js';
@@ -17,6 +18,10 @@ const cookieOptions = {
 
 const badCredentials = () => new ApiError('UNAUTHENTICATED', 'Ongeldige inloggegevens');
 
+// Compared against when the email is unknown, so the response time does not tell whether an account exists.
+// Same cost as the real hashes (12).
+const DUMMY_HASH = await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 12);
+
 async function findUser(body) {
   // Admins and techniekers share the email login; the account decides the role
   if (STAFF_ROLES.includes(body?.role)) {
@@ -28,7 +33,8 @@ async function findUser(body) {
       "SELECT * FROM users WHERE role IN ('admin', 'technieker') AND email = ?",
       body.email.trim().toLowerCase(),
     );
-    if (!user || !(await bcrypt.compare(body.password, user.password_hash))) throw badCredentials();
+    const matches = await bcrypt.compare(body.password, user?.password_hash ?? DUMMY_HASH);
+    if (!user?.password_hash || !matches) throw badCredentials();
     return user;
   }
 
