@@ -513,10 +513,12 @@ Code review from December 2026. Some items need backend work; they are listed he
 **What the app stores about people**
 | Who | Data | Where |
 |---|---|---|
-| Families (rental) | name, email, phone, start date, end date, buggy | `rentals` + `orders` tables; the volunteer's browser keeps the cart (contact details included) in localStorage until the order is placed or they log out |
-| Volunteers | first and last name, municipality, photo, 6-digit login code | `users` table + uploads folder |
-| Admins | first and last name, login name, password hash | `users` table |
+| Families (rental) | name, email, phone, start date, end date, buggy, price | `rentals` + `orders` tables; the volunteer's browser keeps the cart (contact details included) in localStorage until the order is placed or they log out |
+| Volunteers | first and last name, municipality, babytheek, photo (optional), 6-digit login code (readable by admins) | `users` table + uploads folder |
+| Admins and techniekers | first and last name, email, password hash, photo (optional) | `users` table + uploads folder |
+| Admins and techniekers who forgot their password | hashed reset token + expiry (1 hour); the link itself is only in the email | `password_resets` table |
 | Everyone who logs in | session id + expiry | `sessions` table, `sid` cookie |
+| Everyone who logs in | view preferences, no personal data: catalogue filters, list or grid view (admin buggies page) | browser only: sessionStorage (filters), localStorage (view) |
 
 Good already: no analytics or tracking, and the only cookie is the httpOnly login cookie (`sameSite=lax`, `secure` in production). The cart in localStorage is also strictly necessary. No cookie banner is needed.
 
