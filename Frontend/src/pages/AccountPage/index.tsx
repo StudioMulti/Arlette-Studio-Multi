@@ -275,7 +275,11 @@ function PasswordForm({ me, onSaved, onDirty }: { me: Me; onSaved: (me: Me) => v
           }}
         />
       </div>
-      <ErrorText className={s.error}>{localError ? null : generalError}</ErrorText>
+      {/* A field already says what is wrong; the server's general "Ongeldige invoer" would only repeat it.
+          Errors without a shown field (429, offline) still appear here. */}
+      <ErrorText className={s.error}>
+        {localError || errors.currentPassword || errors.newPassword || errors.repeatPassword ? null : generalError}
+      </ErrorText>
       <Success>{done}</Success>
       <div className={s.actions}>
         <SubmitButton busy={saving}>Wachtwoord wijzigen</SubmitButton>
