@@ -53,6 +53,12 @@
     border-radius: 4px;
 }
 
+/* The part for staff, set apart from the part for families */
+.staff {
+    margin-top: 3rem;
+    border-top: 1px solid currentColor;
+}
+
 .updated {
     margin-top: 2.5rem !important;
     font-size: 0.875rem;

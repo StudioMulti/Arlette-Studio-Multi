@@ -251,3 +251,28 @@ export interface Order {
   totalPrice: number;         // euro, sum of the item prices (backend)
   items: OrderItem[];
 }
+
+/** GET /api/orders/:id (admin): everything we hold about an order and its family, for GDPR requests. */
+export interface OrderDetail {
+  id: number;
+  contactName: string;        // "Geanonimiseerd" once erased
+  email: string;              // "" once erased
+  phone: string;              // "" once erased
+  babytheek: string | null;   // name; null = none
+  volunteer: { id: number; name: string } | null; // who placed it; null = account deleted
+  createdAt: string;          // ISO time
+  anonymisedAt: string | null; // ISO time the contact details were erased
+  rentals: {
+    id: number;
+    buggy: { id: number; code: string; name: string };
+    startDate: string;        // YYYY-MM-DD
+    endDate: string | null;   // planned return; null for old rentals without months
+    months: number | null;
+    status: RentalStatus;
+    price: number | null;     // euro; null for old rentals without a price
+    returnedAt: string | null; // YYYY-MM-DD
+  }[];
+}
+
+/** PATCH /api/orders/:id: at least one field, same rules as OrderRequest. */
+export type OrderContactInput = { contactName?: string; email?: string; phone?: string };

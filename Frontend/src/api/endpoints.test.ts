@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { deleteStaffAccount, updateStaffAccount } from "./admins";
 import { changeMyEmail, changeMyPassword, removeMyPhoto, requestPasswordReset, resetPassword, updateMe, uploadMyPhoto } from "./auth";
 import { getMailTemplates, resetMailTemplate, updateMailTemplate } from "./mailTemplates";
+import { eraseOrderData, getOrder, getOrderExport, updateOrderContact } from "./orders";
 import {
   createBrand,
   createBuggyType,
@@ -55,6 +56,9 @@ describe.each([
   ["updateBuggyTypeChecklist", () => updateBuggyTypeChecklist(2, { subtitle: "Duo", parts: ["Frame", "Rem"] }), "PUT", "/api/buggy-types/2/checklist", { subtitle: "Duo", parts: ["Frame", "Rem"] }],
   ["getMailTemplates", () => getMailTemplates(), "GET", "/api/mail-templates", undefined],
   ["updateMailTemplate", () => updateMailTemplate("klaar_klant", { to: ["klant"], subject: "S", body: "B" }), "PUT", "/api/mail-templates/klaar_klant", { to: ["klant"], subject: "S", body: "B" }],
+  ["getOrder", () => getOrder(5), "GET", "/api/orders/5", undefined],
+  ["getOrderExport", () => getOrderExport(5), "GET", "/api/orders/5/export", undefined],
+  ["updateOrderContact", () => updateOrderContact(5, { phone: "+32470123456" }), "PATCH", "/api/orders/5", { phone: "+32470123456" }],
   ["resetMailTemplate", () => resetMailTemplate("klaar_klant"), "DELETE", "/api/mail-templates/klaar_klant", undefined],
 ] as const)("%s", (_name, call, method, path, body) => {
   it(`sends ${method} ${path}`, async () => {
@@ -66,6 +70,7 @@ describe.each([
 
 describe.each([
   ["deleteStaffAccount", () => deleteStaffAccount(3), "/api/admins/3"],
+  ["eraseOrderData", () => eraseOrderData(5), "/api/orders/5/personal-data"],
   ["deleteBuggyType", () => deleteBuggyType(2), "/api/buggy-types/2"],
 ] as const)("%s", (_name, call, path) => {
   it("sends DELETE and resolves undefined on 204", async () => {

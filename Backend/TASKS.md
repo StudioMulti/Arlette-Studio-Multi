@@ -194,21 +194,46 @@ interface Order {
     price: number;            // euro, pricePerDay × days rounded to cents (confirmed by the client)
   })[];
 }
+
+/** GET /api/orders/:id (admin only: holds the family's email). */
+interface OrderDetail {
+  id: number;
+  contactName: string;          // "Geanonimiseerd" once erased
+  email: string;                // "" once erased
+  phone: string;                // "" once erased
+  babytheek: string | null;     // name; null = none
+  volunteer: { id: number; name: string } | null; // who placed it; null = account deleted
+  createdAt: string;            // ISO time
+  anonymisedAt: string | null;  // ISO time the contact details were erased
+  rentals: {
+    id: number;
+    buggy: { id: number; code: string; name: string };
+    startDate: string;          // YYYY-MM-DD
+    endDate: string | null;     // planned return; null for old rentals without months
+    months: number | null;
+    status: RentalStatus;
+    price: number | null;       // euro; null for old rentals without a price
+    returnedAt: string | null;  // YYYY-MM-DD
+  }[];
+}
+
+/** PATCH /api/orders/:id: at least one field, same rules as OrderRequest. */
+type OrderContactInput = { contactName?: string; email?: string; phone?: string };
 ```
 
 ### Endpoints
 
 | Method | Path | Auth | Body | Response |
 |---|---|---|---|---|
-| POST | `/api/login` | – | `{ "role":"admin"\|"technieker", "email", "password" }` **or** `{ "role":"vrijwilliger", "code" }` | `Me` + sets cookie. 401 on bad creds; 429 `TOO_MANY_REQUESTS` when rate limited (10 tries / 15 min per IP) |
+| POST | `/api/login` | – | `{ "role":"admin"\|"technieker", "email", "password" }` **or** `{ "role":"vrijwilliger", "code" }` | `Me` + sets cookie. 401 on bad creds; 429 `TOO_MANY_REQUESTS` when rate limited (10 tries / 15 min per IP, and 20 / 15 min per `email` for staff logins) |
 | POST | `/api/logout` | any | – | `204` |
 | GET | `/api/me` | any | – | `Me`, or **401** if not logged in |
 | PUT | `/api/me` | any | `{ firstName, lastName }` (both required, trimmed) | `Me` |
 | POST | `/api/me/photo` | any | multipart, field `image` (jpg/png/webp, ≤5MB) | `Me` (replaces `photo`, the old file is removed) |
 | DELETE | `/api/me/photo` | any | – | `Me` with `photo: null` |
-| PUT | `/api/me/email` | admin, technieker | `{ email, currentPassword }` | `Me` (email trimmed + lowercased). Wrong password → **400** `fields.currentPassword` (not 401); 409 if `email` is taken. Rate limited with `/api/me/password` (10 tries / 15 min per IP, 429) |
+| PUT | `/api/me/email` | admin, technieker | `{ email, currentPassword }` | `Me` (email trimmed + lowercased). Wrong password → **400** `fields.currentPassword` (not 401); 409 if `email` is taken. Rate limited with `/api/me/password` (one shared limit: 10 tries / 15 min per IP, and 10 / 15 min per user; 429) |
 | PUT | `/api/me/password` | admin, technieker | `{ currentPassword, newPassword }` (same rules as `AdminInput.password`) | `Me`. Wrong password → **400** `fields.currentPassword`. Logs out your other sessions, keeps this one. Rate limited (see above) |
-| POST | `/api/password/forgot` | **public** | `{ email }` | **Always `204`** for a valid address, whether or not an account exists (400 `fields.email` if not an email). If an admin/technieker has that email (trimmed, lowercased) they get a mail "Wachtwoord opnieuw instellen" with `<FRONTEND_URL>/wachtwoord-herstellen?token=<64 hex>`, valid **1 hour**, single use; a new request replaces the previous link. Vrijwilligers (code login) have no reset. 429 after 5 requests / 15 min per IP |
+| POST | `/api/password/forgot` | **public** | `{ email }` | **Always `204`** for a valid address, whether or not an account exists (400 `fields.email` if not an email). If an admin/technieker has that email (trimmed, lowercased) they get a mail "Wachtwoord opnieuw instellen" with `<FRONTEND_URL>/wachtwoord-herstellen?token=<64 hex>`, valid **1 hour**, single use; a new request replaces the previous link. Vrijwilligers (code login) have no reset. 429 after 5 requests / 15 min per IP, or 3 / hour per `email` |
 | POST | `/api/password/reset` | **public** | `{ token, newPassword }` (`newPassword`: same rules as `AdminInput.password`) | `204`. Invalid, expired or used token → **400** `fields.token` "Deze link is ongeldig of verlopen. Vraag een nieuwe aan."; bad password → 400 `fields.newPassword`. On success the account is **logged out everywhere** (no cookie is set): send them to `/login`. Any other password change (`/api/me/password`, `PUT /api/admins/:id`) also voids outstanding links. 429 after 10 tries / 15 min per IP |
 | GET | `/api/theme` | **public** | – | `Theme` (login page also needs it) |
 | PUT | `/api/theme` | admin | `Theme` | `Theme` |
@@ -244,6 +269,10 @@ interface Order {
 | POST | `/api/buggies/:id/images` | admin, technieker | multipart, field `image` (jpg/png/webp, ≤5MB) | `Buggy` (updated `images`) |
 | DELETE | `/api/buggies/:id/images/:index` | admin, technieker | – | `Buggy` |
 | POST | `/api/orders` | vrijwilliger/admin | `OrderRequest` | `201` `Order`; every buggy becomes `gereserveerd`. Item errors are keyed `fields["items.<i>.<field>"]` (e.g. `items.0.startDate`); `fields.items` when the list is empty |
+| GET | `/api/orders/:id` | admin | – | `OrderDetail`: everything we hold about one order and its family (GDPR art. 15). 404 for an unknown order |
+| GET | `/api/orders/:id/export` | admin | – | the same JSON as a download: `Content-Disposition: attachment; filename=gegevens-bestelling-<id>.json` (that header is not readable from another origin) |
+| PATCH | `/api/orders/:id` | admin | `OrderContactInput` | `OrderDetail`. Only the given fields change, trimmed, same rules as `POST /api/orders` (400 `fields.<name>`; 400 without any field). 409 once anonymised |
+| DELETE | `/api/orders/:id/personal-data` | admin | – | `204`, also when already anonymised. Erases for good (GDPR art. 17): `contactName` becomes "Geanonimiseerd", `email` and `phone` become `""`, `anonymisedAt` is set. Rentals, prices and buggy history stay until the 24-month purge. 409 while a rental of the order is gereserveerd, klaar, opgehaald or terug. An anonymised order sends no mails |
 | GET | `/api/rentals` | admin, technieker | – query `status` (comma separated `RentalStatus`; default: gereserveerd, klaar, opgehaald, terug) | `StaffRental[]` (soonest start first) |
 | PATCH | `/api/rentals/:id/status` | admin, technieker | `{ status }`: next step only (gereserveerd → klaar → opgehaald → terug); `geannuleerd` admin only, before pickup | `StaffRental`. 409 for any other step. opgehaald → buggy uitgeleend; terug → buggy te_inspecteren with repair + cleaning to do; geannuleerd → buggy beschikbaar |
 | POST | `/api/buggies/:id/inspection` | admin, technieker | `{ needsRepair, needsCleaning, proposeScrap?, scrapReason? }` | `Buggy`: nothing → beschikbaar (rental afgerond); else te_herstellen; proposeScrap → af_te_schrijven (scrapReason required, max 500). 409 unless intake or te_inspecteren |
@@ -427,3 +456,22 @@ Backend halves of the 🔗 items in "5. Feedback web 12/12" in `Frontend/TASKS.m
 - [x] **Type afkorting optional**: `POST`/`PUT /api/buggy-types` accept an optional `prefix` (2 letters, unique), derived from the name when left out. Update the contract.
 - [x] **Remove kenmerken**: features are dropped from the site. The needs wizard is now Build your buggy (BYB, Figma section "byb"), just an extension of the catalogue filters (`GET /api/buggies` query params), so `POST /api/match` goes too. Remove `features` from `Buggy`/`BuggyInput`, the `/api/features` and `/api/feature-categories` endpoints and the tables (migration).
 - [x] ~~Optional: `overdue` flag on `StaffRental`~~ Not needed: the frontend already shows "Te laat terug" from `endDate`. Was: `overdue` flag on `StaffRental` (endDate < today, not returned), if the frontend shouldn't compute "Te laat" itself.
+
+### 13. Security improvements (open)
+Known and accepted for now (code review, December 2026). The frontend half is in "Open issues (GDPR / AVG)" in `Frontend/TASKS.md`.
+
+**High priority**
+- [ ] **Volunteer login has no limit across IPs** (`src/routes/auth.js`, `controllers/auth.js`). A 6-digit code is the only credential and `POST /api/login` only limits it per IP (10 / 15 min): a wrong code belongs to no account, so there is nothing else to count by. Someone with many IPs can keep guessing until a code fits, then place orders (reserving buggies, sending mails) in that volunteer's name. Fix: also count wrong codes in one bucket for all IPs together, set high enough that normal typos never reach it (over the limit, every volunteer has to wait), and/or use longer codes.
+
+**Medium priority**
+- [ ] **Rate limits count the full IPv6 address** (`src/middleware/rateLimit.js`, `byIp`). One connection usually gets a whole /64, so a visitor can take a new address for every request and never reach a per-IP limit. This also weakens the volunteer login above. Fix: use the /64 prefix as key for IPv6. Keep IPv4-mapped addresses (`::ffff:1.2.3.4`) on their IPv4 address, or all IPv4 visitors share one bucket.
+- [ ] **Reset links survive an email change** (`controllers/account.js` `updateMyEmail`, `controllers/admins.js` `update`). A link already mailed to the old address still works until it expires (1 hour), so whoever reads that mailbox can take over the account. Fix: call `deleteUserPasswordResets` when the email changes, as a password change already does, and add "email change" to the `/api/password/reset` row in the contract (both files).
+- [ ] **No security headers on the API and uploads** (`src/app.js`, `src/routes/index.js`). Only the promise icon sets `nosniff` and a CSP. Without them a browser may guess a file's type, open an answer as a page or use plain http. Fix: `helmet` with nosniff, HSTS, Referrer-Policy and a strict CSP (the API serves no pages). Watch out: helmet's default `Cross-Origin-Resource-Policy: same-origin` blocks the buggy photos, because the frontend runs on another host; set it to `same-site` or `cross-origin`.
+- [ ] **Personal data in the logs** (`utils/mail.js`). A failed mail logs the recipient's address. Without `SMTP_HOST` the whole mail goes to the console, also in production: a family's contact details, or a working reset link. Fix: log the order number or template instead of the address, and never print the mail text when `NODE_ENV=production`.
+- [ ] **Erasing an order does not reach logs, sent mails or backups** (`controllers/orders.js` `erase` only changes the database). A family's details stay there after an erasure request (art. 17). Fix: agree on how long the host keeps logs and backups and how long the mailboxes keep mails, and write down what an admin does by hand. After restoring a backup, erase those orders again.
+
+**Low priority**
+- [ ] **The check on account photos can be bypassed** (`src/middleware/upload.js`, `canSeeUpload`). It looks up the raw path, while `express.static` decodes it, so `/api/uploads/%73eed-admin.jpg` skips the "owner or admin only" check that `seed-admin.jpg` gets. Confirmed December 2026: a logged-in volunteer gets 200 instead of 403. The risk is small: you must be logged in and know the filename, which is a random UUID for real uploads. Fix: `decodeURIComponent` the name before the lookup (400 when it can't be decoded), and add a test with an encoded name.
+- [ ] **Uploads are checked only by the type the client claims** (`src/middleware/upload.js`, `file.mimetype`). Any logged-in user can store another kind of file as a photo (`POST /api/me/photo`). The risk is small: the name is random, the extension is always jpg/png/webp and only logged-in users can open it. But without `nosniff` nothing stops a browser from guessing the type. Fix: check the first bytes of the file (or re-encode the image, which also removes GPS data) and send `nosniff`.
+- [ ] **Using a reset token is not atomic** (`models/passwordResets.js` `findPasswordResetUser`, `controllers/passwordReset.js` `resetPassword`). The token is looked up first and deleted only after hashing and saving the password, so two requests at the same moment can both succeed with one "single use" link; the last password wins. Fix: after hashing, delete the token and save the password in one transaction, and go on only if the delete removed a row.
+- [ ] **Someone can lock a staff member out on purpose** (`src/routes/auth.js`, `byEmail`). The limits per email also count a stranger's attempts: 20 logins / 15 min or 3 reset requests / hour on a known address block its owner until the window ends. Known trade-off: without these limits, guessing one password from many IPs is not slowed down. If it ever happens: count only failed logins, or let a browser that logged in before skip the limit per email.

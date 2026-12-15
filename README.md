@@ -2,8 +2,9 @@
 
 A web app for lending out buggies (strollers).
 
-- **Volunteers** (`vrijwilliger`) log in with a 6-digit code. They browse the buggy catalogue and send rental requests.
-- **Admins** log in with a name and password. They manage buggies (photos, codes, buggy passport), brands, volunteer and admin accounts, general settings and the website colours. Buggy types and features can be managed through the API, but they don't have an admin screen yet.
+- **Volunteers** (`vrijwilliger`) log in with a 6-digit code. They browse the buggy catalogue and reserve buggies for families.
+- **Techniekers** (`technieker`) log in with an email address and password. They prepare, hand out, take back, inspect and repair buggies in the Werkplaats. They never see prices or a family's email address.
+- **Admins** log in with an email address and password. They do the same and manage buggies (photos, codes, buggy passport), brands, buggy types, babytheken, all accounts, orders and privacy requests, mail templates, general settings and the website colours.
 
 The screens are designed in the Figma file **"Prototype Arlette FINAL"** (page *design*). The UI text is in Dutch.
 
@@ -44,7 +45,7 @@ Leave `VITE_API_URL` empty for local development. See [Frontend/README.md](Front
 
 | Role | Login |
 |---|---|
-| Admin | name `Gwen`, password = your `ADMIN_PASSWORD` |
+| Admin | email `admin@example.com` (or your `ADMIN_EMAIL`), password = your `ADMIN_PASSWORD` |
 | Volunteer | code `075647` (also `381920`, `552013`) |
 
 After login, admins land on `/admin` and volunteers on `/catalogus`. Admins can also browse the catalogue.
@@ -56,6 +57,7 @@ After login, admins land on `/admin` and volunteers on `/catalogus`. Admins can 
 | Env variables, database and migrations, uploads, API conventions, tests | [Backend/README.md](Backend/README.md) |
 | Routes, code structure, API client, theming, deployment | [Frontend/README.md](Frontend/README.md) |
 | Full API contract (types and endpoints) | [Backend/TASKS.md](Backend/TASKS.md#api-contract-shared--keep-in-sync-with-frontendtasksmd) |
+| Release notes per version | [CHANGELOG.md](CHANGELOG.md) |
 | Example requests (VS Code REST Client / JetBrains HTTP client) | [Backend/requests.http](Backend/requests.http) |
 | Open tasks and issues (accounts, product fiche, GDPR/AVG) | [Backend/TASKS.md](Backend/TASKS.md), [Frontend/TASKS.md](Frontend/TASKS.md) |
 

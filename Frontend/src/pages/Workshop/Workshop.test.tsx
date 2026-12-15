@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import type { Buggy, BuggyStatus, StaffRental } from "@/api/types";
+import type { Buggy, BuggyStatus, RentalStatus, StaffRental } from "@/api/types";
 import Workshop from "./index";
 import { matchesRental } from "./search";
 
@@ -23,7 +23,7 @@ const data = {
     buggy({ id: 5, name: "Nieuwe Kite", status: "intake", needsRepair: true, needsCleaning: true }),
   ],
   rentals: [{
-    id: 9, status: "gereserveerd", contactName: "Gezin Peeters", phone: "0470 12 34 56", email: "a@b.be",
+    id: 9, orderId: 41, status: "gereserveerd", contactName: "Gezin Peeters", phone: "0470 12 34 56", email: "a@b.be",
     babytheek: "Babytheek Gent", municipality: "Gentbrugge",
     startDate: "2026-12-01", endDate: "2026-12-31",
     buggy: { id: 1, name: "Belino Prima", code: "PLBUG001", intakeId: "IN-77", zone: "1A" },
@@ -33,10 +33,13 @@ const data = {
 const auth = vi.hoisted(() => ({ role: "admin" }));
 vi.mock("@/context/AuthContext", () => ({ useAuth: () => ({ user: { role: auth.role } }) }));
 // The api returns data right away (no promise), so the useApi stub can hand it over during the render
-const asked = vi.hoisted(() => ({ statuses: [] as string[] }));
+const asked = vi.hoisted(() => ({ statuses: [] as string[], rentals: [] as string[] }));
 vi.mock("@/api", async (original) => ({
   ...(await original<typeof import("@/api")>()),
-  getStaffRentals: () => data.rentals,
+  getStaffRentals: (statuses: RentalStatus[] = []) => {
+    asked.rentals = statuses;
+    return data.rentals;
+  },
   getBuggies: ({ status }: { status: BuggyStatus[] }) => {
     asked.statuses = status;
     return data.buggies.filter((b) => status.includes(b.status));
@@ -68,6 +71,40 @@ describe("Workshop", () => {
       expect(render("onderhoud")).toContain(">Onderhoud");
       expect(asked.statuses).toContain("te_herstellen");
       expect(asked.statuses).not.toContain("afgeschreven");
+    } finally {
+      auth.role = "admin";
+    }
+  });
+
+  it("historiek lists returned, finished and cancelled rentals for an admin, latest first, with their status", () => {
+    const first = data.rentals[0];
+    data.rentals.push(
+      { ...first, id: 10, orderId: 42, status: "afgerond", contactName: "Gezin Oud" },
+      { ...first, id: 11, orderId: 43, status: "geannuleerd", contactName: "Gezin Nieuw" },
+      { ...first, id: 12, orderId: 44, status: "terug", contactName: "Gezin Terug" },
+    );
+    try {
+      const html = render("historiek");
+      expect(asked.rentals).toEqual(expect.arrayContaining(["gereserveerd", "klaar", "opgehaald", "terug", "afgerond", "geannuleerd"]));
+      for (const id of [42, 43, 44]) expect(html).toContain(`href="/admin/bestellingen/${id}"`);
+      for (const label of ["Afgerond", "Geannuleerd", "Terug, in inspectie"]) expect(html).toContain(label);
+      expect(html.indexOf("Gezin Nieuw")).toBeLessThan(html.indexOf("Gezin Oud"));
+      expect(html).not.toContain("Gezin Peeters");
+    } finally {
+      data.rentals.splice(1);
+    }
+  });
+
+  it("only an admin gets the order link and historiek", () => {
+    expect(render("reservaties")).toContain('href="/admin/bestellingen/41"');
+    auth.role = "technieker";
+    try {
+      for (const tab of ["reservaties", "historiek"]) {
+        const html = render(tab);
+        expect(html).not.toContain("/admin/bestellingen/");
+        expect(html).not.toContain("Historiek");
+      }
+      expect(asked.rentals).toEqual([]);
     } finally {
       auth.role = "admin";
     }

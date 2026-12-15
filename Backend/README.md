@@ -14,6 +14,15 @@ Express 5 (ES modules), SQLite via better-sqlite3 (WAL mode, foreign keys on) or
 | `pnpm seed` | Runs migrations and fills the DB with demo data: admin `Gwen` (`ADMIN_EMAIL`, default `admin@example.com`), technieker `Jens` (`technieker@example.com`, same password), in development also technieker `tech` / `tech`, 2 babytheken, 3 volunteers, 10 buggies, rentals in each werkplaats step, settings. Needs `ADMIN_PASSWORD`. |
 | `pnpm test` | Runs `test/*.test.js` |
 
+### Package manager
+
+Use **pnpm**. `package-lock.json` exists only because the host installs with `npm ci`. After changing a dependency, update both lockfiles and commit them together:
+
+```sh
+pnpm install
+npm install --package-lock-only
+```
+
 ## Environment variables
 
 Copy `.env.example` to `.env`. If a required variable is missing, the server stops at startup (`src/utils/env.js`).
