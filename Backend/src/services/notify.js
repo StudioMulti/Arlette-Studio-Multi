@@ -5,6 +5,7 @@
 //   terug          → klant, babytheek + Arlette
 //   released       → babytheek (inspection OK: the buggy is beschikbaar again; not when scrapped)
 //   geannuleerd    → klant, babytheek + Arlette
+// An order whose personal data was erased (orders.anonymised_at) sends no mail at all, to nobody.
 import db from '../config/db.js';
 import { getSetting } from '../models/settings.js';
 import { getTemplate, render } from '../models/mailTemplates.js';
@@ -28,7 +29,7 @@ const withEnd = (row) => row && { ...row, end_date: rentalEnd(row) };
 export async function loadRental(id) {
   return withEnd(await db.get(`
     SELECT r.*, b.name AS buggy_name, b.code AS buggy_code,
-      o.contact_name, o.email, o.phone, o.babytheek_id
+      o.contact_name, o.email, o.phone, o.babytheek_id, o.anonymised_at
     FROM rentals r
     JOIN buggies b ON b.id = r.buggy_id
     JOIN orders o ON o.id = r.order_id
@@ -81,6 +82,7 @@ export async function orderPlaced(orderId) {
   const order = await db.get(`
     SELECT o.*, u.first_name, u.last_name FROM orders o
     LEFT JOIN users u ON u.id = o.volunteer_id WHERE o.id = ?`, orderId);
+  if (order.anonymised_at) return;
   const rentals = (await db.all(`
     SELECT r.*, b.name AS buggy_name, b.code AS buggy_code FROM rentals r
     JOIN buggies b ON b.id = r.buggy_id WHERE r.order_id = ? ORDER BY r.id`, orderId)).map(withEnd);
@@ -102,6 +104,7 @@ export async function rentalStep(rentalId, step) {
   if (!STEPS.includes(step)) return;
   try {
     const rental = await loadRental(rentalId);
+    if (rental.anonymised_at) return;
     const { babytheek, arlette } = await recipients(rental.babytheek_id);
     await sendGroup(step, {
       ...shared(rental, babytheek),
