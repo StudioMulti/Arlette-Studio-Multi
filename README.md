@@ -56,6 +56,7 @@ After login, admins land on `/admin` and volunteers on `/catalogus`. Admins can 
 | Env variables, database and migrations, uploads, API conventions, tests | [Backend/README.md](Backend/README.md) |
 | Routes, code structure, API client, theming, deployment | [Frontend/README.md](Frontend/README.md) |
 | Full API contract (types and endpoints) | [Backend/TASKS.md](Backend/TASKS.md#api-contract-shared--keep-in-sync-with-frontendtasksmd) |
+| Release notes per version | [CHANGELOG.md](CHANGELOG.md) |
 | Example requests (VS Code REST Client / JetBrains HTTP client) | [Backend/requests.http](Backend/requests.http) |
 | Open tasks and issues (accounts, product fiche, GDPR/AVG) | [Backend/TASKS.md](Backend/TASKS.md), [Frontend/TASKS.md](Frontend/TASKS.md) |
 

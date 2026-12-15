@@ -1,0 +1,72 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.0.0] - Unreleased
+
+First release.
+
+### What the app does
+
+**Volunteers** (`vrijwilliger`, log in with a 6-digit code)
+
+- Browse the available buggies with filters, or let "Bouw je buggy" pick the filters from the type of buggy and the child's age.
+- See the details, price per day and matching parts ("past met") of a buggy.
+- Reserve one or more buggies for a family in one order. The backend calculates the price.
+
+**Techniekers** (`technieker`, log in with email and password)
+
+- Work through the Werkplaats: check new buggies, prepare reservations, hand buggies over, take them back, inspect them, and tick off repair and cleaning.
+- Propose to scrap a buggy. Only an admin can confirm it.
+- Add and edit buggies and their photos, and print the buggy passport (the checklist per buggy type).
+- Never see prices or a family's email address.
+
+**Admins** (`admin`, log in with email and password)
+
+- Do everything in the Werkplaats, plus cancel a rental before pickup and scrap a buggy. Scrapping can be undone for 14 days, then the buggy is deleted.
+- Browse the catalogue and place orders.
+- Manage buggies, brands, buggy types with their passport checklists, babytheken, and the accounts of volunteers, techniekers and admins.
+- Manage the rental settings (buffer, longest period, minimum price), the website colours, the selling points on the product page, and the text and recipients of the emails.
+
+The app emails the family, Arlette and the babytheek about an order. [Backend/README.md](Backend/README.md#mails) lists who gets which email.
+
+The lists below cover only the last changes before this release.
+
+### Added
+
+- "Mijn account" page (`/account`), opened from the name in the header. Everyone can change their own name and photo. Admins and techniekers can also change their email and password, after entering their current password. A new password logs the account out on other devices.
+- "Wachtwoord vergeten" for admins and techniekers: an emailed link to set a new password. It works once, expires after one hour, and logs the account out everywhere.
+- Order page for admins (`/admin/bestellingen/:id`), to answer privacy requests from families: view, download, correct or erase their name, email and phone number. Erasing is only possible once every rental in the order is finished or cancelled. Rentals and prices are kept.
+- Werkplaats: admins get a link from each rental to its order, and a "Historiek" tab with returned, finished and cancelled rentals.
+- Demo data: a product photo for each buggy, and portraits for the admin and the volunteers.
+
+### Changed
+
+- The privacy page now has a part for families and a separate part for people who log in. It also describes password resets, erasing data and who sees what.
+- An order whose personal data was erased no longer sends emails.
+
+### Fixed
+
+- Too many attempts now answers `429 TOO_MANY_REQUESTS` instead of `401`, which clients read as "logged out".
+- The forms on "Mijn account" no longer show a general error next to the error under the field.
+
+### Security
+
+- Rate limits can count each visitor behind a reverse proxy. This needs `TRUST_PROXY` on the server; without it, all visitors share the proxy's limit.
+- Staff logins, password changes and password reset emails are also limited per account or email address, so spreading attempts over many IP addresses does not get around the limit.
+- The login and "Wachtwoord vergeten" no longer reveal, through their answer or response time, whether a staff email address has an account.
+- Only a hash of the password reset token is stored.
+- Updated `cross-spawn` and `minimatch`, used by the frontend's development tools, to patched versions.
+
+### Deployment
+
+- **Deploy the backend before the frontend.** The new pages need the new endpoints. A push to `main` that changes `Frontend/` deploys the frontend automatically (`.github/workflows/deploy.yml`).
+- The backend runs its new database migrations when it starts.
+- Set `SMTP_HOST` in production, otherwise password reset emails are only printed to the console. The links in them use the first address in `FRONTEND_URL`.
+
+### Known limitations
+
+- The root `serve` script runs the seed, which **clears the database and fills it with demo data at every start**. It must be changed before real data is kept.
+- Open security and privacy issues are listed in the security sections of [Backend/TASKS.md](Backend/TASKS.md) and [Frontend/TASKS.md](Frontend/TASKS.md).
