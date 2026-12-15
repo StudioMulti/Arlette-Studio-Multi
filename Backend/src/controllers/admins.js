@@ -5,6 +5,7 @@ import { validate, isNonEmptyString, isEmail } from '../utils/validate.js';
 import { serializeUser } from '../utils/serialize.js';
 import { STAFF_ROLES } from '../constants/roles.js';
 import { deleteUserSessions } from '../models/sessions.js';
+import { deleteUserPasswordResets } from '../models/passwordResets.js';
 import { readSid } from '../middleware/auth.js';
 import { removeImageFile } from '../middleware/upload.js';
 import { checkPassword } from '../utils/password.js';
@@ -78,6 +79,7 @@ export async function update(req, res) {
     role, firstName.trim(), lastName.trim(), email, passwordHash, current.id,
   );
   if (password || role !== current.role) await deleteUserSessions(current.id, readSid(req) ?? '');
+  if (password) await deleteUserPasswordResets(current.id);
 
   res.json(serializeStaff(await db.get('SELECT * FROM users WHERE id = ?', current.id)));
 }

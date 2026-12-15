@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { deleteStaffAccount, updateStaffAccount } from "./admins";
-import { changeMyEmail, changeMyPassword, removeMyPhoto, updateMe, uploadMyPhoto } from "./auth";
+import { changeMyEmail, changeMyPassword, removeMyPhoto, requestPasswordReset, resetPassword, updateMe, uploadMyPhoto } from "./auth";
 import { getMailTemplates, resetMailTemplate, updateMailTemplate } from "./mailTemplates";
 import {
   createBrand,
@@ -72,6 +72,17 @@ describe.each([
     const mock = stubFetch(204);
     await expect(call()).resolves.toBeUndefined();
     expect(sent(mock)).toEqual({ path, method: "DELETE", body: undefined });
+  });
+});
+
+describe.each([
+  ["requestPasswordReset", () => requestPasswordReset("gwen@example.com"), "/api/password/forgot", { email: "gwen@example.com" }],
+  ["resetPassword", () => resetPassword("ab".repeat(32), "nieuw12345"), "/api/password/reset", { token: "ab".repeat(32), newPassword: "nieuw12345" }],
+] as const)("%s", (_name, call, path, body) => {
+  it("sends POST and resolves undefined on 204", async () => {
+    const mock = stubFetch(204);
+    await expect(call()).resolves.toBeUndefined();
+    expect(sent(mock)).toEqual({ path, method: "POST", body });
   });
 });
 

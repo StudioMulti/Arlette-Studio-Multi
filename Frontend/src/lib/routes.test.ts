@@ -10,6 +10,8 @@ describe("pageTitle", () => {
     expect(pageTitle("/admin/vrijwilligers/medewerker/3")).toBe("Accounts – Arlette");
     expect(pageTitle("/catalogus/")).toBe("Catalogus – Arlette");
     expect(pageTitle("/account")).toBe("Mijn account – Arlette");
+    expect(pageTitle("/wachtwoord-vergeten")).toBe("Wachtwoord vergeten – Arlette");
+    expect(pageTitle("/wachtwoord-herstellen")).toBe("Nieuw wachtwoord instellen – Arlette");
   });
 
   it("falls back to the site title and leaves the passport alone", () => {

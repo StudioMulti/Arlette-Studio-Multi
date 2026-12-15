@@ -5,6 +5,7 @@ import { purgeOldRentals } from "./models/rentals.js";
 import { purgeScrappedBuggies, raiseToMinimumPrice } from "./models/buggies.js";
 import { getSetting } from "./models/settings.js";
 import { purgeExpiredSessions } from "./models/sessions.js";
+import { purgeExpiredPasswordResets } from "./models/passwordResets.js";
 
 app.listen(env.server.port, () => {
   console.log(`Backend running on port ${env.server.port}`)
@@ -17,3 +18,4 @@ raiseToMinimumPrice((await getSetting("minimumPrice")) ?? 0)
 runDaily("purged old rentals", purgeOldRentals);
 runDaily("deleted scrapped buggies", purgeScrappedBuggies);
 runDaily("deleted expired sessions", purgeExpiredSessions);
+runDaily("deleted expired password reset links", purgeExpiredPasswordResets);

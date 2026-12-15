@@ -50,6 +50,18 @@ Content-Type: application/json
 
 { "currentPassword": "changeme", "newPassword": "changeme" }
 
+### Forgot password (public, staff only; always 204, the link is mailed or printed to the console without SMTP)
+POST {{api}}/password/forgot
+Content-Type: application/json
+
+{ "email": "admin@example.com" }
+
+### Reset password with the token from that link (public; logs the account out everywhere)
+POST {{api}}/password/reset
+Content-Type: application/json
+
+{ "token": "paste-the-64-hex-token-from-the-mail", "newPassword": "changeme" }
+
 ### Logout
 POST {{api}}/logout
 

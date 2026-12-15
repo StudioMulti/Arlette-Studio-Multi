@@ -23,7 +23,7 @@ Copy `.env.example` to `.env`. If a required variable is missing, the server sto
 | `PORT` | yes | | `3000` locally |
 | `NODE_ENV` | yes | | `development` / `production` |
 | `BASE_URL` | yes | | Public URL of this backend |
-| `FRONTEND_URL` | yes | | Allowed CORS origin(s). Comma-separated for more than one. |
+| `FRONTEND_URL` | yes | | Allowed CORS origin(s). Comma-separated for more than one. The first one is also the base of the "wachtwoord vergeten" links (`/wachtwoord-herstellen?token=...`) in reset mails. |
 | `DB_ENGINE` | no | `sqlite` | `sqlite` or `mysql` |
 | `DB_PATH` | no | `data/data.db` | SQLite only. Its folder is created if missing. |
 | `DB_HOST` / `DB_PORT` | no | `localhost` / `3306` | MySQL only |
@@ -32,7 +32,7 @@ Copy `.env.example` to `.env`. If a required variable is missing, the server sto
 | `UPLOAD_DIR` | no | `data/uploads` | Where uploaded images are stored |
 | `ADMIN_EMAIL` | seed only | `admin@example.com` | Login email for the seeded admin |
 | `ADMIN_PASSWORD` | seed only | | Password for the seeded admin |
-| `SMTP_HOST` | no | | SMTP server, e.g. `smtp-auth.mailprotect.be`. Empty: mails are printed to the console |
+| `SMTP_HOST` | no | | SMTP server, e.g. `smtp-auth.mailprotect.be`. Empty: mails are printed to the console. **Set it in production**: password reset links for staff only reach them by mail |
 | `SMTP_PORT` | no | `587` | |
 | `SMTP_SECURE` | no | `false` | `true` for port 465 |
 | `SMTP_USER`, `SMTP_PASSWORD` | no | | SMTP login |

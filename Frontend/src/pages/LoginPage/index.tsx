@@ -1,11 +1,11 @@
 import { useId, useState, type SyntheticEvent } from "react";
-import { Navigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { errorMessage } from "@/lib/errors";
 import { useAuth } from "@/context/AuthContext";
 import FormField from "@/components/FormField";
 import SegmentedControl from "@/components/SegmentedControl";
-import Footer from "@/components/Footer";
 import ErrorText from "@/components/ErrorText";
+import LoginShell from "./LoginShell";
 import s from "./style.module.css";
 
 export default function LoginPage() {
@@ -36,10 +36,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className={s.loginMain}>
-      {/* Not inside AppShell, so this page brings its own <main> */}
-      <main className={s.content}>
-      <img className={s.logo} src="/assets/logo_small.svg" alt="Arlette" />
+    <LoginShell>
       <form className={s.card} onSubmit={handleSubmit}>
         <SegmentedControl
           aria-label="Inloggen als"
@@ -59,6 +56,10 @@ export default function LoginPage() {
               {/* dev: plain text so the "tech" dev login passes the browser check */}
               <FormField label="E-mailadres" name="email" type={import.meta.env.DEV ? "text" : "email"} autoComplete="username" {...errorProps} value={email} onChange={(e) => setEmail(e.target.value)} />
               <FormField label="Wachtwoord" name="password" type="password" autoComplete="current-password" {...errorProps} value={password} onChange={(e) => setPassword(e.target.value)} />
+              {/* the typed email travels in router state, never in the URL */}
+              <Link className={s.forgotLink} to="/wachtwoord-vergeten" state={{ email }}>
+                Wachtwoord vergeten?
+              </Link>
             </>
           ) : (
             <FormField
@@ -77,9 +78,6 @@ export default function LoginPage() {
         <button className={`btn ${s.loginBtn}`} type="submit">Inloggen</button>
         <ErrorText className={s.error} id={errorId}>{error}</ErrorText>
       </form>
-      <img className={s.illustration} src="/assets/loginBuggy.svg" alt="" />
-      </main>
-      <Footer className={s.footer} />
-    </div>
+    </LoginShell>
   );
 }
