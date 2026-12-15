@@ -18,6 +18,38 @@ Content-Type: application/json
 ### Current user
 GET {{api}}/me
 
+### Update own name (any role)
+PUT {{api}}/me
+Content-Type: application/json
+
+{ "firstName": "Gwen", "lastName": "Admin" }
+
+### Upload own photo (any role)
+POST {{api}}/me/photo
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="image"; filename="photo.jpg"
+Content-Type: image/jpeg
+
+< ./photo.jpg
+--boundary--
+
+### Delete own photo (any role)
+DELETE {{api}}/me/photo
+
+### Change own email (admin, technieker)
+PUT {{api}}/me/email
+Content-Type: application/json
+
+{ "email": "admin@example.com", "currentPassword": "changeme" }
+
+### Change own password (admin, technieker; logs out your other sessions)
+PUT {{api}}/me/password
+Content-Type: application/json
+
+{ "currentPassword": "changeme", "newPassword": "changeme" }
+
 ### Logout
 POST {{api}}/logout
 

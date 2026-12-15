@@ -2,21 +2,23 @@ import { createContext, useContext, useEffect, useState, useCallback, type React
 import { ApiError } from "@/api/client";
 // Via the barrel so mock mode supplies these (AuthContext must never call fetch directly).
 import { getMe, login as apiLogin, logout as apiLogout } from "@/api";
-import type { LoginBody, User } from "@/api/types";
+import type { LoginBody, Me } from "@/api/types";
 
-export type { User } from "@/api/types";
+export type { Me, User } from "@/api/types";
 
 interface AuthContextValue {
-  user: User | null;
+  user: Me | null;
   loading: boolean;
-  login: (body: LoginBody) => Promise<User>;
+  login: (body: LoginBody) => Promise<Me>;
   logout: () => Promise<void>;
+  /** Replace the user with a fresh copy from an /api/me* save, so the header updates at once. */
+  setMe: (me: Me) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<Me | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const login = useCallback(async (body: LoginBody): Promise<User> => {
+  const login = useCallback(async (body: LoginBody): Promise<Me> => {
     const me = await apiLogin(body);
     setUser(me);
     return me;
@@ -53,8 +55,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }, []);
 
+  const setMe = useCallback((me: Me) => setUser(me), []);
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, setMe }}>
       {children}
     </AuthContext.Provider>
   );

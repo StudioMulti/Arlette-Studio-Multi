@@ -40,6 +40,12 @@ interface User {
   lastName: string;
 }
 
+/** The logged-in user's own account: POST /api/login, GET /api/me and every /api/me* endpoint. */
+interface Me extends User {
+  photo: string | null;   // "/api/uploads/abc.jpg" or null (only the owner and admins can GET it)
+  email: string | null;   // admin/technieker: their login email; vrijwilliger: null
+}
+
 /** GET /api/admins: an email + password account. */
 interface StaffAccount extends User { email: string }
 
@@ -194,9 +200,14 @@ interface Order {
 
 | Method | Path | Auth | Body | Response |
 |---|---|---|---|---|
-| POST | `/api/login` | – | `{ "role":"admin"\|"technieker", "email", "password" }` **or** `{ "role":"vrijwilliger", "code" }` | `User` + sets cookie. 401 on bad creds and when rate limited (10 tries / 15 min per IP) |
+| POST | `/api/login` | – | `{ "role":"admin"\|"technieker", "email", "password" }` **or** `{ "role":"vrijwilliger", "code" }` | `Me` + sets cookie. 401 on bad creds and when rate limited (10 tries / 15 min per IP) |
 | POST | `/api/logout` | any | – | `204` |
-| GET | `/api/me` | any | – | `User`, or **401** if not logged in |
+| GET | `/api/me` | any | – | `Me`, or **401** if not logged in |
+| PUT | `/api/me` | any | `{ firstName, lastName }` (both required, trimmed) | `Me` |
+| POST | `/api/me/photo` | any | multipart, field `image` (jpg/png/webp, ≤5MB) | `Me` (replaces `photo`, the old file is removed) |
+| DELETE | `/api/me/photo` | any | – | `Me` with `photo: null` |
+| PUT | `/api/me/email` | admin, technieker | `{ email, currentPassword }` | `Me` (email trimmed + lowercased). Wrong password → **400** `fields.currentPassword` (not 401); 409 if `email` is taken. Rate limited with `/api/me/password` (10 tries / 15 min per IP, 401) |
+| PUT | `/api/me/password` | admin, technieker | `{ currentPassword, newPassword }` (same rules as `AdminInput.password`) | `Me`. Wrong password → **400** `fields.currentPassword`. Logs out your other sessions, keeps this one. Rate limited (see above) |
 | GET | `/api/theme` | **public** | – | `Theme` (login page also needs it) |
 | PUT | `/api/theme` | admin | `Theme` | `Theme` |
 | GET | `/api/promises` | any logged-in | – | `{ texts: string[]; icon: string \| null }`: "Waarom kiezen voor de Buggytheek" on the product page, in order (the design texts until an admin saves); `icon` = URL of the admin's own SVG (versioned, `?v=`), null = built-in checkmark |

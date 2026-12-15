@@ -9,6 +9,7 @@ describe("pageTitle", () => {
     expect(pageTitle("/admin/buggies/12")).toBe("Buggy bewerken – Arlette");
     expect(pageTitle("/admin/vrijwilligers/medewerker/3")).toBe("Accounts – Arlette");
     expect(pageTitle("/catalogus/")).toBe("Catalogus – Arlette");
+    expect(pageTitle("/account")).toBe("Mijn account – Arlette");
   });
 
   it("falls back to the site title and leaves the passport alone", () => {

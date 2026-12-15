@@ -21,6 +21,12 @@ function AdminBg() {
   return <Outlet />;
 }
 
+// /account: staff get their admin background, volunteers keep the shop's
+function AccountBg() {
+  const { user } = useAuth();
+  return user?.role === "vrijwilliger" ? <Outlet /> : <AdminBg />;
+}
+
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
@@ -38,6 +44,7 @@ const VolunteerEdit = lazy(() => import("./pages/VolunteerEdit"));
 const StaffEdit = lazy(() => import("./pages/StaffEdit"));
 const Workshop = lazy(() => import("./pages/Workshop"));
 const BuildYourBuggy = lazy(() => import("./pages/BuildYourBuggy"));
+const AccountPage = lazy(() => import("./pages/AccountPage"));
 
 function HomeRedirect() {
   const { user, loading } = useAuth();
@@ -97,6 +104,13 @@ function AppRoutes() {
 
           {/* header */}
           <Route element={<AppShell />}>
+            {/* every logged-in user: own name and photo; staff also email and password */}
+            <Route element={<RequireRole />}>
+              <Route element={<AccountBg />}>
+                <Route path="/account" element={page(AccountPage)} />
+              </Route>
+            </Route>
+
             {/* volunteers order; admins also browse the catalogue. A technieker has no prices, so no catalogue */}
             <Route element={<RequireRole role={["admin", "vrijwilliger"]} />}>
               <Route path="/catalogus" element={page(Catalog)} />

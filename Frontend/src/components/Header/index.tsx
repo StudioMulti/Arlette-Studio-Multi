@@ -6,6 +6,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import { cartBadgeLabel } from '@/lib/rental';
+import Avatar from '@/components/Avatar';
 import Container from '@/components/Container';
 import styles from './style.module.css';
 
@@ -15,7 +16,9 @@ export default function Header() {
     const badge = cartBadgeLabel(count);
     const navigate = useNavigate();
     // The admin pages have their own search; the catalogue search is noise there.
-    const isAdmin = useLocation().pathname.startsWith("/admin");
+    // Staff on their account page get the admin header too.
+    const { pathname } = useLocation();
+    const isAdmin = pathname.startsWith("/admin") || (pathname === "/account" && user !== null && user.role !== "vrijwilliger");
     const [query, setQuery] = useState("");
     const headerRef = useRef<HTMLElement>(null);
     const [data, setData] = useState<Buggy[] | null>(null);
@@ -136,7 +139,17 @@ export default function Header() {
                         </form>
                     )}
                     <div className={styles.userProfile}>
-                        {user && <span>{user.firstName}</span>}
+                        {user && (
+                            <Link
+                                className={styles.account}
+                                to="/account"
+                                aria-label={`Mijn account, ${user.firstName}`}
+                                aria-current={pathname === "/account" ? "page" : undefined}
+                            >
+                                <Avatar className={styles.avatar} src={user.photo} />
+                                <span>{user.firstName}</span>
+                            </Link>
+                        )}
                         <button className="btnSmall" type="button" onClick={handleLogout}>
                             Uitloggen
                         </button>

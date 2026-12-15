@@ -8,7 +8,7 @@ test('admin logs in and gets a session cookie', async () => {
   const res = await agent.post('/api/login').send({ role: 'admin', email: 'gwen@example.com', password: 'secret' });
 
   assert.equal(res.status, 200);
-  assert.deepEqual(res.body, { id: 1, role: 'admin', firstName: 'Gwen', lastName: 'Admin' });
+  assert.deepEqual(res.body, { id: 1, role: 'admin', firstName: 'Gwen', lastName: 'Admin', photo: null, email: 'gwen@example.com' });
   assert.match(res.headers['set-cookie'][0], /^sid=[a-f0-9]{64}; .*HttpOnly/);
 
   const me = await agent.get('/api/me');

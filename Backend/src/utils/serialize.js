@@ -6,6 +6,15 @@ export function serializeUser(row) {
   return { id: row.id, role: row.role, firstName: row.first_name, lastName: row.last_name };
 }
 
+/** The logged-in user's own account (login, /api/me). Email only for staff; a vrijwilliger logs in with a code. */
+export function serializeMe(row) {
+  return {
+    ...serializeUser(row),
+    photo: row.photo ?? null,
+    email: row.role === 'vrijwilliger' ? null : (row.email ?? null),
+  };
+}
+
 export function serializeVolunteer(row) {
   return {
     id: row.id,

@@ -39,6 +39,8 @@ describe('admin creates a vrijwilliger account', () => {
       role: 'vrijwilliger',
       firstName: 'Sofie',
       lastName: 'Peeters',
+      photo: null,
+      email: null,
     });
   });
 

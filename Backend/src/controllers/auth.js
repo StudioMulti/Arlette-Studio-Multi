@@ -3,7 +3,7 @@ import db from '../config/db.js';
 import env from '../utils/env.js';
 import ApiError from '../utils/ApiError.js';
 import { validate, isNonEmptyString } from '../utils/validate.js';
-import { serializeUser } from '../utils/serialize.js';
+import { serializeMe } from '../utils/serialize.js';
 import { createSession, deleteSession, SESSION_DAYS } from '../models/sessions.js';
 import { readSid } from '../middleware/auth.js';
 import { STAFF_ROLES } from '../constants/roles.js';
@@ -48,7 +48,7 @@ export async function login(req, res) {
   const user = await findUser(req.body);
   const sid = await createSession(user.id);
   res.cookie('sid', sid, { ...cookieOptions, maxAge: SESSION_DAYS * 86400000 });
-  res.json(serializeUser(user));
+  res.json(serializeMe(user));
 }
 
 export async function logout(req, res) {
@@ -59,5 +59,5 @@ export async function logout(req, res) {
 }
 
 export function me(req, res) {
-  res.json(serializeUser(req.user));
+  res.json(serializeMe(req.user));
 }
