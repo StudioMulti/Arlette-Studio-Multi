@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { deleteStaffAccount, updateStaffAccount } from "./admins";
+import { changeMyEmail, changeMyPassword, removeMyPhoto, updateMe, uploadMyPhoto } from "./auth";
 import { getMailTemplates, resetMailTemplate, updateMailTemplate } from "./mailTemplates";
 import {
   createBrand,
@@ -38,6 +39,10 @@ const staff = { role: "technieker" as const, firstName: "Jens", lastName: "Tech"
 describe.each([
   ["updateStaffAccount without password", () => updateStaffAccount(3, staff), "PUT", "/api/admins/3", staff],
   ["updateStaffAccount with password", () => updateStaffAccount(3, { ...staff, password: "geheim123" }), "PUT", "/api/admins/3", { ...staff, password: "geheim123" }],
+  ["updateMe", () => updateMe({ firstName: "Gwen", lastName: "Peeters" }), "PUT", "/api/me", { firstName: "Gwen", lastName: "Peeters" }],
+  ["removeMyPhoto", () => removeMyPhoto(), "DELETE", "/api/me/photo", undefined],
+  ["changeMyEmail", () => changeMyEmail({ email: "gwen@example.com", currentPassword: "oud12345" }), "PUT", "/api/me/email", { email: "gwen@example.com", currentPassword: "oud12345" }],
+  ["changeMyPassword", () => changeMyPassword({ currentPassword: "oud12345", newPassword: "nieuw12345" }), "PUT", "/api/me/password", { currentPassword: "oud12345", newPassword: "nieuw12345" }],
   ["createBrand without short", () => createBrand("Joie"), "POST", "/api/brands", { name: "Joie" }],
   ["createBrand with short", () => createBrand("Joie", "JOI"), "POST", "/api/brands", { name: "Joie", short: "JOI" }],
   ["createBrand with empty short", () => createBrand("Joie", ""), "POST", "/api/brands", { name: "Joie" }],
@@ -67,5 +72,18 @@ describe.each([
     const mock = stubFetch(204);
     await expect(call()).resolves.toBeUndefined();
     expect(sent(mock)).toEqual({ path, method: "DELETE", body: undefined });
+  });
+});
+
+describe("uploadMyPhoto", () => {
+  it("posts the file as multipart field image", async () => {
+    const mock = stubFetch();
+    const file = new File(["x"], "ik.jpg", { type: "image/jpeg" });
+    await uploadMyPhoto(file);
+    const [url, init] = mock.mock.calls[0];
+    expect(new URL(url, "http://x").pathname).toBe("/api/me/photo");
+    expect(init?.method).toBe("POST");
+    expect(init?.body).toBeInstanceOf(FormData);
+    expect((init?.body as FormData).get("image")).toBe(file);
   });
 });

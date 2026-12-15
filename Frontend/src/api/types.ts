@@ -12,6 +12,21 @@ export interface User {
   lastName: string;
 }
 
+/** The logged-in user: POST /api/login, GET /api/me and every /api/me* endpoint. */
+export interface Me extends User {
+  photo: string | null;   // absolute-path URL, e.g. "/api/uploads/abc.jpg"
+  email: string | null;   // admin/technieker: their login email; vrijwilliger: null
+}
+
+/** PUT /api/me: any role. */
+export type MeInput = { firstName: string; lastName: string };
+
+/** PUT /api/me/email (admin/technieker). Wrong current password: 400 fields.currentPassword; taken: 409. */
+export type ChangeEmailInput = { email: string; currentPassword: string };
+
+/** PUT /api/me/password (admin/technieker). newPassword 8+ chars; other sessions are logged out. */
+export type ChangePasswordInput = { currentPassword: string; newPassword: string };
+
 export type BuggyStatus =
   | "beschikbaar"
   | "gereserveerd"      // ordered, waiting to be prepped and picked up

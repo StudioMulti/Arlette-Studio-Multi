@@ -1,0 +1,114 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 760px;
+  margin: 0 auto 4rem;
+}
+
+:global(.card).section {
+  gap: 1.25rem;
+  padding: 1.5rem;
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+.intro {
+  margin: 0;
+}
+
+.profile {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 189px;
+  flex-shrink: 0;
+}
+
+/* Same frame as the account dialog's preview */
+.avatar {
+  box-sizing: border-box;
+  width: 160px;
+  height: 160px;
+  border: 5px solid var(--accent-pink);
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.photoActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  :global(.btn) {
+    width: 189px;
+    height: 40px;
+    padding: 0 1rem;
+  }
+}
+
+.fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  max-width: 367px;
+
+  input {
+    width: 100%;
+    height: 38px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  :global(.btn) {
+    width: auto;
+    min-width: 160px;
+  }
+}
+
+.note {
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.error {
+  margin: 0;
+  color: var(--txt-error);
+}
+
+.success {
+  margin: 0;
+  font-weight: 600;
+
+  /* Out of the flex gap while empty, but still in the page so the live region is announced when filled */
+  &:empty {
+    position: absolute;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .photo {
+    align-self: center;
+  }
+}

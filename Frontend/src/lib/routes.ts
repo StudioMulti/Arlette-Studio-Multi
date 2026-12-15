@@ -26,6 +26,7 @@ const PAGE_TITLES: [pattern: RegExp, title: string][] = [
   [/^\/admin\/werkplaats$/, "Werkplaats"],
   [/^\/admin\/website$/, "Website"],
   [/^\/admin\/vrijwilligers(\/.*)?$/, "Accounts"],
+  [/^\/account$/, "Mijn account"],
 ];
 
 /**

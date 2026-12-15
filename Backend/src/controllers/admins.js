@@ -7,12 +7,7 @@ import { STAFF_ROLES } from '../constants/roles.js';
 import { deleteUserSessions } from '../models/sessions.js';
 import { readSid } from '../middleware/auth.js';
 import { removeImageFile } from '../middleware/upload.js';
-
-function checkPassword(v) {
-  if (typeof v !== 'string' || v.trim().length < 8) return 'Wachtwoord moet minstens 8 tekens zijn';
-  // bcrypt ignores everything past 72 bytes
-  if (Buffer.byteLength(v) > 72) return 'Wachtwoord is te lang';
-}
+import { checkPassword } from '../utils/password.js';
 
 // Creates an email + password account: an admin (default) or a technieker
 export async function create(req, res) {
