@@ -457,6 +457,9 @@ Backend halves of the 🔗 items in "5. Feedback web 12/12" in `Frontend/TASKS.m
 - [x] **Remove kenmerken**: features are dropped from the site. The needs wizard is now Build your buggy (BYB, Figma section "byb"), just an extension of the catalogue filters (`GET /api/buggies` query params), so `POST /api/match` goes too. Remove `features` from `Buggy`/`BuggyInput`, the `/api/features` and `/api/feature-categories` endpoints and the tables (migration).
 - [x] ~~Optional: `overdue` flag on `StaffRental`~~ Not needed: the frontend already shows "Te laat terug" from `endDate`. Was: `overdue` flag on `StaffRental` (endDate < today, not returned), if the frontend shouldn't compute "Te laat" itself.
 
+### Before 1.0.0 goes live
+- [ ] **`serve` wipes the database.** The root `package.json` script runs the seed at every start. Only start the server there, and add a safe way to create the first admin.
+
 ### 13. Security improvements (open)
 Known and accepted for now (code review, December 2026). The frontend half is in "Open issues (GDPR / AVG)" in `Frontend/TASKS.md`.
 

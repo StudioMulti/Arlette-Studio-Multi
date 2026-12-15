@@ -535,6 +535,10 @@ The passport is the inspection sheet for a buggy that comes back from a rental (
 - [x] `lib/passport.test.ts`: the sheet helper (case-insensitive match, fallbacks). Backend: `test/passport-checklists.test.js`.
 - [ ] No component test for `BuggyPassport` (loading/error state, print button).
 
+### Before 1.0.0 goes live
+- [ ] **Deploy clears the wrong folder.** `.github/workflows/deploy.yml` empties `/www` but uploads to `~/www/`.
+- [ ] Deploy the backend before merging into `main`: that merge deploys the frontend automatically.
+
 ### Open issues (GDPR / AVG)
 Code review from December 2026. Some items need backend work; they are listed here so everything is in one place.
 
