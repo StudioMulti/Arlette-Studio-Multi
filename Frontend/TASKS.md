@@ -200,14 +200,16 @@ interface Order {
 
 | Method | Path | Auth | Body | Response |
 |---|---|---|---|---|
-| POST | `/api/login` | – | `{ "role":"admin"\|"technieker", "email", "password" }` **or** `{ "role":"vrijwilliger", "code" }` | `Me` + sets cookie. 401 on bad creds and when rate limited (10 tries / 15 min per IP) |
+| POST | `/api/login` | – | `{ "role":"admin"\|"technieker", "email", "password" }` **or** `{ "role":"vrijwilliger", "code" }` | `Me` + sets cookie. 401 on bad creds; 429 `TOO_MANY_REQUESTS` when rate limited (10 tries / 15 min per IP) |
 | POST | `/api/logout` | any | – | `204` |
 | GET | `/api/me` | any | – | `Me`, or **401** if not logged in |
 | PUT | `/api/me` | any | `{ firstName, lastName }` (both required, trimmed) | `Me` |
 | POST | `/api/me/photo` | any | multipart, field `image` (jpg/png/webp, ≤5MB) | `Me` (replaces `photo`, the old file is removed) |
 | DELETE | `/api/me/photo` | any | – | `Me` with `photo: null` |
-| PUT | `/api/me/email` | admin, technieker | `{ email, currentPassword }` | `Me` (email trimmed + lowercased). Wrong password → **400** `fields.currentPassword` (not 401); 409 if `email` is taken. Rate limited with `/api/me/password` (10 tries / 15 min per IP, 401) |
+| PUT | `/api/me/email` | admin, technieker | `{ email, currentPassword }` | `Me` (email trimmed + lowercased). Wrong password → **400** `fields.currentPassword` (not 401); 409 if `email` is taken. Rate limited with `/api/me/password` (10 tries / 15 min per IP, 429) |
 | PUT | `/api/me/password` | admin, technieker | `{ currentPassword, newPassword }` (same rules as `AdminInput.password`) | `Me`. Wrong password → **400** `fields.currentPassword`. Logs out your other sessions, keeps this one. Rate limited (see above) |
+| POST | `/api/password/forgot` | **public** | `{ email }` | **Always `204`** for a valid address, whether or not an account exists (400 `fields.email` if not an email). If an admin/technieker has that email (trimmed, lowercased) they get a mail "Wachtwoord opnieuw instellen" with `<FRONTEND_URL>/wachtwoord-herstellen?token=<64 hex>`, valid **1 hour**, single use; a new request replaces the previous link. Vrijwilligers (code login) have no reset. 429 after 5 requests / 15 min per IP |
+| POST | `/api/password/reset` | **public** | `{ token, newPassword }` (`newPassword`: same rules as `AdminInput.password`) | `204`. Invalid, expired or used token → **400** `fields.token` "Deze link is ongeldig of verlopen. Vraag een nieuwe aan."; bad password → 400 `fields.newPassword`. On success the account is **logged out everywhere** (no cookie is set): send them to `/login`. Any other password change (`/api/me/password`, `PUT /api/admins/:id`) also voids outstanding links. 429 after 10 tries / 15 min per IP |
 | GET | `/api/theme` | **public** | – | `Theme` (login page also needs it) |
 | PUT | `/api/theme` | admin | `Theme` | `Theme` |
 | GET | `/api/promises` | any logged-in | – | `{ texts: string[]; icon: string \| null }`: "Waarom kiezen voor de Buggytheek" on the product page, in order (the design texts until an admin saves); `icon` = URL of the admin's own SVG (versioned, `?v=`), null = built-in checkmark |

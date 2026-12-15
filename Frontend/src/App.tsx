@@ -29,6 +29,8 @@ function AccountBg() {
 
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+const ForgotPasswordPage = lazy(() => import("./pages/ForgotPasswordPage"));
+const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
 const CartPage = lazy(() => import("./pages/CartPage"));
 const OrderResultPage = lazy(() => import("./pages/OrderResultPage"));
@@ -101,6 +103,8 @@ function AppRoutes() {
           {/* no header; public */}
           <Route path="/login" element={page(LoginPage)} />
           <Route path="/privacy" element={page(PrivacyPage)} />
+          <Route path="/wachtwoord-vergeten" element={page(ForgotPasswordPage)} />
+          <Route path="/wachtwoord-herstellen" element={page(ResetPasswordPage)} />
 
           {/* header */}
           <Route element={<AppShell />}>

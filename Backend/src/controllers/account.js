@@ -6,6 +6,7 @@ import { validate, isNonEmptyString, isEmail } from '../utils/validate.js';
 import { checkPassword } from '../utils/password.js';
 import { serializeMe } from '../utils/serialize.js';
 import { deleteUserSessions } from '../models/sessions.js';
+import { deleteUserPasswordResets } from '../models/passwordResets.js';
 import { readSid } from '../middleware/auth.js';
 import { imageUrl, removeImageFile } from '../middleware/upload.js';
 
@@ -76,5 +77,6 @@ export async function updateMyPassword(req, res) {
   const passwordHash = await bcrypt.hash(req.body.newPassword, 12);
   await db.run('UPDATE users SET password_hash = ? WHERE id = ?', passwordHash, req.user.id);
   await deleteUserSessions(req.user.id, readSid(req) ?? '');
+  await deleteUserPasswordResets(req.user.id);
   await sendMe(res, req.user.id);
 }

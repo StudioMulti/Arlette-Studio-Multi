@@ -57,6 +57,9 @@ module.exports = {
   urls: [
     `${base}/login`,
     `${base}/privacy`,
+    `${base}/wachtwoord-vergeten`,
+    `${base}/wachtwoord-herstellen`, // no token: the "invalid link" card
+    `${base}/wachtwoord-herstellen?token=${"0".repeat(64)}`, // well-formed token: the form
     { url: `${base}/admin`, actions: login },
     ...authed.map((p) => `${base}${p}`),
     `${base}/bestaat-niet`,

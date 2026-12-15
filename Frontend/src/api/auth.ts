@@ -38,3 +38,19 @@ export function changeMyEmail(input: ChangeEmailInput): Promise<Me> {
 export function changeMyPassword(input: ChangePasswordInput): Promise<Me> {
   return api<Me>("/api/me/password", { method: "PUT", json: input });
 }
+
+/**
+ * Mails a reset link to a staff account (admin/technieker). Always 204 for a valid
+ * email, also when no account exists, so the answer reveals nothing. 429 when rate-limited.
+ */
+export function requestPasswordReset(email: string): Promise<void> {
+  return api<void>("/api/password/forgot", { method: "POST", json: { email } });
+}
+
+/**
+ * Sets a new password with the token from the reset mail. Errors in fields.token
+ * (invalid, expired or used link) or fields.newPassword. Logs the account out everywhere.
+ */
+export function resetPassword(token: string, newPassword: string): Promise<void> {
+  return api<void>("/api/password/reset", { method: "POST", json: { token, newPassword } });
+}

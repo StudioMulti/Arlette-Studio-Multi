@@ -90,6 +90,7 @@
 .error {
   margin-top: 16px;
   text-align: center;
+  color: var(--txt-error);
 }
 
 .illustration {
@@ -132,4 +133,50 @@
   position: absolute;
   left: 0;
   bottom: 0;
+}
+
+/* "Wachtwoord vergeten?" under the password field */
+.forgotLink {
+  align-self: flex-end;
+  margin-top: -8px;
+  font-size: 0.95rem;
+  color: var(--txt-dark);
+}
+
+/* Password pages (/wachtwoord-vergeten, /wachtwoord-herstellen): card without the role switch */
+.cardPlain {
+  padding-top: 48px;
+
+  .marketingText {
+    margin-top: 0;
+  }
+}
+
+/* h1 that receives focus when the card's content swaps (success or invalid link) */
+.marketingText h1:focus {
+  outline: none;
+}
+
+.intro,
+.message,
+.note {
+  width: 100%;
+  max-width: 420px;
+  margin: 24px auto 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.message {
+  font-size: 1.1rem;
+}
+
+.note {
+  font-size: 0.95rem;
+}
+
+.backLink {
+  margin: 24px auto 0;
+  text-align: center;
+  color: var(--txt-dark);
 }

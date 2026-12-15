@@ -14,6 +14,8 @@ export const SITE_TITLE = "Arlette – buggy-uitleen";
 const PAGE_TITLES: [pattern: RegExp, title: string][] = [
   [/^\/login$/, "Inloggen"],
   [/^\/privacy$/, "Privacyverklaring"],
+  [/^\/wachtwoord-vergeten$/, "Wachtwoord vergeten"],
+  [/^\/wachtwoord-herstellen$/, "Nieuw wachtwoord instellen"],
   [/^\/catalogus$/, "Catalogus"],
   [/^\/bouw-je-buggy$/, "Bouw je buggy"],
   [/^\/buggy\/[^/]+$/, "Buggy"],
