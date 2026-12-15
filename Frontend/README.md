@@ -51,6 +51,9 @@ The `@` import alias points to `src/`.
 | Path | Access | Screen |
 |---|---|---|
 | `/login` | public | Login (admin or volunteer) |
+| `/wachtwoord-vergeten` | public | Staff ask for a password reset link |
+| `/wachtwoord-vergeten/verzonden` | public | Confirmation, always the same: it never tells whether the account exists or the request failed |
+| `/wachtwoord-herstellen?token=…` | public | Set a new password with the link from the mail |
 | `/catalogus` | logged in | Catalogue with filters |
 | `/buggy/:id` | logged in | Product page and rental request |
 | `/admin` | admin | Dashboard |

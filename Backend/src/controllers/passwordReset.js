@@ -14,33 +14,38 @@ const frontendOrigin = () => env.frontend.url.split(',')[0].trim().replace(/\/+$
 
 const INVALID_TOKEN = 'Deze link is ongeldig of verlopen. Vraag een nieuwe aan.';
 
-// Always 204 for a valid address, so the response does not tell whether an account exists
+/** Mails a reset link if a staff account has this email; does nothing otherwise. */
+async function sendResetMail(email) {
+  const user = await db.get("SELECT id, email FROM users WHERE role IN ('admin', 'technieker') AND email = ?", email);
+  if (!user) return;
+
+  const token = await createPasswordReset(user.id);
+  const link = `${frontendOrigin()}/wachtwoord-herstellen?token=${token}`;
+  await sendMail({
+    to: [user.email],
+    subject: 'Wachtwoord opnieuw instellen',
+    text: [
+      'Hallo,',
+      '',
+      'Er werd gevraagd om het wachtwoord van uw account opnieuw in te stellen. Kies een nieuw wachtwoord via deze link:',
+      '',
+      link,
+      '',
+      `De link is ${RESET_HOURS} uur geldig en werkt maar één keer.`,
+      'Heeft u dit niet zelf gevraagd? Dan kunt u deze mail negeren; uw wachtwoord blijft ongewijzigd.',
+    ].join('\n'),
+  });
+}
+
+// Always 204 for a valid address. The lookup and the mail come after the response, so neither the answer
+// nor how long it takes tells whether an account exists
 export async function forgotPassword(req, res) {
   await validate(req.body, {
     email: (v) => !isEmail(v?.trim?.()) && 'Geldig e-mailadres is verplicht',
   });
-  const email = req.body.email.trim().toLowerCase();
-  const user = await db.get("SELECT id, email FROM users WHERE role IN ('admin', 'technieker') AND email = ?", email);
-
-  if (user) {
-    const token = await createPasswordReset(user.id);
-    const link = `${frontendOrigin()}/wachtwoord-herstellen?token=${token}`;
-    await sendMail({
-      to: [user.email],
-      subject: 'Wachtwoord opnieuw instellen',
-      text: [
-        'Hallo,',
-        '',
-        'Er werd gevraagd om het wachtwoord van uw account opnieuw in te stellen. Kies een nieuw wachtwoord via deze link:',
-        '',
-        link,
-        '',
-        `De link is ${RESET_HOURS} uur geldig en werkt maar één keer.`,
-        'Heeft u dit niet zelf gevraagd? Dan kunt u deze mail negeren; uw wachtwoord blijft ongewijzigd.',
-      ].join('\n'),
-    });
-  }
   res.status(204).end();
+  sendResetMail(req.body.email.trim().toLowerCase())
+    .catch((err) => console.error('password reset mail failed:', err.message));
 }
 
 // Sets the new password and logs the account out everywhere; they log in again with the new password

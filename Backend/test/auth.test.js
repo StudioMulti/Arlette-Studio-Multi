@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import bcrypt from 'bcrypt';
 import request from 'supertest';
 import { app } from './setup.js';
 
@@ -26,6 +27,26 @@ test('wrong password is rejected', async () => {
   const res = await request(app).post('/api/login').send({ role: 'admin', email: 'gwen@example.com', password: 'nope' });
   assert.equal(res.status, 401);
   assert.equal(res.body.error.code, 'UNAUTHENTICATED');
+});
+
+test('an unknown email goes through bcrypt too and gets the same 401 as a wrong password', async (t) => {
+  const compare = t.mock.method(bcrypt, 'compare');
+  const login = (email) => request(app).post('/api/login').send({ role: 'admin', email, password: 'nope' });
+  const wrongPassword = await login('gwen@example.com');
+  const unknownEmail = await login('niemand@example.com');
+
+  assert.equal(unknownEmail.status, 401);
+  assert.equal(unknownEmail.status, wrongPassword.status);
+  assert.deepEqual(unknownEmail.body, wrongPassword.body);
+  assert.equal(compare.mock.callCount(), 2);
+  // Same cost as the hashes the app makes, else the response time still differs
+  assert.equal(bcrypt.getRounds(compare.mock.calls[1].arguments[1]), 12);
+});
+
+test('an unknown email is refused even when the password matches the dummy hash', async (t) => {
+  t.mock.method(bcrypt, 'compare', async () => true);
+  const res = await request(app).post('/api/login').send({ role: 'admin', email: 'niemand@example.com', password: 'x' });
+  assert.equal(res.status, 401);
 });
 
 test('logout ends the session', async () => {
