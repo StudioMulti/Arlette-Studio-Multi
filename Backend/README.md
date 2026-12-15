@@ -24,6 +24,7 @@ Copy `.env.example` to `.env`. If a required variable is missing, the server sto
 | `NODE_ENV` | yes | | `development` / `production` |
 | `BASE_URL` | yes | | Public URL of this backend |
 | `FRONTEND_URL` | yes | | Allowed CORS origin(s). Comma-separated for more than one. The first one is also the base of the "wachtwoord vergeten" links (`/wachtwoord-herstellen?token=...`) in reset mails. |
+| `TRUST_PROXY` | behind a proxy | | Number of reverse proxies in front of the app, e.g. `1`. Rate limits then count the visitor's IP (from `X-Forwarded-For`) instead of the proxy's. Empty: trust nothing. `true` is refused: clients could fake their IP. Check once after deploying: a login from two networks should not share a limit. |
 | `DB_ENGINE` | no | `sqlite` | `sqlite` or `mysql` |
 | `DB_PATH` | no | `data/data.db` | SQLite only. Its folder is created if missing. |
 | `DB_HOST` / `DB_PORT` | no | `localhost` / `3306` | MySQL only |

@@ -316,7 +316,7 @@ Until an endpoint is done, the frontend uses mock data **shaped exactly like the
 - [x] Admin login: name + bcrypt password. Volunteer login: code only.
 - [x] Create session row, set cookie `sid` (`httpOnly`, `sameSite: 'lax'`, `secure` in production, 7 days).
 - [x] Middleware `loadUser` (reads cookie, attaches `req.user`), `requireAuth`, `requireRole('admin')`.
-- [x] Rate-limit login a bit (6-digit codes are brute-forceable): e.g. max 10 attempts / 15 min per IP. Over the limit returns `429 TOO_MANY_REQUESTS` with `Retry-After`; `trust proxy` is not set (see the GDPR list in `Frontend/TASKS.md`).
+- [x] Rate-limit login a bit (6-digit codes are brute-forceable): e.g. max 10 attempts / 15 min per IP. Over the limit returns `429 TOO_MANY_REQUESTS` with `Retry-After`. Limits count per IP (set `TRUST_PROXY` behind a reverse proxy) and, for staff logins, reset mails and password changes, also per account.
 - [x] Response = `User` type (never return hash/code).
 
 ### 3. Buggies

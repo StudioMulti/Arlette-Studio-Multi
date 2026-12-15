@@ -16,11 +16,26 @@ if (!DB_ENGINES.includes(dbEngine)) {
   process.exit(1);
 }
 
+// Express "trust proxy": how many reverse proxies sit in front of the app, so req.ip is the
+// visitor's address from X-Forwarded-For instead of the proxy's. Unset = trust nothing.
+// Never "true": then anyone can pick their own IP by sending that header.
+export function parseTrustProxy(raw) {
+  const value = (raw ?? "").trim();
+  if (!value || value === "false" || value === "0") return false;
+  if (/^\d+$/.test(value)) return Number(value);
+  if (value === "true") {
+    console.error("TRUST_PROXY=true lets clients fake their IP; use the number of proxies (e.g. 1)");
+    process.exit(1);
+  }
+  return value; // e.g. "loopback" or a comma-separated list of proxy addresses
+}
+
 const env = {
   server: {
     port: requireEnv("PORT"),
     environment: requireEnv("NODE_ENV"),
     url: requireEnv("BASE_URL"),
+    trustProxy: parseTrustProxy(process.env.TRUST_PROXY),
   },
   frontend: {
     url: requireEnv("FRONTEND_URL"),

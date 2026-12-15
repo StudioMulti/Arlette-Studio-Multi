@@ -8,6 +8,8 @@ import { notFound, errorHandler } from "./middleware/errorHandler.js";
 await migrate();
 
 const app = express();
+// Behind a reverse proxy: req.ip (rate limits) is the visitor, not the proxy
+app.set('trust proxy', env.server.trustProxy);
 
 const allowedOrigins = env.frontend.url.split(',').map(origin => origin.trim());
 

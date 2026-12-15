@@ -16,6 +16,7 @@ Object.assign(process.env, {
   DB_PATH: path.join(dir, 'test.db'),
   UPLOAD_DIR: path.join(dir, 'uploads'),
   SMTP_HOST: '',
+  TRUST_PROXY: '',
 });
 
 const { default: app } = await import('../src/app.js');
