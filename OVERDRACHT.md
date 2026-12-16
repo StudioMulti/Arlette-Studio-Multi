@@ -50,54 +50,75 @@ Neem je de repository over, stel deze secrets dan opnieuw in.
 
 ### 2.2. Compilen
 
-Nodig: **Node 22+** (npm zit erbij).
+Nodig: **Node 22+** (npm zit erbij) en **Git**.
 
-**Backend** (draait op http://localhost:3000):
+#### Backend lokaal (http://localhost:3000)
+
+1. Kopieer het voorbeeldbestand: `cd Backend` en `cp .env.example .env`.
+2. Vul `Backend/.env` in. Deze waarden zijn **verplicht**, anders start de server niet:
+
+| Variabele | Lokaal | Live |
+|---|---|---|
+| `PORT` | `3000` | poort van de host |
+| `NODE_ENV` | `development` | `production` |
+| `BASE_URL` | `http://localhost:3000` | `https://api.buggytheek.brussels` |
+| `FRONTEND_URL` | `http://localhost:5173` | adres van de website (meerdere: komma ertussen) |
+| `ADMIN_PASSWORD` | zelf kiezen | nodig voor `npm run seed` |
+
+3. Installeer en start:
 
 ```sh
-cd Backend
-cp .env.example .env      # vul daarna minstens ADMIN_PASSWORD en SESSION_SECRET in
 npm install
-npm run seed              # maakt een testdatabase met demodata
+npm run seed              # maakt de database + demodata (alleen lokaal!)
 npm run dev
 ```
 
-**Frontend** (draait op http://localhost:5173), in een tweede terminal:
+De database (`Backend/data/data.db`) en geüploade foto's (`Backend/data/uploads/`) worden automatisch aangemaakt. Opnieuw beginnen: stop de server, verwijder `Backend/data/data.db*` en voer `npm run seed` opnieuw uit.
+
+#### Frontend lokaal (http://localhost:5173)
+
+1. In een tweede terminal: `cd Frontend` en `cp .env.example .env`.
+2. Zet in `Frontend/.env` het adres van de backend: `VITE_API_URL=http://localhost:3000` (zonder `/api` op het einde).
+3. Installeer en start:
 
 ```sh
-cd Frontend
 npm install
 npm run dev
 ```
+
+Na een wijziging aan `VITE_API_URL` moet je `npm run dev` opnieuw starten.
 
 Demo-logins na `npm run seed`:
 
 | Rol | Login |
 |---|---|
 | Admin | het `ADMIN_EMAIL` en `ADMIN_PASSWORD` uit `.env` |
+| Technieker | `technieker@example.com`, zelfde wachtwoord als de admin |
 | Vrijwilliger | code `075647` |
 
 > 📷 **Afbeelding:** screenshot van twee terminals naast elkaar: links de backend (`npm run dev`, poort 3000), rechts de frontend (poort 5173), plus de loginpagina van de app in de browser.
 
-**Website bouwen voor productie:**
+#### Website bouwen voor productie
 
-1. Zet het adres van de backend in `Frontend/.env.production` (`VITE_API_URL`, met `https://`).
-2. `cd Frontend && npm run build`
-3. Upload de inhoud van `Frontend/dist/` naar de webserver (of laat GitHub dit automatisch doen, zie 2.1).
+1. Zet het adres van de live backend in `Frontend/.env.production`: `VITE_API_URL="https://api.buggytheek.brussels"`.
+2. `cd Frontend`, `npm install`, `npm run build`.
+3. Upload de inhoud van `Frontend/dist/` naar de webserver (of laat GitHub dit automatisch doen, zie 2.1). Het bestand `.htaccess` moet mee: dat zorgt dat links zoals `/catalogus` werken.
 
-**Backend op de server:**
+`VITE_API_URL` is niet geheim: het komt in de publieke websitecode terecht.
 
-- In de hoofdmap: `npm run build` installeert de backend, `npm run serve` start hem.
-- Belangrijke instellingen in `Backend/.env` op de server:
+#### Backend op de server
+
+1. Zet `Backend/.env` op de server (zie tabel hierboven, kolom *Live*), plus:
 
 | Variabele | Waarvoor |
 |---|---|
-| `FRONTEND_URL` | Adres van de website (nodig voor CORS) |
-| `SESSION_SECRET` | Lange willekeurige tekst, geheim houden |
-| `DB_ENGINE` | `sqlite` of `mysql` (+ `DB_*` gegevens) |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Eerste admin-account |
-| `SMTP_*`, `MAIL_FROM` | Versturen van mails |
-| `TRUST_PROXY` | `1` achter Combell/nginx |
+| `TRUST_PROXY` | `1` achter Combell/nginx (nooit `true`) |
+| `DB_ENGINE` | `sqlite` (standaard) of `mysql` met `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`. De MySQL-database moet al bestaan. |
+| `UPLOAD_DIR` | map voor foto's (standaard `data/uploads`), neem die mee in back-ups |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | mails versturen. **Verplicht live**: anders krijgen medewerkers geen "wachtwoord vergeten"-mails |
+
+2. In de hoofdmap van het project: `npm run build` installeert de backend, `npm run serve` start hem.
+3. Bij het opstarten werkt de server de database zelf bij (migraties). Gebruik `npm run seed` **niet** op de live server: dat zet er demodata in.
 
 Zet het `.env`-bestand **nooit** op GitHub.
 
