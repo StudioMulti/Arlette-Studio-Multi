@@ -20,7 +20,7 @@ De code staat op GitHub, de live versie draait op `buggytheek.brussels`.
 
 ### 2.1. GitHub
 
-De code staat op **[github.com/lolpowerluke/Arlette-Studio-Multi](https://github.com/lolpowerluke/Arlette-Studio-Multi)**.
+De code staat op **[github.com/StudioMulti/Arlette-Studio-Multi](https://github.com/StudioMulti/Arlette-Studio-Multi)**.
 
 Structuur:
 
@@ -33,16 +33,15 @@ Structuur:
 
 Toegang krijgen:
 
-1. Maak een account op [github.com](https://github.com/signup).
-2. Vraag de eigenaar om je toe te voegen als *collaborator*, of om de repository naar jullie eigen account/organisatie over te dragen (*Settings → Transfer ownership*).
+1. De repository hoort bij het GitHub-account **StudioMulti**. De inloggegevens krijg je apart.
+2. Log in en wijzig meteen het e-mailadres en het wachtwoord naar die van jullie, en zet tweestapsverificatie aan (*Settings → Password and authentication*).
+3. Extra mensen (bv. een ontwikkelaar) voeg je toe via *Settings → Collaborators* van de repository, zonder de login te delen.
 
 ![GitHub-repository](docs/overdracht/github-repo.png)
 
 Automatisch online zetten: bij elke wijziging in `Frontend/` op de branch `main` bouwt GitHub de website en zet ze op de server (`.github/workflows/deploy.yml`). Daarvoor zijn deze **secrets** nodig in *Settings → Secrets and variables → Actions*:
 
 - `SSH_HOST`, `SSH_USERNAME`, `SSH_KEY` (toegang tot de Combell-server)
-
-Neem je de repository over, stel deze secrets dan opnieuw in.
 
 ![GitHub Actions secrets](docs/overdracht/github-secrets.png)
 
