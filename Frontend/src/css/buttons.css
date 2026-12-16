@@ -71,7 +71,7 @@
 
 .btnOutline {
     box-sizing: border-box;
-    background-color: transparent;
+    background-color: var(--button-secondary-bg);
     color: var(--button-bg);
     border: 2px solid var(--button-bg);
 }

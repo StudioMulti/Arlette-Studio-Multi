@@ -20,9 +20,9 @@
   white-space: nowrap;
 }
 
-/* unselected tab / secondary action: no background */
+/* unselected tab / secondary action: outline on cream */
 .off {
-  background-color: transparent;
+  background-color: var(--button-secondary-bg);
   color: var(--button-bg);
 }
 
