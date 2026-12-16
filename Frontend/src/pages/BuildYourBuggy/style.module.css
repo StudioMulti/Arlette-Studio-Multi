@@ -15,6 +15,18 @@
   padding-block: 4rem;
 }
 
+/* wider than other pages, room for 1x4 ages */
+.body .layout {
+  max-width: calc(1800px + 100px);
+  container-type: inline-size;
+}
+
+@container (min-width: 1450px) {
+  .choices.ages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* ---------- tiles ---------- */
 .choices {
   flex: 1.4;
@@ -30,8 +42,9 @@
   gap: 3rem 1.5rem;
 }
 
+/* 2x2, 1x4 once the labels fit side by side */
 .ages {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem 1rem;
   align-items: end;
 }
@@ -162,9 +175,6 @@
     font-size: 32px;
   }
 
-  .ages {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 520px) {
