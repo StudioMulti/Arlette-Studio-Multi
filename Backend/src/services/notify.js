@@ -11,6 +11,7 @@ import { getSetting } from '../models/settings.js';
 import { getTemplate, render } from '../models/mailTemplates.js';
 import { MAIL_TEMPLATES } from '../constants/mailTemplates.js';
 import { sendMail } from '../utils/mail.js';
+import { toHtml, toText } from '../utils/mailFormat.js';
 import { formatEuros, toEuros } from '../utils/money.js';
 import { rentalEnd } from '../constants/rental.js';
 
@@ -45,7 +46,8 @@ async function sendGroup(prefix, values, { klant, babytheek, arlette }) {
     await sendMail({
       to: to.map((who) => address[who]),
       subject: render(subject, values),
-      text: render(body, values),
+      text: toText(body, values),
+      html: toHtml(body, values),
     });
   }
 }

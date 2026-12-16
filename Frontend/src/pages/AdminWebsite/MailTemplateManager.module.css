@@ -96,7 +96,8 @@
   gap: 0.4rem;
   padding: 1rem;
 
-  label {
+  label,
+  .label {
     margin-top: 0.5rem;
     font-weight: 600;
   }
