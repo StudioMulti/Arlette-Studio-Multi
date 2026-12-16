@@ -25,13 +25,19 @@ Het project bestaat uit twee delen:
 2. Registreer met je e-mailadres of je Google-account.
 3. Kies het gratis **Starter**-plan. Dat volstaat om de file te bekijken en het prototype te gebruiken.
 
+> 📷 **Afbeelding:** screenshot van de Figma-registratiepagina met het e-mailveld en de knop *Continue with Google* omcirkeld.
+
 ### 2.2. De file openen
 
 1. Open de link naar de file: **`<FIGMA-LINK HIER>`**
 2. Log in als dat gevraagd wordt.
 3. De file heet **"Prototype Arlette FINAL"**.
 
+> 📷 **Afbeelding:** screenshot van de geopende file, met de filenaam bovenaan omcirkeld.
+
 Tip: klik bovenaan op het sterretje naast de naam, dan vind je de file later terug onder *Favorites*.
+
+> 📷 **Afbeelding:** close-up van het sterretje naast de filenaam en waar *Favorites* in de linkerbalk van het startscherm staat.
 
 ### 2.3. Wat staat waar?
 
@@ -40,12 +46,16 @@ Tip: klik bovenaan op het sterretje naast de naam, dan vind je de file later ter
 - **Rechts** zie je de eigenschappen van wat je selecteert: kleuren, lettertypes, afmetingen.
 - Herbruikbare onderdelen (knoppen, kaarten, invoervelden) zijn **components**. Pas je de hoofdcomponent aan, dan verandert het overal mee.
 
+> 📷 **Afbeelding:** volledige screenshot van de Figma-interface met drie gekleurde kaders en labels: *Pages* (links), *Canvas* (midden), *Eigenschappen* (rechts).
+
 ### 2.4. Prototype starten
 
 1. Ga naar de page **design**.
 2. Klik rechtsboven op de **▶ Play**-knop (of druk `Shift + Space`).
 3. Het prototype opent in een nieuw tabblad. Klik door de schermen zoals in de echte app.
 4. Met de pijltjestoetsen ga je naar het volgende of vorige scherm. `R` start opnieuw.
+
+> 📷 **Afbeelding:** screenshot rechtsboven in Figma met de ▶ Play-knop omcirkeld, en een tweede screenshot van het geopende prototype in de browser.
 
 ### 2.5. Toestemming vragen om te bewerken
 
@@ -55,13 +65,19 @@ Standaard kan je de file alleen **bekijken**. Om aan te passen:
 2. Er wordt een verzoek gestuurd naar de eigenaar van de file.
 3. Na goedkeuring kan je de file bewerken.
 
+> 📷 **Afbeelding:** screenshot van de knop *Share* / *Request to edit* rechtsboven, omcirkeld.
+
 Wil je een eigen kopie zonder te wachten? Kies in het menu bij de filenaam **Duplicate to your drafts**. Je krijgt dan een eigen versie die je vrij kan aanpassen (wijzigingen gaan niet naar het origineel).
+
+> 📷 **Afbeelding:** screenshot van het uitgeklapte menu bij de filenaam met *Duplicate to your drafts* gemarkeerd.
 
 ### 2.6. Project en pages aanmaken
 
 - **Project**: in het Figma-startscherm, links bij je team, klik op **+ New project**. Sleep files in een project om ze te groeperen.
 - **Page**: in een file, klik links naast *Pages* op **+**. Geef de page een duidelijke naam (bv. `design`, `archief`, `ideeën`).
 - Kopieer een scherm naar een andere page met rechtsklik → **Move to page**.
+
+> 📷 **Afbeelding:** twee screenshots: de knop *+ New project* in het startscherm, en de *+* naast *Pages* in een file.
 
 ### 2.7. Wat niet werd opgeleverd
 
@@ -94,11 +110,15 @@ Toegang krijgen:
 1. Maak een account op [github.com](https://github.com/signup).
 2. Vraag de eigenaar om je toe te voegen als *collaborator*, of om de repository naar jullie eigen account/organisatie over te dragen (*Settings → Transfer ownership*).
 
+> 📷 **Afbeelding:** screenshot van de GitHub-repository (startpagina met mappen `Frontend/`, `Backend/` en de README), met het tabblad *Settings* omcirkeld.
+
 Automatisch online zetten: bij elke wijziging in `Frontend/` op de branch `main` bouwt GitHub de website en zet ze op de server (`.github/workflows/deploy.yml`). Daarvoor zijn deze **secrets** nodig in *Settings → Secrets and variables → Actions*:
 
 - `SSH_HOST`, `SSH_USERNAME`, `SSH_KEY` (toegang tot de Combell-server)
 
 Neem je de repository over, stel deze secrets dan opnieuw in.
+
+> 📷 **Afbeelding:** screenshot van *Settings → Secrets and variables → Actions* met de drie SSH-secrets zichtbaar (zonder waarden).
 
 ### 3.2. Compilen
 
@@ -129,6 +149,8 @@ Demo-logins na `pnpm seed`:
 | Admin | het `ADMIN_EMAIL` en `ADMIN_PASSWORD` uit `.env` |
 | Vrijwilliger | code `075647` |
 
+> 📷 **Afbeelding:** screenshot van twee terminals naast elkaar: links de backend (`pnpm dev`, poort 3000), rechts de frontend (poort 5173), plus de loginpagina van de app in de browser.
+
 **Website bouwen voor productie:**
 
 1. Zet het adres van de backend in `Frontend/.env.production` (`VITE_API_URL`, met `https://`).
@@ -151,7 +173,11 @@ Demo-logins na `pnpm seed`:
 
 Zet het `.env`-bestand **nooit** op GitHub.
 
+> 📷 **Afbeelding:** screenshot van een ingevuld `.env`-bestand met de geheime waarden onleesbaar gemaakt.
+
 **Zonder code aan te passen** kan een admin in de app zelf: mailteksten, algemene instellingen, kleuren van de website, accounts, buggy's, merken, types en babytheken beheren.
+
+> 📷 **Afbeelding:** screenshot van het admin-dashboard (`/admin`) met de menu-items voor instellingen, kleuren en mailtemplates aangeduid.
 
 Meer technische details: [`README.md`](README.md), [`Backend/README.md`](Backend/README.md), [`Frontend/README.md`](Frontend/README.md).
 
