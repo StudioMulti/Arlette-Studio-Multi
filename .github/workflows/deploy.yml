@@ -33,7 +33,7 @@ jobs:
           username: ${{ secrets.SSH_USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           # TODO: wrong folder, the upload below goes to ~/www/
-          script: rm -rf /www/*
+          script: rm -rf ~/www/*
       - uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SSH_HOST }}
