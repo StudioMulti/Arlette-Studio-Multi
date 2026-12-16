@@ -65,11 +65,6 @@ export default function BuildYourBuggy() {
   return (
     <>
       <h1 className="visuallyHidden">Bouw je buggy</h1>
-      {step === 1 && (
-        <div className={s.hero}>
-          <img className={s.logo} src="/assets/byb/buggytheek-logo.svg" alt="Buggy Theek" />
-        </div>
-      )}
       <div className={s.body}>
         <Container className={s.layout}>
           {step === 1 ? (

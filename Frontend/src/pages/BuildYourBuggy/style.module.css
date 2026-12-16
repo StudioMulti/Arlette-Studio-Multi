@@ -1,25 +1,13 @@
-.hero {
-  display: flex;
-  justify-content: center;
-  padding: 0.5rem 1.5rem 2rem;
-  background: var(--byb-hero-bg);
-}
-
-.logo {
-  width: min(320px, 70vw);
-  height: auto;
-}
-
+/* teal fills the window, content centred vertically */
 .body {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 88px - 50px);
   background: var(--byb-bg);
 }
 
-/* step 2 has no logo band: the teal fills the window down to the footer */
-.body:only-of-type {
-  min-height: calc(100svh - 88px - 50px);
-}
-
 .layout {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 3rem;
