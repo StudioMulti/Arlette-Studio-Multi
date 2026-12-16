@@ -27,6 +27,8 @@ First release.
 
 - Do everything in the Werkplaats, plus cancel a rental before pickup and scrap a buggy. Scrapping can be undone for 14 days, then the buggy is deleted.
 - Browse the catalogue and place orders.
+- Export all buggies to Excel (no rental or family data).
+- Look up families ("Gezinnen", grouped by email address) and export one family's data to Excel.
 - Manage buggies, brands, buggy types with their passport checklists, babytheken, and the accounts of volunteers, techniekers and admins.
 - Manage the rental settings (buffer, longest period, minimum price), the website colours, the selling points on the product page, and the text and recipients of the emails.
 
