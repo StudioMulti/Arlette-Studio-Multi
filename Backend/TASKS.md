@@ -219,6 +219,20 @@ interface OrderDetail {
 
 /** PATCH /api/orders/:id: at least one field, same rules as OrderRequest. */
 type OrderContactInput = { contactName?: string; email?: string; phone?: string };
+
+/** GET /api/customers (admin only): a family, derived from its orders. Same email address (ignoring case) = one family. */
+interface Customer {
+  id: number;                   // id of its latest order; moves on with a new order
+  contactName: string;          // contact details of the latest order
+  email: string;
+  phone: string;
+  otherNames: string[];         // other names used with this email address; [] = none
+  orderIds: number[];           // latest first; erased orders are left out
+  lastOrderAt: string;          // ISO time
+}
+
+/** GET /api/customers/:id */
+interface CustomerDetail extends Customer { orders: OrderDetail[] }
 ```
 
 ### Endpoints
@@ -273,6 +287,8 @@ type OrderContactInput = { contactName?: string; email?: string; phone?: string 
 | GET | `/api/orders/:id/export` | admin | – | the same JSON as a download: `Content-Disposition: attachment; filename=gegevens-bestelling-<id>.json` (that header is not readable from another origin) |
 | PATCH | `/api/orders/:id` | admin | `OrderContactInput` | `OrderDetail`. Only the given fields change, trimmed, same rules as `POST /api/orders` (400 `fields.<name>`; 400 without any field). 409 once anonymised |
 | DELETE | `/api/orders/:id/personal-data` | admin | – | `204`, also when already anonymised. Erases for good (GDPR art. 17): `contactName` becomes "Geanonimiseerd", `email` and `phone` become `""`, `anonymisedAt` is set. Rentals, prices and buggy history stay until the 24-month purge. 409 while a rental of the order is gereserveerd, klaar, opgehaald or terug. An anonymised order sends no mails |
+| GET | `/api/customers` | admin | – | `Customer[]`, latest order first. Erased orders are left out; an order without an email is a family of its own |
+| GET | `/api/customers/:id` | admin | – | `CustomerDetail`. Any order id of the family works (so no email in the URL). 404 for an unknown or erased order |
 | GET | `/api/rentals` | admin, technieker | – query `status` (comma separated `RentalStatus`; default: gereserveerd, klaar, opgehaald, terug) | `StaffRental[]` (soonest start first) |
 | PATCH | `/api/rentals/:id/status` | admin, technieker | `{ status }`: next step only (gereserveerd → klaar → opgehaald → terug); `geannuleerd` admin only, before pickup | `StaffRental`. 409 for any other step. opgehaald → buggy uitgeleend; terug → buggy te_inspecteren with repair + cleaning to do; geannuleerd → buggy beschikbaar |
 | POST | `/api/buggies/:id/inspection` | admin, technieker | `{ needsRepair, needsCleaning, proposeScrap?, scrapReason? }` | `Buggy`: nothing → beschikbaar (rental afgerond); else te_herstellen; proposeScrap → af_te_schrijven (scrapReason required, max 500). 409 unless intake or te_inspecteren |
