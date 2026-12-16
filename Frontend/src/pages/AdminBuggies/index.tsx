@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { deleteBuggy, getBuggies } from "@/api";
-import type { Buggy } from "@/api/types";
+import type { Buggy, BuggyStatus } from "@/api/types";
 import AdminList from "@/components/AdminList";
 import BuggyCardAdmin from "@/components/BuggyCardAdmin";
 import BuggyCardAdminGrid from "@/components/BuggyCardAdminGrid";
@@ -11,8 +11,13 @@ import { useApi } from "@/hooks/useApi";
 import { useAuth } from "@/context/AuthContext";
 import { useBuggyFilters } from "@/hooks/useBuggyFilters";
 import { useConfirm } from "@/hooks/useConfirm";
+import { useRun } from "@/hooks/useRun";
+import { buggySheet } from "@/lib/buggyExport";
 import { matchesListFilters } from "@/lib/filters";
 import { errorMessage } from "@/lib/errors";
+import { saveExcel } from "@/lib/excel";
+import { todayIso } from "@/lib/format";
+import { statusLabels } from "@/lib/labels";
 import s from "./style.module.css";
 
 /** "Overzicht buggy's": BuggyCardAdm grid + admin panel. */
@@ -56,6 +61,18 @@ export default function AdminBuggies() {
     } catch (err) {
       setDeleteError(errorMessage(err));
     }
+  };
+
+  const [exporting, setExporting] = useState(false);
+  const download = useRun();
+  // Every buggy, whatever the filters show. `all` alone leaves out the scrapped ones, so ask for each status.
+  const exportAll = async (): Promise<void> => {
+    setExporting(true);
+    await download.run(async () => {
+      const every = await getBuggies({ all: true, status: Object.keys(statusLabels) as BuggyStatus[] });
+      await saveExcel([buggySheet(every, window.location.origin)], `buggys-${todayIso()}.xlsx`);
+    });
+    setExporting(false);
   };
 
   return (
@@ -141,10 +158,21 @@ export default function AdminBuggies() {
                     </svg>
                   </button>
                 </div>
+                {isAdmin && (
+                  <button
+                    className={`btn btnOutline ${s.export}`}
+                    type="button"
+                    disabled={exporting}
+                    title="Alle buggy’s, ook wat de filters verbergen"
+                    onClick={() => void exportAll()}
+                  >
+                    {exporting ? "Exporteren…" : "Exporteren naar Excel"}
+                  </button>
+                )}
               </div>
             }
             loading={loading}
-            error={error ?? deleteError}
+            error={error ?? deleteError ?? download.error}
             emptyText={
               buggies?.length === 0
                 ? allBuggies?.length

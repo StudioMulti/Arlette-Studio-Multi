@@ -48,13 +48,19 @@
 
 .toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
 }
 
 .toolbar .search {
   flex: 1;
-  min-width: 0;
+  min-width: 12rem;
+}
+
+.toolbar .export {
+  flex-shrink: 0;
+  width: auto;
 }
 
 .viewToggle {
