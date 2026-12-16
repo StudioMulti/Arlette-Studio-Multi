@@ -5,7 +5,7 @@
 De app heeft drie soorten gebruikers:
 
 - **Vrijwilligers** loggen in met een code van 6 cijfers. Ze bekijken de catalogus en reserveren buggy's voor gezinnen.
-- **Techniekers** loggen in met e-mail en wachtwoord. Ze werken in de Werkplaats: buggy's klaarzetten, meegeven, terugnemen, nakijken en herstellen. Ze zien geen prijzen en geen e-mailadressen van gezinnen.
+- **Medewerkers Arlette** loggen in met e-mail en wachtwoord. Ze werken in de Werkplaats: buggy's klaarzetten, meegeven, terugnemen, nakijken en herstellen. Ze zien geen prijzen en geen e-mailadressen van gezinnen.
 - **Admins** loggen in met e-mail en wachtwoord. Ze kunnen alles: buggy's, merken, types, babytheken, accounts, bestellingen, privacyverzoeken, mailtemplates, instellingen en de kleuren van de website beheren.
 
 De code staat op GitHub, de live versie draait op `buggytheek.brussels`.
@@ -90,7 +90,7 @@ Standaard-logins na `npm run seed`:
 | Rol | Login |
 |---|---|
 | Admin | het `ADMIN_EMAIL` en `ADMIN_PASSWORD` uit `.env` |
-| Technieker | `technieker@example.com`, zelfde wachtwoord als de admin |
+| Medewerker Arlette | `technieker@example.com`, zelfde wachtwoord als de admin |
 | Vrijwilliger | code `075647` |
 
 ![Backend en frontend lokaal](docs/overdracht/lokaal-opstarten.png)
