@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { deleteStaffAccount, updateStaffAccount } from "./admins";
 import { changeMyEmail, changeMyPassword, removeMyPhoto, requestPasswordReset, resetPassword, updateMe, uploadMyPhoto } from "./auth";
+import { getCustomer, getCustomers } from "./customers";
 import { getMailTemplates, resetMailTemplate, updateMailTemplate } from "./mailTemplates";
 import { eraseOrderData, getOrder, getOrderExport, updateOrderContact } from "./orders";
 import {
@@ -59,6 +60,8 @@ describe.each([
   ["getOrder", () => getOrder(5), "GET", "/api/orders/5", undefined],
   ["getOrderExport", () => getOrderExport(5), "GET", "/api/orders/5/export", undefined],
   ["updateOrderContact", () => updateOrderContact(5, { phone: "+32470123456" }), "PATCH", "/api/orders/5", { phone: "+32470123456" }],
+  ["getCustomers", () => getCustomers(), "GET", "/api/customers", undefined],
+  ["getCustomer", () => getCustomer(5), "GET", "/api/customers/5", undefined],
   ["resetMailTemplate", () => resetMailTemplate("klaar_klant"), "DELETE", "/api/mail-templates/klaar_klant", undefined],
 ] as const)("%s", (_name, call, method, path, body) => {
   it(`sends ${method} ${path}`, async () => {

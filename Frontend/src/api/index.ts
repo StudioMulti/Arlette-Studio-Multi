@@ -7,6 +7,7 @@ export * from "./dashboard";
 export * from "./buggies";
 export * from "./rentals";
 export * from "./orders";
+export * from "./customers";
 export * from "./volunteers";
 export * from "./admins";
 export * from "./babytheken";

@@ -276,3 +276,19 @@ export interface OrderDetail {
 
 /** PATCH /api/orders/:id: at least one field, same rules as OrderRequest. */
 export type OrderContactInput = { contactName?: string; email?: string; phone?: string };
+
+/** GET /api/customers (admin only): a family, derived from its orders. Same email address = one family. */
+export interface Customer {
+  id: number;                 // id of its latest order; moves on with a new order
+  contactName: string;        // contact details of the latest order
+  email: string;
+  phone: string;
+  otherNames: string[];       // other names used with this email address; [] = none
+  orderIds: number[];         // latest first; erased orders are left out
+  lastOrderAt: string;        // ISO time
+}
+
+/** GET /api/customers/:id */
+export interface CustomerDetail extends Customer {
+  orders: OrderDetail[];
+}

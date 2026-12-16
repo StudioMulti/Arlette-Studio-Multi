@@ -1,6 +1,6 @@
-/** Lets the browser save `data` as a formatted JSON file. */
-export function saveJson(data: unknown, filename: string): void {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+/** Lets the browser save `blob` as a file. */
+export function saveBlob(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
@@ -9,4 +9,9 @@ export function saveJson(data: unknown, filename: string): void {
   link.remove();
   // Not right away: some browsers only start reading the file after the click has been handled
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Lets the browser save `data` as a formatted JSON file. */
+export function saveJson(data: unknown, filename: string): void {
+  saveBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), filename);
 }
