@@ -61,24 +61,12 @@ const shared = (contact, babytheek) => ({
   babytheekAdres: babytheek?.address ?? '',
 });
 
-/** The overview in the order mails: one block per buggy, then the total. Not an invoice. */
-function receipt(order, rentals, babytheek, volunteer) {
-  const lines = [
-    `Reservatie #${order.id} van ${formatDate(order.created_at)}`,
-    babytheek && `Babytheek: ${[babytheek.name, babytheek.address].filter(Boolean).join(', ')}`,
-    volunteer && `Vrijwilliger: ${volunteer}`,
-    `Klant: ${order.contact_name}, ${order.email}, ${order.phone}`,
-    '',
-    ...rentals.flatMap((r) => [
-      `${r.buggy_name} (${r.buggy_code})`,
-      `  ${[months(r.months), `${formatDate(r.start_date)}${r.end_date ? ` tot ${formatDate(r.end_date)}` : ''}`].filter(Boolean).join(': ')}`,
-      `  ${r.price_per_day != null ? `${euros(r.price_per_day)} per dag, ` : ''}samen ${euros(r.price)}`,
-    ]),
-    '',
-    `Totaal: ${euros(order.total_price)}`,
-  ];
-  return lines.filter((line) => line !== null && line !== undefined && line !== false).join('\n');
-}
+/** {buggies}: one block per buggy with its period and price. */
+const buggyLines = (rentals) => rentals.flatMap((r) => [
+  `${r.buggy_name} (${r.buggy_code})`,
+  `  ${[months(r.months), `${formatDate(r.start_date)}${r.end_date ? ` tot ${formatDate(r.end_date)}` : ''}`].filter(Boolean).join(': ')}`,
+  `  ${r.price_per_day != null ? `${euros(r.price_per_day)} per dag, ` : ''}samen ${euros(r.price)}`,
+]).join('\n');
 
 export async function orderPlaced(orderId) {
   const order = await db.get(`
@@ -95,7 +83,8 @@ export async function orderPlaced(orderId) {
     ...shared(order, babytheek),
     vrijwilliger: volunteer || 'een vrijwilliger',
     totaal: euros(order.total_price),
-    bon: receipt(order, rentals, babytheek, volunteer),
+    datum: formatDate(order.created_at),
+    buggies: buggyLines(rentals),
   }, { klant: order.email, babytheek, arlette });
 }
 

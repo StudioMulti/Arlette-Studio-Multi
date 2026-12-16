@@ -16,7 +16,8 @@ export const PLACEHOLDERS = {
     babytheekAdres: 'Adres van de babytheek',
     vrijwilliger: 'Vrijwilliger die de reservatie maakte',
     totaal: 'Totaalprijs',
-    bon: 'Overzicht van de reservatie: elke buggy met periode en prijs, plus het totaal',
+    datum: 'Datum waarop de reservatie gemaakt is',
+    buggies: 'Elke gereserveerde buggy met periode en prijs, onder elkaar',
   },
   rental: {
     reservering: 'Nummer van de reservatie',
@@ -32,6 +33,11 @@ export const PLACEHOLDERS = {
   },
 };
 
+/** The reservation overview in both order mails. */
+export const OVERVIEW = '## Reservatie #{reservering} van {datum}\n'
+  + 'Babytheek: {babytheek}, {babytheekAdres}\nVrijwilliger: {vrijwilliger}\nKlant: {klant}, {email}, {telefoon}\n\n'
+  + '### Buggies\n{buggies}\n\n**Totaal: {totaal}**';
+
 /** Who can receive a mail. */
 export const RECIPIENTS = ['klant', 'babytheek', 'arlette'];
 
@@ -40,13 +46,14 @@ export const MAIL_TEMPLATES = [
   {
     key: 'order_klant', group: 'order', moment: 'Reservatie gemaakt', to: ['klant'],
     subject: 'Bevestiging reservatie #{reservering}',
-    body: 'Beste {klant},\n\nWe hebben uw reservatie goed ontvangen. Hieronder vindt u een overzicht.\n\n{bon}\n\n'
+    body: 'Beste {klant},\n\nWe hebben uw reservatie goed ontvangen. Hieronder vindt u een overzicht.\n\n'
+      + `${OVERVIEW}\n\n`
       + 'Dit overzicht is geen factuur. U hoort van {babytheek} wanneer u de buggy kunt ophalen.\n\nArlette',
   },
   {
     key: 'order_staff', group: 'order', moment: 'Reservatie gemaakt', to: ['babytheek', 'arlette'],
     subject: 'Nieuwe reservatie #{reservering} ({babytheek})',
-    body: 'Nieuwe reservatie #{reservering} via {vrijwilliger} voor {klant} ({email}, {telefoon}).\n\n{bon}',
+    body: `Nieuwe reservatie #{reservering} via {vrijwilliger} voor {klant} ({email}, {telefoon}).\n\n${OVERVIEW}`,
   },
   {
     key: 'klaar_klant', group: 'rental', moment: 'Klaar om opgehaald te worden', to: ['klant'],
