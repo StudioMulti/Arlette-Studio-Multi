@@ -12,7 +12,7 @@ First release.
 
 **Volunteers** (`vrijwilliger`, log in with a 6-digit code)
 
-- Browse the available buggies with filters, or let "Bouw je buggy" pick the filters from the type of buggy and the child's age.
+- Browse the available buggies with filters, or let "Bouw uw buggy" pick the filters from the type of buggy and the child's age.
 - See the details, price per day and matching parts ("past met") of a buggy.
 - Reserve one or more buggies for a family in one order. The backend calculates the price.
 

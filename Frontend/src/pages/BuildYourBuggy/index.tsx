@@ -64,7 +64,7 @@ export default function BuildYourBuggy() {
 
   return (
     <>
-      <h1 className="visuallyHidden">Bouw je buggy</h1>
+      <h1 className="visuallyHidden">Bouw uw buggy</h1>
       <div className={s.body}>
         <Container className={s.layout}>
           {step === 1 ? (

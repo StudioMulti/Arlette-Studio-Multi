@@ -28,7 +28,7 @@ function BybInvite() {
                 <img className={s.bybLogo} src="/assets/byb/buggytheek-logo.svg" alt="Buggy Theek" />
                 <div className={s.bybText}>
                     <h2>Hulp nodig bij het kiezen?</h2>
-                    <Link className="btn" to={BYB_PATH}>Bouw je buggy</Link>
+                    <Link className="btn" to={BYB_PATH}>Bouw uw buggy</Link>
                 </div>
             </Container>
         </div>

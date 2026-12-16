@@ -31,7 +31,7 @@ export const BYB_AGES: BybChoice[] = [
   { id: "0-4j", label: "0-4 jaar", detail: "0 kg - 22 kg", icon: `${ICONS}/age-0-4j.svg` },
 ];
 
-export const BYB_PATH = "/bouw-je-buggy";
+export const BYB_PATH = "/bouw-uw-buggy";
 
 /** Catalogue URL for the wizard's choices, flagged as BYB. */
 export function bybCatalogUrl(types: string[], age: string | null): string {

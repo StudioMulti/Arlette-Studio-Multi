@@ -121,7 +121,7 @@ function AppRoutes() {
             {/* volunteers order; admins also browse the catalogue. A technieker has no prices, so no catalogue */}
             <Route element={<RequireRole role={["admin", "vrijwilliger"]} />}>
               <Route path="/catalogus" element={page(Catalog)} />
-              <Route path="/bouw-je-buggy" element={page(BuildYourBuggy)} />
+              <Route path="/bouw-uw-buggy" element={page(BuildYourBuggy)} />
               <Route path="/buggy/:id" element={page(ProductPage)} />
               <Route path="/winkelwagen" element={page(CartPage)} />
               <Route path="/winkelwagen/bevestiging" element={page(OrderResultPage)} />
