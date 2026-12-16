@@ -96,6 +96,7 @@
 
 .label {
   font-size: inherit;
+  white-space: nowrap;
 }
 
 .detail {
@@ -104,7 +105,7 @@
 
 /* ---------- text + button ---------- */
 .text {
-  flex: 1 0 auto;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -115,7 +116,6 @@
   font-size: 40px;
   font-weight: 700;
   line-height: 1.25;
-  white-space: nowrap;
 }
 
 .hint {
@@ -160,7 +160,6 @@
 
   .title {
     font-size: 32px;
-    white-space: normal;
   }
 
   .ages {
