@@ -21,6 +21,12 @@
   container-type: inline-size;
 }
 
+@container (min-width: 1350px) {
+  .choices.types {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @container (min-width: 1450px) {
   .choices.ages {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -37,8 +43,9 @@
   min-width: 0;
 }
 
+/* 3x2 once the labels fit, else 2x3 */
 .types {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 3rem 1.5rem;
 }
 
@@ -177,8 +184,9 @@
 
 }
 
+/* phones: labels may wrap again */
 @media (max-width: 520px) {
-  .types {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .label {
+    white-space: normal;
   }
 }
