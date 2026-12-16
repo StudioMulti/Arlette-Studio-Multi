@@ -50,39 +50,39 @@ Neem je de repository over, stel deze secrets dan opnieuw in.
 
 ### 2.2. Compilen
 
-Nodig: **Node 22+** en **pnpm** (`npm install -g pnpm`).
+Nodig: **Node 22+** (npm zit erbij).
 
 **Backend** (draait op http://localhost:3000):
 
 ```sh
 cd Backend
 cp .env.example .env      # vul daarna minstens ADMIN_PASSWORD en SESSION_SECRET in
-pnpm install
-pnpm seed                 # maakt een testdatabase met demodata
-pnpm dev
+npm install
+npm run seed              # maakt een testdatabase met demodata
+npm run dev
 ```
 
 **Frontend** (draait op http://localhost:5173), in een tweede terminal:
 
 ```sh
 cd Frontend
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
-Demo-logins na `pnpm seed`:
+Demo-logins na `npm run seed`:
 
 | Rol | Login |
 |---|---|
 | Admin | het `ADMIN_EMAIL` en `ADMIN_PASSWORD` uit `.env` |
 | Vrijwilliger | code `075647` |
 
-> 📷 **Afbeelding:** screenshot van twee terminals naast elkaar: links de backend (`pnpm dev`, poort 3000), rechts de frontend (poort 5173), plus de loginpagina van de app in de browser.
+> 📷 **Afbeelding:** screenshot van twee terminals naast elkaar: links de backend (`npm run dev`, poort 3000), rechts de frontend (poort 5173), plus de loginpagina van de app in de browser.
 
 **Website bouwen voor productie:**
 
 1. Zet het adres van de backend in `Frontend/.env.production` (`VITE_API_URL`, met `https://`).
-2. `cd Frontend && pnpm build`
+2. `cd Frontend && npm run build`
 3. Upload de inhoud van `Frontend/dist/` naar de webserver (of laat GitHub dit automatisch doen, zie 2.1).
 
 **Backend op de server:**
