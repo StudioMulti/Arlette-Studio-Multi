@@ -1,14 +1,10 @@
 // URL search-param codec for the catalogue filters (FilterPanel state lives in the URL).
 import type { Buggy, BuggyColor, BuggyStatus } from "@/api/types";
 import type { BuggyFilters } from "@/api/buggies";
-import { colorLabels } from "@/lib/labels";
+import { colorLabels, statusLabels } from "@/lib/labels";
 
-const STATUSES: BuggyStatus[] = [
-  "beschikbaar",
-  "uitgeleend",
-  "te_herstellen",
-  "in_reparatie",
-];
+// Every status: the backend decides which ones a user may see.
+const STATUSES = Object.keys(statusLabels) as BuggyStatus[];
 
 export const COLORS = Object.keys(colorLabels) as BuggyColor[];
 /** Kleur filter value for buggies without a colour (admin: to find and fix them). */

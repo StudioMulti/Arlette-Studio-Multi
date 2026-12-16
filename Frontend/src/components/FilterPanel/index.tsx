@@ -26,6 +26,8 @@ interface Props {
     onReset: () => void;
     /** Every buggy this user may see, unfiltered: source of the options and counts. */
     buggies: Buggy[] | null;
+    /** Admin overview: how many buggies are scrapped. `buggies` leaves those out. */
+    scrappedCount?: number;
     role: Role;
     title?: string;
     /**
@@ -59,6 +61,7 @@ export default function FilterPanel({
                                         onToggleValue,
                                         onReset,
                                         buggies,
+                                        scrappedCount,
                                         role,
                                         title = "Filters",
                                         showRepairDetail = false,
@@ -157,7 +160,9 @@ export default function FilterPanel({
                         title="Beschikbaarheid"
                         filters={statusOptions.map(({label, values}) => ({
                             name: label,
-                            amount: count((b) => values.includes(b.status)),
+                            amount: values.includes("afgeschreven")
+                                ? scrappedCount
+                                : count((b) => values.includes(b.status)),
                         }))}
                         selected={statusOptions
                             .filter(({values}) => values.some((v) => selectedStatuses.includes(v)))

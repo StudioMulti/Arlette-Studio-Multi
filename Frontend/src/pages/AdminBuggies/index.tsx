@@ -22,6 +22,8 @@ import s from "./style.module.css";
 
 /** "Overzicht buggy's": BuggyCardAdm grid + admin panel. */
 export default function AdminBuggies() {
+  const role = useAuth().user?.role ?? "technieker";
+  const isAdmin = role === "admin";
   const { filters, setFilters, toggleValue, resetFilters } = useBuggyFilters();
   const filtersKey = JSON.stringify(filters);
 
@@ -37,6 +39,11 @@ export default function AdminBuggies() {
     () => getBuggies({ all: true }),
     [],
   );
+  // `all` alone leaves out the scrapped buggies: fetched apart, only for their count in the filter.
+  const { data: scrapped, retry: retryScrapped } = useApi(
+    () => (isAdmin ? getBuggies({ all: true, status: ["afgeschreven"] }) : Promise.resolve([])),
+    [isAdmin],
+  );
 
   // Own state: the URL value is trimmed, which would eat spaces while typing.
   const [search, setSearch] = useState(filters.q ?? "");
@@ -49,8 +56,6 @@ export default function AdminBuggies() {
   };
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const { confirm, dialog } = useConfirm();
-  const role = useAuth().user?.role ?? "technieker";
-  const isAdmin = role === "admin";
   const remove = async (buggy: Buggy): Promise<void> => {
     if (!(await confirm({ text: `Buggy "${buggy.name}" verwijderen?`, confirmLabel: "Verwijderen" }))) return;
     setDeleteError(null);
@@ -58,6 +63,7 @@ export default function AdminBuggies() {
       await deleteBuggy(buggy.id);
       retry();
       retryAll();
+      retryScrapped();
     } catch (err) {
       setDeleteError(errorMessage(err));
     }
@@ -92,6 +98,7 @@ export default function AdminBuggies() {
                 resetFilters();
               }}
               buggies={allBuggies}
+              scrappedCount={scrapped?.length}
               role={role}
               title="Adminpaneel"
               showRepairDetail

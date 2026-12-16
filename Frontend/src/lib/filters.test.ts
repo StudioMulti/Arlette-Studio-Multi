@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BuggyFilters } from "@/api/buggies";
-import type { Buggy } from "@/api/types";
+import type { Buggy, BuggyStatus } from "@/api/types";
 import { publicStatusLabels, statusLabels } from "./labels";
 import { countActiveFilters, encodeFilters, failedListFilters, matchesListFilters, parseFilters } from "./filters";
 
@@ -46,6 +46,11 @@ describe("filters codec", () => {
     params.append("status", "uitgeleend");
     params.append("status", "te_herstellen");
     expect(parseFilters(params).status).toEqual(["uitgeleend", "te_herstellen"]);
+  });
+
+  it("keeps every buggy status, also the werkplaats ones", () => {
+    const status = Object.keys(statusLabels) as BuggyStatus[];
+    expect(parseFilters(encodeFilters({ status })).status).toEqual(status);
   });
 });
 
