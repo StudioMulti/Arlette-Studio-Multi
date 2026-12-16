@@ -69,7 +69,7 @@ Nodig: **Node 22+** (npm zit erbij) en **Git**.
 
 ```sh
 npm install
-npm run seed              # maakt de database + standaarddata (alleen lokaal!)
+npm run seed              # maakt de database + standaarddata
 npm run dev
 ```
 
@@ -118,7 +118,10 @@ Standaard-logins na `npm run seed`:
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | mails versturen. **Verplicht live**: anders krijgen medewerkers geen "wachtwoord vergeten"-mails |
 
 2. In de hoofdmap van het project: `npm run build` installeert de backend, `npm run serve` start hem.
-3. Bij het opstarten werkt de server de database zelf bij (migraties). Gebruik `npm run seed` **niet** op de live server: dat zet er standaarddata in.
+3. **Eerste keer**: voer in `Backend/` één keer `npm run seed` uit. Dat maakt de eerste admin-login aan (`ADMIN_EMAIL` en `ADMIN_PASSWORD` uit `.env`), samen met de standaarddata.
+4. Daarna werkt de server de database bij het opstarten zelf bij (migraties).
+
+> ⚠️ Voer `npm run seed` **nooit** opnieuw uit op de live server: het **wist alle gegevens** (buggy's, accounts, bestellingen) en zet de standaarddata terug.
 
 Zet het `.env`-bestand **nooit** op GitHub.
 
