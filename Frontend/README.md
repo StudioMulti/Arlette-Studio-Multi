@@ -69,7 +69,7 @@ The `@` import alias points to `src/`.
 
 ## Deployment
 
-1. Set `VITE_API_URL` in `.env.production`.
+1. Set `VITE_API_URL` in `.env.production`. Include `https://`. The deploy workflow uses this file too; the GitHub secret `VITE_API_URL` is obsolete.
 2. Run `pnpm build` and upload `dist/`.
 3. On Apache, `public/.htaccess` (copied into `dist/`) sends page URLs like `/catalogus` to `index.html`, but keeps missing `/api` and `/assets` URLs as 404s.
 4. The site is kept out of search results: a `noindex` meta tag in `index.html` and an `X-Robots-Tag` header in `.htaccess` (needs `mod_headers`). `public/robots.txt` allows crawling on purpose, so crawlers can read that noindex.
