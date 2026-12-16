@@ -59,7 +59,7 @@
   }
 }
 
-/* "Meer filters": merk and kleur, folded shut by default. */
+/* "Meer filters": merk, kleur and (admin) zone, folded shut by default. */
 .more {
   display: flex;
   flex-direction: column;

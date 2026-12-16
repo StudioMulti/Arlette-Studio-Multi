@@ -49,8 +49,9 @@ const STATUSES: Record<Role, BuggyStatus[]> = {
 /**
  * Catalogue filters ("filters" in Figma), filled from live data. Can be
  * minimised on mobile. Onderdeel, type, aantal kinderen, leeftijd first;
- * merk and kleur under "Meer filters" (folded shut). These six are applied
- * in the browser (matchesListFilters): the backend has no query params for them.
+ * merk and kleur under "Meer filters" (folded shut), with zone for admins. All but
+ * zone are applied in the browser (matchesListFilters): the backend has no query
+ * params for them.
  */
 export default function FilterPanel({
                                         filters,
@@ -66,7 +67,9 @@ export default function FilterPanel({
     const [open, setOpen] = useState(false);
     const {data: brands} = useApi(getBrands, []);
     // Read once: after that the user opens and closes "Meer filters" themself.
-    const [moreOpen, setMoreOpen] = useState(() => !!(filters.brands?.length || filters.colors?.length));
+    const [moreOpen, setMoreOpen] = useState(
+        () => !!(filters.brands?.length || filters.colors?.length || (showRepairDetail && filters.zone)),
+    );
     const moreId = useId();
 
     const statuses = STATUSES[role];
@@ -176,7 +179,7 @@ export default function FilterPanel({
                 {listSection("Aantal kinderen", "children", CHILDREN_OPTIONS)}
                 {listSection("Leeftijd en gewicht", "ages", AGE_OPTIONS)}
 
-                {/* Folded shut, unless a merk or kleur is already selected (e.g. from the URL). */}
+                {/* Folded shut, unless a merk, kleur or zone is already selected (e.g. from the URL). */}
                 {(brandNames.length > 0 || colors.length > 0 || showRepairDetail) && (
                     <div className={`${s.more} ${moreOpen ? s.moreOpen : ""}`}>
                         <button
@@ -212,21 +215,19 @@ export default function FilterPanel({
                                         ? [{id: NO_COLOR, label: "Geen kleur", test: (b: Buggy) => !b.color}]
                                         : []),
                                 ])}
+
+                            {showRepairDetail && zones.length > 0 && (
+                                <SidebarFilter
+                                    title="Zone"
+                                    filters={zones.map((zone) => ({name: zone, amount: count((b) => b.zone === zone)}))}
+                                    selected={filters.zone ? [filters.zone] : []}
+                                    onToggle={(zone) => onChange({zone: filters.zone === zone ? undefined : zone})}
+                                />
+                            )}
                         </div>
                         </div>
                     </div>
                 )}
-
-                {showRepairDetail && zones.length > 0 && (
-                    <SidebarFilter
-                        title="Zone"
-                        filters={zones.map((zone) => ({name: zone, amount: count((b) => b.zone === zone)}))}
-                        selected={filters.zone ? [filters.zone] : []}
-                        onToggle={(zone) => onChange({zone: filters.zone === zone ? undefined : zone})}
-                    />
-                )}
-
-
             </div>
         </form>
     );
