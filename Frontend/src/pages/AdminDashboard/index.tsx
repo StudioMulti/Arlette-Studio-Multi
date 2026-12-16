@@ -135,6 +135,16 @@ function AdminCards({ accounts }: { accounts?: Record<Role, number> }) {
           </Link>
         </div>
       </section>
+
+      <section className={s.card}>
+        <h2>Gezinnen</h2>
+        <p>Gezinnen die een buggy huurden opzoeken en hun gegevens exporteren.</p>
+        <div className={s.buttons}>
+          <Link className="btn" to="/admin/gezinnen">
+            Alle gezinnen
+          </Link>
+        </div>
+      </section>
     </>
   );
 }
