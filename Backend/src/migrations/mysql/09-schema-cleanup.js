@@ -26,6 +26,9 @@ const hasIndex = async (db, table, name) => !!(await db.get(`
 export async function up(db) {
   if (await hasColumn(db, 'buggies', 'type')) await migrateBuggies(db);
   if (await hasColumn(db, 'rentals', 'volunteer_id')) await migrateRentals(db);
+  if (!(await foreignKey(db, 'rentals', 'order_id'))) {
+    await db.exec('ALTER TABLE rentals ADD FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE');
+  }
 
   const indexes = [
     ['rentals', 'rentals_buggy_status', 'buggy_id, status'],
@@ -90,6 +93,9 @@ async function migrateRentals(db) {
 
   const fk = await foreignKey(db, 'rentals', 'volunteer_id');
   if (fk) await db.exec(`ALTER TABLE rentals DROP FOREIGN KEY \`${fk}\``);
+  // MySQL refuses MODIFY on an FK column
+  const orderFk = await foreignKey(db, 'rentals', 'order_id');
+  if (orderFk) await db.exec(`ALTER TABLE rentals DROP FOREIGN KEY \`${orderFk}\``);
   await db.exec(`
     ALTER TABLE rentals DROP COLUMN volunteer_id, DROP COLUMN contact_name, DROP COLUMN email, DROP COLUMN phone,
       DROP COLUMN end_date, DROP COLUMN days, MODIFY order_id INT NOT NULL
