@@ -14,6 +14,7 @@
     border-radius: 100px;
     background-color: var(--button-bg);
     color: var(--button-txt);
+    font-size: 14px;
     font-weight: 700;
     scale: 1;
     transition:
@@ -55,6 +56,7 @@
     border-radius: 999px;
     background-color: var(--button-bg);
     color: var(--button-txt);
+    font-size: 14px;
     transition-duration: 0.3s;
 }
 

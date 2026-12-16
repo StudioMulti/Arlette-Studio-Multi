@@ -8,15 +8,16 @@
   legend {
     margin-bottom: 0.5rem;
     padding: 0;
-    font-size: 1.25rem;
+    font-size: 20px;
   }
 }
 
-.radio {
+/* beats .fields label */
+.roles .radio {
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-size: 0.9rem;
+  font-size: 14px;
   line-height: 1.6;
   cursor: pointer;
 
@@ -64,8 +65,7 @@
   max-width: 367px;
 
   label {
-    font-size: 1.25rem;
-    font-weight: 400;
+    font-size: 20px;
   }
 }
 

@@ -14,7 +14,7 @@
 
 .month {
   font-weight: 700;
-  font-size: 1.35rem;
+  font-size: 20px;
 }
 
 .nav {
@@ -53,7 +53,7 @@
   padding-bottom: 0.4rem;
   margin-bottom: 0.4rem;
   border-bottom: 2px solid var(--calendar-txt);
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 700;
   text-align: center;
 }
@@ -69,8 +69,8 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
 
   &:hover:not(:disabled, .selected) .num {
@@ -134,5 +134,4 @@
 .rangeEnd .num {
   background-color: var(--calendar-selected-bg);
   color: var(--calendar-selected-txt);
-  font-weight: 700;
 }

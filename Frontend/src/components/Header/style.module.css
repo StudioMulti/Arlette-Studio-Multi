@@ -33,7 +33,7 @@
         border-radius: 999px;
         padding: 0.9rem 1.2rem;
         background-color: transparent;
-        font-size: 1.1rem;
+        font-size: 24px;
         width: 100%;
         min-width: 0;
     }
@@ -48,8 +48,14 @@
 
 }
 
+/* logout is regular weight in Figma */
+.userProfile :global(.btnSmall) {
+    font-weight: 400;
+}
+
 /* Name + small photo, links to /account */
 .account {
+    font-size: 14px;
     display: flex;
     align-items: center;
     gap: 0.5rem;

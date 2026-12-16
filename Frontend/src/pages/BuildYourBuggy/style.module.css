@@ -70,7 +70,7 @@
 
 .ages .choice {
   color: var(--byb-txt);
-  font-size: 20px;
+  font-size: 24px;
 }
 
 .choice:has(input:focus-visible) {
@@ -120,7 +120,7 @@
 }
 
 .detail {
-  font-size: 0.9em;
+  font-weight: 500;
 }
 
 /* ---------- text + button ---------- */
@@ -133,13 +133,13 @@
 }
 
 .title {
-  font-size: 40px;
+  font-size: 48px;
   font-weight: 700;
   line-height: 1.25;
 }
 
 .hint {
-  font-size: 20px;
+  font-size: 24px;
 }
 
 .actions {
@@ -150,6 +150,7 @@
 }
 
 .next {
+  font-size: 16px;
   width: auto;
   min-width: 170px;
   margin-top: 1rem;

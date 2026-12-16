@@ -30,6 +30,7 @@
   border-radius: 999px;
   background-color: var(--search-bg);
   font: inherit;
+  font-size: 24px;
 }
 
 /* Same width as FilterPanel and the catalogue, so the panel folds when it stacks. */

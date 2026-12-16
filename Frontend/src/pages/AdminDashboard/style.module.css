@@ -6,14 +6,10 @@
   padding: 2.5rem 0;
   text-align: center;
 
-  h1 {
-    font-size: clamp(40px, 5vw, 56px);
-  }
-
   p {
     max-width: 26em;
-    font-size: 20px;
-    font-weight: 500;
+    font-size: 24px;
+    font-weight: 600;
   }
 
   :global(.btn) {
@@ -63,16 +59,13 @@
   padding: 1.1rem;
   border-radius: 20px;
   background-color: var(--dashboard-tile-bg);
-  font-size: 14px;
+  font-size: 20px;
+  font-weight: 500;
   line-height: 1.4;
 
   h2 {
     margin-bottom: 0.25rem;
-    font-size: 18px;
-  }
-
-  p {
-    font-size: 14px;
+    font-size: 24px;
   }
 }
 
@@ -87,7 +80,6 @@
     min-width: 0;
     min-height: 44px;
     padding: 0 1.1rem;
-    font-size: 14px;
   }
 }
 
@@ -110,11 +102,9 @@
   grid-template-columns: 1fr auto;
   gap: 0.4rem 0.75rem;
   margin: 0;
-  font-size: 15px;
 
   dd {
     margin: 0;
-    font-weight: 700;
   }
 }
 
@@ -125,10 +115,6 @@
   flex-direction: column;
   gap: 1rem;
   padding: 2.5rem 0 4rem;
-
-  >h2 {
-    font-size: 32px;
-  }
 }
 
 .tiles {
@@ -163,8 +149,8 @@ a.tile {
 }
 
 .count {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 32px;
+  font-weight: 600;
 }
 
 .rows {
@@ -184,11 +170,8 @@ a.tile {
   padding: 0.9rem 1.25rem;
   border-radius: 16px;
   background-color: var(--dashboard-card-bg);
-
-  h3 {
-    font-size: 20px;
-    font-weight: 500;
-  }
+  font-size: 20px;
+  font-weight: 500;
 
   a {
     color: inherit;
@@ -201,7 +184,6 @@ a.tile {
 
 .code {
   font-family: ui-monospace, monospace;
-  font-size: 14px;
 }
 
 .selectWrap {
@@ -218,8 +200,6 @@ a.tile {
   border: 2px solid transparent;
   border-radius: 999px;
   font: inherit;
-  font-size: 14px;
-  font-weight: 500;
   cursor: pointer;
 
   &:hover,

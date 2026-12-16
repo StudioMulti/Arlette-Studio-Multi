@@ -4,7 +4,8 @@
 
 .title {
   padding-bottom: 1.5rem;
-  font-size: 1.75rem;
+  font-size: 24px;
+  font-weight: 600;
 }
 
 .form {
@@ -22,7 +23,8 @@
     background-color: var(--bg-light);
     border: 3px solid var(--input-border);
     border-radius: 2px;
-    font-size: 1.3rem;
+    font-size: 20px;
+    font-weight: 500;
   }
 
   select {
@@ -37,7 +39,7 @@
 
   label,
   legend {
-    font-size: 1.4rem;
+    font-size: 20px;
     font-weight: 500;
   }
 }
@@ -141,7 +143,8 @@
   border: 3px solid var(--input-border-accent);
   border-radius: 12px;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 14px;
+  font-weight: 500;
   resize: vertical;
 }
 
@@ -193,7 +196,7 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    font-size: 1rem;
+    font-size: 14px;
     font-weight: 400;
     cursor: pointer;
   }
@@ -253,8 +256,8 @@
     border: 3px solid var(--accent-pink);
     border-radius: 999px;
     color: var(--accent-pink);
-    font-size: 1rem;
-    font-weight: 400;
+    font-size: 14px;
+    font-weight: 500;
   }
 
   .form & input:checked+label {
@@ -280,7 +283,7 @@
   height: 90px;
   border-width: 3px;
   border-radius: 999px;
-  font-size: 1.5rem;
+  font-size: 20px;
   scale: 1;
 }
 

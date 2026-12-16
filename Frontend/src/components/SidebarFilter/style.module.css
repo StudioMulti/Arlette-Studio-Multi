@@ -31,7 +31,7 @@
     justify-content: space-between;
     align-items: center;
     position: relative;
-    font-weight: 600;
+    font-size: 21px;
     cursor: pointer;
 
     &:focus-visible {

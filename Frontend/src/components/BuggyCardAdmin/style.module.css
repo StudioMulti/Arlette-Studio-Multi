@@ -52,13 +52,12 @@
   overflow-wrap: break-word;
 
   h3 {
-    font-size: 1.6rem;
-    font-weight: 400;
+    font-size: 32px;
     line-height: 1.2;
   }
 
   p {
-    font-size: 0.95rem;
+    font-size: 14px;
   }
 }
 
@@ -99,7 +98,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 3rem;
-  font-size: 0.95rem;
+  font-size: 14px;
+  font-weight: 500;
 
   dt {
     font-weight: 700;

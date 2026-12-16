@@ -68,12 +68,12 @@
 }
 
 .name {
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 400;
 }
 
 .brand {
-  font-size: 0.85rem;
+  font-size: 14px;
   color: var(--txt-dark);
 }
 

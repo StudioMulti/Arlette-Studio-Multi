@@ -75,7 +75,6 @@
   /* Stays in the content column even when "Terug" is hidden */
   h1 {
     grid-column: 2;
-    font-size: clamp(44px, 5vw, 70px);
     line-height: 1.15;
   }
 }
@@ -193,12 +192,19 @@
 
   legend {
     padding: 0 0 1.25rem;
-    font-size: 1.9rem;
+    font-size: 32px;
+    font-weight: 600;
+  }
+
+  label {
+    font-size: 24px;
     font-weight: 600;
   }
 
   input:not([type="color"]) {
     height: 38px;
+    font-size: 20px;
+    font-weight: 500;
   }
 }
 
@@ -213,7 +219,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  font-size: 0.85rem;
+  font-size: 14px;
 
   input[type="color"] {
     appearance: none;

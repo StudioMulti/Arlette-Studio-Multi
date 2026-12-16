@@ -24,11 +24,6 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 0.5rem;
-
-  h2 {
-    font-size: 2rem;
-    font-weight: 600;
-  }
 }
 
 .reset {
@@ -79,7 +74,6 @@
   gap: 0.6rem;
   padding: 0.25rem 0.5rem;
   cursor: pointer;
-  font-weight: 600;
   text-decoration: underline;
 
   &:focus-visible {

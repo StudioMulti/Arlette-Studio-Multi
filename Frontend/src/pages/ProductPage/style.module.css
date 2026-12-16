@@ -48,13 +48,12 @@
   row-gap: 0.5rem;
 
   h1 {
-    font-size: 2.75rem;
-    font-weight: 600;
     line-height: 1.1;
   }
 
   p {
-    font-size: 1.75rem;
+    font-size: 32px;
+    font-weight: 600;
   }
 
   :global(.chip) {
@@ -76,7 +75,6 @@
 /* "Vanaf €7/maand": plain text above the fold-outs */
 .price {
   padding-bottom: 1rem;
-  font-size: 20px;
 }
 
 /* Middle column: "Specificaties" / "Omschrijving" fold-outs.
@@ -263,11 +261,6 @@ img.check {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-
-  > h3 {
-    font-size: 1.5rem;
-    font-weight: 600;
-  }
 }
 
 .months {
@@ -399,7 +392,8 @@ img.check {
 
   h2 {
     padding-bottom: 2.5rem;
-    font-size: 2rem;
+    font-size: 48px;
+    font-weight: 700;
   }
 }
 
