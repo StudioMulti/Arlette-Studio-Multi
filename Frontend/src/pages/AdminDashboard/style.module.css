@@ -327,9 +327,9 @@ a.tile {
   }
 }
 
-/* secondary action: outline only */
+/* secondary action: outline on cream */
 .warningOff {
-  background-color: transparent;
+  background-color: var(--button-secondary-bg);
   color: var(--button-bg);
 }
 
