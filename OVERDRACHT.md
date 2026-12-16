@@ -69,7 +69,7 @@ Nodig: **Node 22+** (npm zit erbij) en **Git**.
 
 ```sh
 npm install
-npm run seed              # maakt de database + demodata (alleen lokaal!)
+npm run seed              # maakt de database + standaarddata (alleen lokaal!)
 npm run dev
 ```
 
@@ -88,7 +88,7 @@ npm run dev
 
 Na een wijziging aan `VITE_API_URL` moet je `npm run dev` opnieuw starten.
 
-Demo-logins na `npm run seed`:
+Standaard-logins na `npm run seed`:
 
 | Rol | Login |
 |---|---|
@@ -118,7 +118,7 @@ Demo-logins na `npm run seed`:
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | mails versturen. **Verplicht live**: anders krijgen medewerkers geen "wachtwoord vergeten"-mails |
 
 2. In de hoofdmap van het project: `npm run build` installeert de backend, `npm run serve` start hem.
-3. Bij het opstarten werkt de server de database zelf bij (migraties). Gebruik `npm run seed` **niet** op de live server: dat zet er demodata in.
+3. Bij het opstarten werkt de server de database zelf bij (migraties). Gebruik `npm run seed` **niet** op de live server: dat zet er standaarddata in.
 
 Zet het `.env`-bestand **nooit** op GitHub.
 
