@@ -2,8 +2,6 @@
 
 ## 1. Inleiding
 
-Dit document is de overdracht van het project **Arlette Buggytheek**, een webapp om buggy's uit te lenen aan gezinnen.
-
 De app heeft drie soorten gebruikers:
 
 - **Vrijwilligers** loggen in met een code van 6 cijfers. Ze bekijken de catalogus en reserveren buggy's voor gezinnen.
@@ -16,7 +14,7 @@ De code staat op GitHub, de live versie draait op `buggytheek.brussels`.
 
 ## 2. De app
 
-- **Live website**: `<VUL AAN: https://buggytheek.brussels ?>`
+- **Live website**: `https://buggytheek.brussels`
 - **Backend (API)**: `https://api.buggytheek.brussels`
 - **Hosting**: Combell
 
@@ -38,7 +36,7 @@ Toegang krijgen:
 1. Maak een account op [github.com](https://github.com/signup).
 2. Vraag de eigenaar om je toe te voegen als *collaborator*, of om de repository naar jullie eigen account/organisatie over te dragen (*Settings → Transfer ownership*).
 
-> 📷 **Afbeelding:** screenshot van de GitHub-repository (startpagina met mappen `Frontend/`, `Backend/` en de README), met het tabblad *Settings* omcirkeld.
+![GitHub-repository](docs/overdracht/github-repo.png)
 
 Automatisch online zetten: bij elke wijziging in `Frontend/` op de branch `main` bouwt GitHub de website en zet ze op de server (`.github/workflows/deploy.yml`). Daarvoor zijn deze **secrets** nodig in *Settings → Secrets and variables → Actions*:
 
@@ -46,7 +44,7 @@ Automatisch online zetten: bij elke wijziging in `Frontend/` op de branch `main`
 
 Neem je de repository over, stel deze secrets dan opnieuw in.
 
-> 📷 **Afbeelding:** screenshot van *Settings → Secrets and variables → Actions* met de drie SSH-secrets zichtbaar (zonder waarden).
+![GitHub Actions secrets](docs/overdracht/github-secrets.png)
 
 ### 2.2. Compilen
 
@@ -96,7 +94,7 @@ Standaard-logins na `npm run seed`:
 | Technieker | `technieker@example.com`, zelfde wachtwoord als de admin |
 | Vrijwilliger | code `075647` |
 
-> 📷 **Afbeelding:** screenshot van twee terminals naast elkaar: links de backend (`npm run dev`, poort 3000), rechts de frontend (poort 5173), plus de loginpagina van de app in de browser.
+![Backend en frontend lokaal](docs/overdracht/lokaal-opstarten.png)
 
 #### Website bouwen voor productie
 
@@ -112,7 +110,7 @@ Standaard-logins na `npm run seed`:
 
 | Variabele | Waarvoor |
 |---|---|
-| `TRUST_PROXY` | `1` achter Combell/nginx (nooit `true`) |
+| `TRUST_PROXY` | `1` achter Combell/nginx |
 | `DB_ENGINE` | `sqlite` (standaard) of `mysql` met `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`. De MySQL-database moet al bestaan. |
 | `UPLOAD_DIR` | map voor foto's (standaard `data/uploads`), neem die mee in back-ups |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | mails versturen. **Verplicht live**: anders krijgen medewerkers geen "wachtwoord vergeten"-mails |
@@ -125,11 +123,15 @@ Standaard-logins na `npm run seed`:
 
 Zet het `.env`-bestand **nooit** op GitHub.
 
-> 📷 **Afbeelding:** screenshot van een ingevuld `.env`-bestand met de geheime waarden onleesbaar gemaakt.
+![Ingevuld .env-bestand](docs/overdracht/env-bestand.png)
 
 **Zonder code aan te passen** kan een admin in de app zelf: mailteksten, algemene instellingen, kleuren van de website, accounts, buggy's, merken, types en babytheken beheren.
 
-> 📷 **Afbeelding:** twee screenshots: (1) het admin-dashboard (`/admin`) met de knop *Aanpassen* bij de instellingen omcirkeld; (2) de bovenkant van de pagina *Overzicht website* (`/admin/website`) met de blokken *Instellingen* en *Kleuren*; (3) het blok *E-mails* onderaan dezelfde pagina (rechtstreeks via `/admin/website#emails`).
+![Admin-dashboard](docs/overdracht/admin-dashboard.png)
+
+![Instellingen en kleuren](docs/overdracht/website-instellingen.png)
+
+![E-mails](docs/overdracht/website-emails.png)
 
 Meer technische details: [`README.md`](README.md), [`Backend/README.md`](Backend/README.md), [`Frontend/README.md`](Frontend/README.md). Openstaande taken: [`Backend/TASKS.md`](Backend/TASKS.md), [`Frontend/TASKS.md`](Frontend/TASKS.md).
 
@@ -137,4 +139,8 @@ Meer technische details: [`README.md`](README.md), [`Backend/README.md`](Backend
 
 ## 3. Dankwoord
 
-`<VUL AAN>`
+Bedankt aan Arlette voor het vertrouwen en de fijne samenwerking. Jullie uitleg over de werking van de buggytheek, de vrijwilligers en de werkplaats heeft ons enorm geholpen om een app te bouwen die echt aansluit bij de praktijk.
+
+Ook dank aan iedereen die tijdens het project feedback gaf en de app mee heeft getest. Dankzij jullie opmerkingen is de app een stuk duidelijker en gebruiksvriendelijker geworden.
+
+We hopen dat de app het uitlenen van buggy's eenvoudiger maakt en dat hij nog lang veel gezinnen mag helpen. Veel succes ermee!
