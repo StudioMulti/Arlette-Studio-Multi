@@ -129,7 +129,7 @@ Zet het `.env`-bestand **nooit** op GitHub.
 
 **Zonder code aan te passen** kan een admin in de app zelf: mailteksten, algemene instellingen, kleuren van de website, accounts, buggy's, merken, types en babytheken beheren.
 
-> 📷 **Afbeelding:** twee screenshots: (1) het admin-dashboard (`/admin`) met de knop *Aanpassen* bij de instellingen omcirkeld; (2) de pagina *Overzicht website* (`/admin/website`) waar die knop naartoe leidt, met de onderdelen voor instellingen, kleuren en *E-mails* aangeduid (eventueel een full-page screenshot, de pagina is lang).
+> 📷 **Afbeelding:** twee screenshots: (1) het admin-dashboard (`/admin`) met de knop *Aanpassen* bij de instellingen omcirkeld; (2) de bovenkant van de pagina *Overzicht website* (`/admin/website`) met de blokken *Instellingen* en *Kleuren*; (3) het blok *E-mails* onderaan dezelfde pagina (rechtstreeks via `/admin/website#emails`).
 
 Meer technische details: [`README.md`](README.md), [`Backend/README.md`](Backend/README.md), [`Frontend/README.md`](Frontend/README.md). Openstaande taken: [`Backend/TASKS.md`](Backend/TASKS.md), [`Frontend/TASKS.md`](Frontend/TASKS.md).
 
