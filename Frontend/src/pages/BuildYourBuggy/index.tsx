@@ -64,7 +64,7 @@ export default function BuildYourBuggy() {
 
   return (
     <>
-      <h1 className="visuallyHidden">Bouw uw buggy</h1>
+      <h1 className="visuallyHidden">Bouw je buggy</h1>
       <div className={s.body}>
         <Container className={s.layout}>
           {step === 1 ? (
@@ -78,7 +78,7 @@ export default function BuildYourBuggy() {
                 variant="types"
               />
               <div className={s.text}>
-                <h2 className={s.title}>Welk type buggy heeft u nodig?</h2>
+                <h2 className={s.title}>Welk type buggy heb je nodig?</h2>
                 <p className={s.hint}>Klik op een of meer types om verder te gaan</p>
                 <button
                   type="button"
@@ -101,8 +101,8 @@ export default function BuildYourBuggy() {
                 variant="ages"
               />
               <div className={s.text}>
-                <h2 className={s.title}>Wat is de leeftijd van uw kind(eren)</h2>
-                <p className={s.hint}>Indien u meerdere kinderen heeft, selecteer de leeftijd van de oudste</p>
+                <h2 className={s.title}>Wat is de leeftijd van je kind(eren)?</h2>
+                <p className={s.hint}>Heb je meerdere kinderen? Selecteer de leeftijd van de oudste</p>
                 <div className={s.actions}>
                   <button
                     type="button"

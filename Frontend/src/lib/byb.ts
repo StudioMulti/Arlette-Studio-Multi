@@ -13,7 +13,7 @@ export interface BybChoice {
 
 const ICONS = "/assets/byb";
 
-/** Step 1, "Welk type buggy heeft u nodig?": one or more. */
+/** Step 1, "Welk type buggy heb je nodig?": one or more. */
 export const BYB_TYPES: BybChoice[] = [
   { id: "draagmand_onderstel", label: "Plooibuggy (draagmand)", icon: `${ICONS}/type-draagmand.svg` },
   { id: "plooibuggy", label: "Plooibuggy (zitje)", icon: `${ICONS}/type-zitje.svg` },
@@ -23,7 +23,7 @@ export const BYB_TYPES: BybChoice[] = [
   { id: "duo_zitjes", label: "Duobuggy (zitje x2)", icon: `${ICONS}/type-duo-zitjes.svg` },
 ];
 
-/** Step 2, "Wat is de leeftijd van uw kind(eren)": one (the oldest child). */
+/** Step 2, "Wat is de leeftijd van je kind(eren)?": one (the oldest child). */
 export const BYB_AGES: BybChoice[] = [
   { id: "0-8m", label: "0-8 maanden", detail: "0 kg - 15 kg", icon: `${ICONS}/age-0-8m.svg` },
   { id: "8-18m", label: "8-18 maanden", detail: "15 kg - 22 kg", icon: `${ICONS}/age-8-18m.svg` },
@@ -31,7 +31,7 @@ export const BYB_AGES: BybChoice[] = [
   { id: "0-4j", label: "0-4 jaar", detail: "0 kg - 22 kg", icon: `${ICONS}/age-0-4j.svg` },
 ];
 
-export const BYB_PATH = "/bouw-uw-buggy";
+export const BYB_PATH = "/bouw-je-buggy";
 
 /** Catalogue URL for the wizard's choices, flagged as BYB. */
 export function bybCatalogUrl(types: string[], age: string | null): string {

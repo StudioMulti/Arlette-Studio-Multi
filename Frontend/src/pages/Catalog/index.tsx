@@ -28,7 +28,7 @@ function BybInvite() {
                 <img className={s.bybLogo} src="/assets/byb/buggytheek-logo.svg" alt="Buggy Theek" />
                 <div className={s.bybText}>
                     <h2>Hulp nodig bij het kiezen?</h2>
-                    <Link className="btn" to={BYB_PATH}>Bouw uw buggy</Link>
+                    <Link className="btn" to={BYB_PATH}>Bouw je buggy</Link>
                 </div>
             </Container>
         </div>
@@ -45,7 +45,7 @@ function BybBanner({ filters }: { filters: BuggyFilters }) {
         <div className={s.bybBanner}>
             <Container className={s.bybInner}>
                 <img className={s.bybLogo} src="/assets/byb/buggytheek-logo.svg" alt="Buggy Theek" />
-                <ul className={s.bybChoices} aria-label="Uw keuzes">
+                <ul className={s.bybChoices} aria-label="Je keuzes">
                     {chosen.map((c) => (
                         <li key={c.id}>
                             <img src={c.icon} alt="" />
@@ -54,7 +54,7 @@ function BybBanner({ filters }: { filters: BuggyFilters }) {
                     ))}
                 </ul>
                 <div className={s.bybText}>
-                    <h2>Uw keuzes</h2>
+                    <h2>Je keuzes</h2>
                     <Link className="btn" to={BYB_PATH}>Doe de test opnieuw</Link>
                 </div>
             </Container>
@@ -106,7 +106,7 @@ export default function Catalog() {
                             {buggies !== null && buggies.length === 0 && (
                                 <p className={s.message}>
                                     {filters.byb
-                                        ? "Geen buggy’s die precies passen bij uw keuzes."
+                                        ? "Geen buggy’s die precies passen bij je keuzes."
                                         : allBuggies?.length
                                             ? "Geen buggy’s gevonden. Pas de filters of zoekterm aan."
                                             : "Nog geen buggy’s."}

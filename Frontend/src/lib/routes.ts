@@ -18,7 +18,7 @@ const PAGE_TITLES: [pattern: RegExp, title: string][] = [
   [/^\/wachtwoord-vergeten\/verzonden$/, "Controleer uw e-mail"],
   [/^\/wachtwoord-herstellen$/, "Nieuw wachtwoord instellen"],
   [/^\/catalogus$/, "Catalogus"],
-  [/^\/bouw-uw-buggy$/, "Bouw uw buggy"],
+  [/^\/bouw-je-buggy$/, "Bouw je buggy"],
   [/^\/buggy\/[^/]+$/, "Buggy"],
   [/^\/winkelwagen\/bevestiging$/, "Reservatie"],
   [/^\/winkelwagen$/, "Winkelwagen"],
