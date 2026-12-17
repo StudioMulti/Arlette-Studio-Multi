@@ -4,7 +4,41 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.0.0] - Unreleased
+## [1.1.0] - 2026-12-17
+
+### Added
+
+- Admins can export all buggies to Excel (no rental or family data).
+- "Gezinnen" page for admins (`/admin/gezinnen`): look up families, grouped by email address, and export one family's data to Excel.
+- Email editor with bold, italic and headings. Emails are now sent as HTML, with a plain text version.
+- Email texts: `{datum}` and `{buggies}` replace `{bon}`. Saved texts that use `{bon}` are converted automatically.
+- Seed data: the real buggy inventory, with a photo per model.
+- [OVERDRACHT.md](OVERDRACHT.md), the handover document for the client.
+
+### Changed
+
+- The website, error messages and default emails address people informally (je/jij).
+- "Bouw uw buggy" is now "Bouw je buggy", at `/bouw-je-buggy`. The old address no longer works.
+- Searching buggies matches every word separately, so an ID, name and brand can be combined ("Bugaboo ONBUG001").
+- Buggy overview: the cards in grid view have the same background as in list view, the zone filter moved under "Meer filters", and the title above the list is gone.
+- Secondary buttons have a cream background, and primary buttons a white border on hover.
+- The logo in the catalogue banner lines up with the left edge of the page.
+
+### Fixed
+
+- The status filter in the buggy overview works for every status, and "Afgeschreven" shows the real number of scrapped buggies.
+
+### Deployment
+
+- **Deploy the backend before the frontend.** The "Gezinnen" page needs a new endpoint. A push to `main` that changes `Frontend/` deploys the frontend automatically.
+- The backend runs one new migration when it starts (`{bon}` in saved email texts).
+- Email texts and selling points that an admin saved keep their own wording, so they may still say "u".
+
+### Known limitations
+
+- The root `serve` script runs the seed, which **clears the database and fills it with the seed data at every start**. It must be changed before real data is kept.
+
+## [1.0.0] - 2026-12-16
 
 First release.
 
@@ -12,7 +46,7 @@ First release.
 
 **Volunteers** (`vrijwilliger`, log in with a 6-digit code)
 
-- Browse the available buggies with filters, or let "Bouw je buggy" pick the filters from the type of buggy and the child's age.
+- Browse the available buggies with filters, or let "Bouw uw buggy" pick the filters from the type of buggy and the child's age.
 - See the details, price per day and matching parts ("past met") of a buggy.
 - Reserve one or more buggies for a family in one order. The backend calculates the price.
 
@@ -27,8 +61,6 @@ First release.
 
 - Do everything in the Werkplaats, plus cancel a rental before pickup and scrap a buggy. Scrapping can be undone for 14 days, then the buggy is deleted.
 - Browse the catalogue and place orders.
-- Export all buggies to Excel (no rental or family data).
-- Look up families ("Gezinnen", grouped by email address) and export one family's data to Excel.
 - Manage buggies, brands, buggy types with their passport checklists, babytheken, and the accounts of volunteers, techniekers and admins.
 - Manage the rental settings (buffer, longest period, minimum price), the website colours, the selling points on the product page, and the text and recipients of the emails.
 
