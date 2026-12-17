@@ -40,7 +40,7 @@
   background-color: var(--dashboard-card-bg);
 }
 
-/* rental tabs: the search pill, dark border; a pink cross clears it */
+/* rental tabs: the search pill, theme blue border; a pink cross clears it */
 .search {
   box-sizing: border-box;
   display: flex;
@@ -49,7 +49,7 @@
   max-width: 690px;
   margin-bottom: 1.25rem;
   padding: 0 0.4rem 0 1.2rem;
-  border: 2px solid var(--txt-dark);
+  border: 2px solid var(--input-border);
   border-radius: 999px;
   background-color: var(--search-bg);
 
