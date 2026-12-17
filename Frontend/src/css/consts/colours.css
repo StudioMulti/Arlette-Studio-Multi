@@ -61,7 +61,7 @@
     --button-bg: var(--accent-pink);
     --button-txt: var(--cream);
 
-    --button-hover-border: var(--button-txt);
+    --button-hover-border: var(--white);
     --button-hover-bg: var(--button-bg);
     --button-hover-txt: var(--button-txt);
 
