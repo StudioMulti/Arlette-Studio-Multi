@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.1] - 2026-12-17
+
+### Fixed
+
+- "Werkplaats": the search bar has the theme's blue border, like the other input fields.
+
+### Deployment
+
+- Only the frontend changed since 1.2.0. A push to `main` that changes `Frontend/` deploys the frontend automatically.
+
 ## [1.2.0] - 2026-12-17
 
 ### Added
