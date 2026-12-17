@@ -24,7 +24,7 @@ function BuggyGrid({ buggies }: { buggies: Buggy[] }) {
 function BybInvite() {
     return (
         <div className={s.bybBanner}>
-            <Container className={`${s.bybInner} ${s.bybInvite}`}>
+            <Container className={s.bybInner}>
                 <img className={s.bybLogo} src="/assets/byb/buggytheek-logo.svg" alt="Buggy Theek" />
                 <div className={s.bybText}>
                     <h2>Hulp nodig bij het kiezen?</h2>

@@ -34,9 +34,11 @@
   background: var(--byb-hero-bg);
 }
 
+/* logo on the container's left edge, text on the right */
 .bybInner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 2rem;
   padding-block: 1rem 2rem;
 }
@@ -95,12 +97,6 @@
 
 .seeAlso {
   margin-top: 4rem;
-}
-
-/* invite: logo and question side by side, centred */
-.bybInvite {
-  justify-content: center;
-  gap: 4rem;
 }
 
 @media (max-width: 800px) {
