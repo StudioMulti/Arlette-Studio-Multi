@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.2] - 2026-12-17
+
+### Fixed
+
+- "Overzicht website", "E-mails": the "Standaardtekst terugzetten" button is wide enough for its label.
+- The root `serve` script no longer runs the seed, so a start no longer clears the database.
+
+### Deployment
+
+- A push to `main` that changes `Frontend/` deploys the frontend automatically.
+- Backend: no code changes. If the server starts with `npm run serve`, update the root `package.json` there **before the next restart**: the old version clears the database.
+
 ## [1.2.1] - 2026-12-17
 
 ### Fixed

@@ -129,7 +129,7 @@ Standaard-logins na `npm run seed`:
 
 > ⚠️ Voer `npm run seed` **nooit** opnieuw uit op de live server: het **wist alle gegevens** (buggy's, accounts, bestellingen) en zet de standaarddata terug.
 
-> ⚠️ Gebruik `npm run serve` (hoofdmap) **niet** met echte gegevens. Dat script voert bij **elke start** eerst de seed uit en wist dus ook alles. Controleer welk startcommando bij de hosting is ingesteld: staat daar `npm run serve`, vervang het dan door `cd Backend && node src/server.js` vóór jullie echte gegevens invoeren.
+> ⚠️ `npm run serve` (hoofdmap) is pas veilig **vanaf versie 1.2.2**. In oudere versies voert dat script bij **elke start** eerst de seed uit en wist het dus ook alles. Controleer dat de `package.json` in de hoofdmap op de server bijgewerkt is vóór jullie echte gegevens invoeren.
 
 **Voorbeelddata opruimen**, na de eerste seed en vóór het eerste echte gebruik:
 
@@ -175,7 +175,7 @@ Controleer één keer in het controlepaneel van Combell of deze drie zaken in de
 
 1. Lees in [`CHANGELOG.md`](CHANGELOG.md) het stuk *Deployment* van de nieuwe versie.
 2. Maak zelf een extra back-up (zie 2.3).
-3. **Eerst de backend**: zet de nieuwe code op de server, voer `npm run build` uit in de hoofdmap en herstart de server (`node src/server.js` in `Backend/`, **niet** `npm run serve`).
+3. **Eerst de backend**: zet de nieuwe code op de server, voer `npm run build` uit in de hoofdmap en herstart de server (`npm run serve` in de hoofdmap, of `node src/server.js` in `Backend/`).
 4. Controleer of `https://api.buggytheek.brussels/api/health` het antwoord `{"status":"ok"}` geeft.
 5. **Daarna de frontend**: zet de code op de branch `main`. GitHub zet de website dan zelf online. Op het tabblad *Actions* zie je of dat gelukt is.
 

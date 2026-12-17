@@ -485,7 +485,8 @@ Backend halves of the 🔗 items in "5. Feedback web 12/12" in `Frontend/TASKS.m
 - [x] ~~Optional: `overdue` flag on `StaffRental`~~ Not needed: the frontend already shows "Te laat terug" from `endDate`. Was: `overdue` flag on `StaffRental` (endDate < today, not returned), if the frontend shouldn't compute "Te laat" itself.
 
 ### Before 1.0.0 goes live
-- [ ] **`serve` wipes the database.** The root `package.json` script runs the seed at every start. Only start the server there, and add a safe way to create the first admin.
+- [x] **`serve` wiped the database.** Fixed in 1.2.2: the root `package.json` script only starts the server.
+- [ ] Add a safe way to create the first admin (now only `npm run seed`, which clears the database).
 
 ### 13. Security improvements (open)
 Known and accepted for now (code review, December 2026). The frontend half is in "Open issues (GDPR / AVG)" in `Frontend/TASKS.md`.
