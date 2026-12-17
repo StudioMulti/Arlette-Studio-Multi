@@ -225,8 +225,8 @@ De volledige lijst voor ontwikkelaars, met voorgestelde oplossingen: "Security i
 
 ## 5. Hulp nodig?
 
-- Contactpersoon bij problemen: **[in te vullen]**
-- Beschikbaar tot: **[in te vullen]**
+- Contactpersoon bij problemen: Joachim Gautama
+- Beschikbaar tot: 24 december 2026
 - Problemen met hosting, domeinnaam of mailbox: de klantendienst van Combell.
 
 ---
