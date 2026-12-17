@@ -264,10 +264,19 @@
     background-color: var(--accent-pink);
     color: var(--button-txt);
   }
+
+  .form & input:focus-visible+label {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 }
 
 .albumNote {
   opacity: 0.7;
+}
+
+.albumNote + .pills {
+  padding-top: 0.6rem;
 }
 
 .actions {

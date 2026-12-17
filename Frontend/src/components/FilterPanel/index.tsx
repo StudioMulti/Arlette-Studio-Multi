@@ -1,7 +1,7 @@
 import {useId, useState} from "react";
 import type {Buggy, BuggyStatus, Role} from "@/api/types";
 import type {BuggyFilters} from "@/api/buggies";
-import {getBrands} from "@/api";
+import {getBrands, getBuggyCategories, getBuggyTypes} from "@/api";
 import {useApi} from "@/hooks/useApi";
 import {
     AGE_OPTIONS,
@@ -9,8 +9,7 @@ import {
     COLORS,
     NO_COLOR,
     countActiveFilters,
-    PART_OPTIONS,
-    TYPE_OPTIONS,
+    partLabel,
     type FilterOption,
     type ListFilterKey,
 } from "@/lib/filters";
@@ -69,6 +68,8 @@ export default function FilterPanel({
     const bodyId = useId();
     const [open, setOpen] = useState(false);
     const {data: brands} = useApi(getBrands, []);
+    const {data: types} = useApi(getBuggyTypes, []);
+    const {data: categories} = useApi(getBuggyCategories, []);
     // Read once: after that the user opens and closes "Meer filters" themself.
     const [moreOpen, setMoreOpen] = useState(
         () => !!(filters.brands?.length || filters.colors?.length || (showRepairDetail && filters.zone)),
@@ -97,6 +98,20 @@ export default function FilterPanel({
             ...(filters.brands ?? []),
         ]),
     ].sort(compareNl);
+    // "Onderdeel": types from GET /api/buggy-types, same idea.
+    const parts = [
+        ...new Set([
+            ...(types ?? []).map((t) => t.name),
+            ...(buggies ?? []).map((b) => b.type),
+            ...(filters.parts ?? []),
+        ]),
+    ]
+        .map((type) => ({id: type, label: partLabel(type), test: (b: Buggy) => b.type === type}))
+        .sort((a, b) => compareNl(a.label, b.label));
+    // "Type buggy", oldest first: keeps the designed order, new ones come last.
+    const categoryOptions = [...(categories ?? [])]
+        .sort((a, b) => a.id - b.id)
+        .map(({key, name}) => ({id: key, label: name, test: (b: Buggy) => b.categories.includes(key)}));
     // Only colours some buggy has (or that are selected), in the fixed order.
     const colors = COLORS.filter(
         (c) => buggies?.some((b) => b.color === c) || filters.colors?.includes(c),
@@ -179,8 +194,8 @@ export default function FilterPanel({
                     />
                 )}
 
-                {listSection("Onderdeel", "parts", PART_OPTIONS)}
-                {listSection("Type buggy", "types", TYPE_OPTIONS)}
+                {listSection("Onderdeel", "parts", parts)}
+                {listSection("Type buggy", "types", categoryOptions)}
                 {listSection("Aantal kinderen", "children", CHILDREN_OPTIONS)}
                 {listSection("Leeftijd en gewicht", "ages", AGE_OPTIONS)}
 

@@ -8,7 +8,7 @@ import { matchesRental } from "./search";
 // Smoke test: every tab renders as the same table, without intake ids or phone links
 
 const buggy = (over: Partial<Buggy>): Buggy => ({
-  id: 1, code: "PLBUG001", intakeId: "IN-77", name: "Belino Prima", type: "plooibuggy",
+  id: 1, code: "PLBUG001", intakeId: "IN-77", name: "Belino Prima", type: "plooibuggy", categories: [],
   brand: "Belino", model: "", color: null, seatType: null, status: "beschikbaar",
   zone: "1A", maxWeightKg: 15, maxRentalMonths: 12, compatibleWith: [],
   pricePerDay: 100, description: "", images: [], needsRepair: false, needsCleaning: false,

@@ -150,6 +150,14 @@ const theme = {
   accent2: '#95CBBD',
 };
 
+// "Type buggy" per buggy type
+const categories = {
+  plooibuggy: ['plooibuggy'],
+  onderstel: ['draagmand_onderstel', 'zitje_onderstel'],
+  draagmand: ['draagmand_onderstel'],
+  zitje: ['zitje_onderstel'],
+};
+
 const passwordHash = await bcrypt.hash(env.admin.password, 12);
 
 // TODO before real data: the root package.json `serve` script runs this seed, so every server start wipes the database
@@ -195,7 +203,7 @@ await db.transaction(async () => {
     pricePerDay, compatible, image]] of buggies.entries()) {
     const { id } = await createBuggy({
       intakeId: `INT-${String(i + 1).padStart(3, '0')}`,
-      name, type, brand, model, color, seatType, status, zone, maxWeightKg, maxRentalMonths, pricePerDay,
+      name, type, categories: categories[type], brand, model, color, seatType, status, zone, maxWeightKg, maxRentalMonths, pricePerDay,
       description: `${brand} ${model}.`,
       compatibleWith: compatible.map((j) => buggyIds[j]),
     });

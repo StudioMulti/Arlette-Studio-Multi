@@ -9,6 +9,7 @@ import { finishReturnedRental } from '../models/rentals.js';
 import { rentalStep } from '../services/notify.js';
 import { findBrandByName } from '../models/brands.js';
 import { findTypeByName } from '../models/types.js';
+import { listCategories } from '../models/categories.js';
 import * as Buggies from '../models/buggies.js';
 import { readSettings } from '../models/settings.js';
 import { imageUrl, removeImageFile } from '../middleware/upload.js';
@@ -65,6 +66,11 @@ async function validateInput(body, id) {
     brand: async (v) =>
       (!isNonEmptyString(v) && 'Merk is verplicht') ||
       (!(await findBrandByName(v)) && 'Onbekend merk, voeg het eerst toe aan de merkenlijst'),
+    categories: async (v) => {
+      if (v === undefined) return;
+      const known = new Set((await listCategories()).map((c) => c.key));
+      return !(Array.isArray(v) && v.every((key) => known.has(key))) && 'Ongeldig type buggy';
+    },
     model: (v) => !isNonEmptyString(v) && 'Model is verplicht',
     color: (v) => !isOptionalOneOf(BUGGY_COLORS)(v) && 'Ongeldige kleur',
     seatType: (v) => !isOptionalOneOf(SEAT_TYPES)(v) && 'Ongeldig type zitje',

@@ -1,5 +1,5 @@
 import { api } from "./client";
-import type { Brand, Buggy, BuggyColor, BuggyInput, BuggyStatus, BuggyTypeEntry, InspectionInput } from "./types";
+import type { Brand, Buggy, BuggyCategory, BuggyColor, BuggyInput, BuggyStatus, BuggyTypeEntry, InspectionInput } from "./types";
 
 /** Query params of GET /api/buggies — all optional, combinable. */
 export interface BuggyFilters {
@@ -11,8 +11,8 @@ export interface BuggyFilters {
   // browser with matchesListFilters (lib/filters).
   brands?: string[];           // Buggy.brand
   colors?: (BuggyColor | "geen")[]; // "geen": no colour set (admin only)
-  parts?: string[];            // PART_OPTIONS ids ("Onderdeel")
-  types?: string[];            // TYPE_OPTIONS ids
+  parts?: string[];            // Buggy.type ("Onderdeel")
+  types?: string[];            // BuggyCategory keys ("Type buggy")
   children?: string[];         // CHILDREN_OPTIONS ids ("Aantal kinderen")
   ages?: string[];             // AGE_OPTIONS ids ("Leeftijd van het kind")
   byb?: boolean;               // set up with the Build your buggy wizard (catalogue shows "Bekijk ook")
@@ -130,6 +130,22 @@ export function updateBuggyTypeChecklist(id: number, checklist: BuggyTypeCheckli
 
 export function deleteBuggyType(id: number): Promise<void> {
   return api<void>(`/api/buggy-types/${id}`, { method: "DELETE" });
+}
+
+export function getBuggyCategories(): Promise<BuggyCategory[]> {
+  return api<BuggyCategory[]>("/api/buggy-categories");
+}
+
+export function createBuggyCategory(name: string): Promise<BuggyCategory> {
+  return api<BuggyCategory>("/api/buggy-categories", { method: "POST", json: { name } });
+}
+
+export function renameBuggyCategory(id: number, name: string): Promise<BuggyCategory> {
+  return api<BuggyCategory>(`/api/buggy-categories/${id}`, { method: "PUT", json: { name } });
+}
+
+export function deleteBuggyCategory(id: number): Promise<void> {
+  return api<void>(`/api/buggy-categories/${id}`, { method: "DELETE" });
 }
 
 export function deleteBuggy(id: number): Promise<void> {

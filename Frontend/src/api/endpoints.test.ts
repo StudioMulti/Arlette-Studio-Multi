@@ -6,9 +6,12 @@ import { getMailTemplates, resetMailTemplate, updateMailTemplate } from "./mailT
 import { eraseOrderData, getOrder, getOrderExport, updateOrderContact } from "./orders";
 import {
   createBrand,
+  createBuggyCategory,
   createBuggyType,
   deleteBuggyType,
+  getBuggyCategories,
   getBuggyTypes,
+  renameBuggyCategory,
   renameBuggyType,
   updateBrand,
   updateBuggyTypeChecklist,
@@ -54,6 +57,9 @@ describe.each([
   ["renameBuggyType", () => renameBuggyType(2, "Duo"), "PUT", "/api/buggy-types/2", { name: "Duo" }],
   ["createBuggyType with prefix", () => createBuggyType("Duobuggy", "DB"), "POST", "/api/buggy-types", { name: "Duobuggy", prefix: "DB" }],
   ["getBuggyTypes", () => getBuggyTypes(), "GET", "/api/buggy-types", undefined],
+  ["getBuggyCategories", () => getBuggyCategories(), "GET", "/api/buggy-categories", undefined],
+  ["createBuggyCategory", () => createBuggyCategory("Drieling"), "POST", "/api/buggy-categories", { name: "Drieling" }],
+  ["renameBuggyCategory", () => renameBuggyCategory(2, "Trio"), "PUT", "/api/buggy-categories/2", { name: "Trio" }],
   ["updateBuggyTypeChecklist", () => updateBuggyTypeChecklist(2, { subtitle: "Duo", parts: ["Frame", "Rem"] }), "PUT", "/api/buggy-types/2/checklist", { subtitle: "Duo", parts: ["Frame", "Rem"] }],
   ["getMailTemplates", () => getMailTemplates(), "GET", "/api/mail-templates", undefined],
   ["updateMailTemplate", () => updateMailTemplate("klaar_klant", { to: ["klant"], subject: "S", body: "B" }), "PUT", "/api/mail-templates/klaar_klant", { to: ["klant"], subject: "S", body: "B" }],

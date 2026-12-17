@@ -1,7 +1,7 @@
 // Header search: autocomplete suggestions from data already loaded.
 import type { Buggy } from "@/api/types";
 import { colorLabels } from "@/lib/labels";
-import { PART_OPTIONS } from "@/lib/filters";
+import { partLabel } from "@/lib/filters";
 
 export type SuggestionKind = "buggy" | "brand" | "zone" | "color" | "type" | "search";
 
@@ -75,9 +75,10 @@ export function buildSuggestions(
   for (const [id, label] of Object.entries(colorLabels)) {
     if (norm(label).startsWith(q)) out.push({ kind: "color", label, hint: "Kleur", to: catalog({ kleur: id }) });
   }
-  for (const o of PART_OPTIONS) {
-    if (norm(o.id).startsWith(q) || norm(o.label).startsWith(q)) {
-      out.push({ kind: "type", label: o.label, hint: "Onderdeel", to: catalog({ onderdeel: o.id }) });
+  for (const type of new Set(buggies.map((b) => b.type))) {
+    const label = partLabel(type);
+    if (norm(type).startsWith(q) || norm(label).startsWith(q)) {
+      out.push({ kind: "type", label, hint: "Onderdeel", to: catalog({ onderdeel: type }) });
     }
   }
 

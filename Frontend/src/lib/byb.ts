@@ -3,7 +3,7 @@ import type { BuggyFilters } from "@/api/buggies";
 import { encodeFilters } from "@/lib/filters";
 
 export interface BybChoice {
-  /** TYPE_OPTIONS / AGE_OPTIONS id it sets. */
+  /** BuggyCategory key / AGE_OPTIONS id it sets. */
   id: string;
   label: string;
   /** Second line under the label (ages: the weight). */
@@ -13,7 +13,7 @@ export interface BybChoice {
 
 const ICONS = "/assets/byb";
 
-/** Step 1, "Welk type buggy heb je nodig?": one or more. */
+/** Step 1, "Welk type buggy heb je nodig?": one or more. Fixed: types an admin adds are only in the filter. */
 export const BYB_TYPES: BybChoice[] = [
   { id: "draagmand_onderstel", label: "Plooibuggy (draagmand)", icon: `${ICONS}/type-draagmand.svg` },
   { id: "plooibuggy", label: "Plooibuggy (zitje)", icon: `${ICONS}/type-zitje.svg` },

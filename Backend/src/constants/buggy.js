@@ -31,6 +31,18 @@ export const LENDABLE_STATUS = 'beschikbaar';
 // Seeded into buggy_types; admins manage them afterwards
 export const BUGGY_TYPES = ['plooibuggy', 'onderstel', 'draagmand', 'zitje'];
 
+// "Type buggy", the catalogue filter. Seeded into buggy_categories; admins manage them afterwards.
+// The Bouw je buggy tool links to these keys (Frontend/src/lib/byb.ts).
+export const DEFAULT_CATEGORIES = [
+  { key: 'plooibuggy', name: 'Plooibuggy' },
+  { key: 'draagmand_onderstel', name: 'Draagmand + onderstel' },
+  { key: 'zitje_onderstel', name: 'Zitje + onderstel' },
+  { key: 'duo_zitjes', name: 'Duobuggy (2 zitjes)' },
+  { key: 'duo_manden', name: 'Duobuggy (2 manden)' },
+  { key: 'duo_mand_zitje', name: 'Duobuggy (mand + zitje)' },
+  { key: 'duo_tandem', name: 'Duobuggy (tandem / achter elkaar)' },
+];
+
 export const BUGGY_COLORS = ['beige', 'blauw', 'bruin', 'grijs', 'groen', 'oranje', 'multi'];
 
 export const SEAT_TYPES = ['tegen_rijrichting', 'met_rijrichting', 'omkeerbaar'];

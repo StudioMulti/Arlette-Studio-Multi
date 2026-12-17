@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { deleteBuggy, getBuggies } from "@/api";
+import { deleteBuggy, getBuggies, getBuggyCategories } from "@/api";
 import type { Buggy, BuggyStatus } from "@/api/types";
 import AdminList from "@/components/AdminList";
 import BuggyCardAdmin from "@/components/BuggyCardAdmin";
@@ -75,8 +75,11 @@ export default function AdminBuggies() {
   const exportAll = async (): Promise<void> => {
     setExporting(true);
     await download.run(async () => {
-      const every = await getBuggies({ all: true, status: Object.keys(statusLabels) as BuggyStatus[] });
-      await saveExcel([buggySheet(every, window.location.origin)], `buggys-${todayIso()}.xlsx`);
+      const [every, categories] = await Promise.all([
+        getBuggies({ all: true, status: Object.keys(statusLabels) as BuggyStatus[] }),
+        getBuggyCategories(),
+      ]);
+      await saveExcel([buggySheet(every, window.location.origin, categories)], `buggys-${todayIso()}.xlsx`);
     });
     setExporting(false);
   };

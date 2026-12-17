@@ -52,6 +52,7 @@ export interface Buggy {
   intakeId: string;           // code given at the first intake of a donated buggy; "" = none
   name: string;               // "Belino Prima"
   type: BuggyType;
+  categories: string[];       // "Type buggy": BuggyCategory keys, [] = none ticked
   brand: string;              // one of GET /api/brands (backend stores the canonical spelling)
   model: string;              // required; the BuggyForm "Model" field sets it to the name
   color: BuggyColor | null;
@@ -182,6 +183,14 @@ export interface BuggyTypeEntry {
   buggyCount: number;         // a type in use cannot be deleted (409)
   subtitle: string;           // passport line under the title ("ééndelige buggy")
   parts: string[];            // passport checklist rows, in print order
+}
+
+/** "Type buggy" (GET /api/buggy-categories): the admin-managed catalogue filter, several per buggy. */
+export interface BuggyCategory {
+  id: number;
+  name: string;
+  key: string;                // used in filter links; stays the same after a rename
+  buggyCount: number;         // a category in use cannot be deleted (409)
 }
 
 /** POST /api/login body — one of the two login forms. */

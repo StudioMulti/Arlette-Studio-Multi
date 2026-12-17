@@ -75,6 +75,7 @@ interface Buggy {
   intakeId: string;           // code given at the first intake of a donated buggy; "" = none
   name: string;               // "Belino Prima"
   type: BuggyTypeName;        // stored in its canonical spelling
+  categories: string[];       // "Type buggy": BuggyCategory keys, [] = none. Left out of a PUT = unchanged
   brand: string;              // must be in GET /api/brands; stored in its canonical spelling
   model: string;              // required; the BuggyForm "Model" field sets it to the name
   color: BuggyColor | null;
@@ -105,6 +106,11 @@ interface BuggyType {        // prefix = first 2 letters, derived
   id: number; name: string; prefix: string; buggyCount: number;
   subtitle: string;           // passport: line under the title ("ééndelige buggy", "Ligmand", …)
   parts: string[];            // passport checklist rows, in print order; a new type starts with the plooibuggy parts
+}
+
+interface BuggyCategory {    // "Type buggy", the catalogue filter; a buggy can have several
+  id: number; name: string; buggyCount: number;
+  key: string;                // used in filter links, derived from the name on create, never changes
 }
 
 interface Volunteer {
@@ -276,6 +282,10 @@ interface CustomerDetail extends Customer { orders: OrderDetail[] }
 | PUT | `/api/buggy-types/:id` | admin | `{ name, prefix? }` | `BuggyType` (also renames it on every buggy; keeps the checklist) |
 | PUT | `/api/buggy-types/:id/checklist` | admin | `{ subtitle, parts }` | `BuggyType`. subtitle 1–60 chars; parts 1–40, each 1–80 chars, no duplicates (case-insensitive). Errors in `fields.subtitle` / `fields.parts` |
 | DELETE | `/api/buggy-types/:id` | admin | – | `204` (409 while a buggy uses it) |
+| GET | `/api/buggy-categories` | any | – | `BuggyCategory[]` ("Type buggy", sorted by name) |
+| POST | `/api/buggy-categories` | admin | `{ name }` (1–60 chars) | `201` `BuggyCategory` (400 if it already exists) |
+| PUT | `/api/buggy-categories/:id` | admin | `{ name }` | `BuggyCategory` (same `key`) |
+| DELETE | `/api/buggy-categories/:id` | admin | – | `204` (409 while a buggy uses it) |
 | POST | `/api/buggies` | admin, technieker | `BuggyInput` (`status` ignored) | `201` `Buggy` in `intake`, repair + cleaning to do: passes the inspection in the werkplaats before it is beschikbaar |
 | PUT | `/api/buggies/:id` | admin, technieker (price kept) | `BuggyInput` | `Buggy` |
 | PATCH | `/api/buggies/:id/status` | admin, technieker | `{ status }` (beschikbaar, te_herstellen, in_reparatie) | `Buggy`. 409 while the buggy is in the rental/inspection/scrap flow. beschikbaar clears repair + cleaning and closes a returned rental |
@@ -322,7 +332,8 @@ How the buggy "productfiche" works. Read this before you touch buggies, brands o
   - A buggy's brand must be in the list (`400` "Onbekend merk"). Matching is case-insensitive, and the backend stores the list's spelling.
   - Renaming a brand renames it on every buggy that uses it.
   - A brand still used by a buggy cannot be deleted (`409`).
-- **Buggy types are a managed list** too (`/api/buggy-types`), same rules as brands.
+- **Buggy types are a managed list** too (`/api/buggy-types`), same rules as brands. They are also the options of the "Onderdeel" filter.
+- **"Type buggy" is a managed list** (`/api/buggy-categories`, "Overzicht Website" → "Type buggy"), ticked per buggy in the BuggyForm, several at once. The filter works on `key`, which survives a rename. A key starting with `duo` counts as 2 children in "Aantal kinderen". "Bouw je buggy" keeps its own fixed 6 options (`Frontend/src/lib/byb.ts`) that point to the default keys.
 - **"Past met" works both ways.** Saving A with `compatibleWith: [B]` also adds A to B's list, and taking B out removes A from B's list. Deleting a buggy removes it from every list. `GET /api/buggies/:id/compatible` returns only the buggies the current user may see.
 - **Weight.** The form offers only 15 kg (± 3 jaar) and 22 kg (± 4 jaar). `maxWeightKg` is still a number, and any other stored value is shown as "Tot X kg".
 - **Price per day.** `pricePerDay` is in euros and must be at least `settings.minimumPrice`; raising the minimum raises every buggy below it. The product page hides the price when it is 0.
@@ -538,7 +549,7 @@ The passport is the inspection sheet for a buggy that comes back from a rental (
 **Ask the client / designer**
 - [x] 🔗 **Client (answered 2026-12-10):** the sheet shows `code`. Buggies are created before they get a passport, and a buggy back from a rental is re-intaken under the same code; only a new donation gets a new ID. No intake ID on the sheet. Contract "Intake ID vs code" fixed in both files.
 - [ ] 🔗 **Client:** "Vrijwilliger" and "Datum" are blank, to fill in by hand. Should they be prefilled (the volunteer of the last rental, today's date or the return date)? Prefilling needs a backend endpoint (see Backend).
-- [ ] **Client:** sheets for "Draagmand + onderstel", "Zitje + onderstel" and the duobuggies (the catalogue's "Type" filter, `TYPE_OPTIONS` in `lib/filters.ts`). They are not buggy types today, so no buggy can get them; if they become types, they need their own checklist (a duobuggy has two seats or baskets).
+- [ ] **Client:** sheets for "Draagmand + onderstel", "Zitje + onderstel" and the duobuggies (the "Type buggy" filter, `buggy_categories`). They are ticked per buggy but are not buggy types; if they become types, they need their own checklist (a duobuggy has two seats or baskets).
 - [ ] **Designer:** the button is now "Paspoort Openen"; Figma (208:14955 / 225:16779) still says "Paspoort Printen". There is no Figma frame for the passport page itself.
 
 **Code**

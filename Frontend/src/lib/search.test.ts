@@ -3,7 +3,7 @@ import type { Buggy } from "@/api/types";
 import { buildSuggestions, exactBuggy, matchesBuggyText } from "./search";
 
 const buggy = (over: Partial<Buggy>): Buggy => ({
-  id: 1, code: "PLBUG001", intakeId: "", name: "Belino Prima", type: "plooibuggy",
+  id: 1, code: "PLBUG001", intakeId: "", name: "Belino Prima", type: "plooibuggy", categories: [],
   brand: "Belino", model: "", color: null, seatType: null, status: "beschikbaar",
   zone: "1A", maxWeightKg: 15, maxRentalMonths: 12, compatibleWith: [],
   pricePerDay: 100, description: "", images: [], needsRepair: false, needsCleaning: false,
@@ -36,6 +36,14 @@ describe("buildSuggestions", () => {
     expect(buildSuggestions("jool", buggies).map((s) => s.kind)).toContain("brand");
     expect(buildSuggestions("2b", buggies)[0]).toMatchObject({ kind: "zone", to: "/catalogus?zone=2B" });
     expect(buildSuggestions("blau", buggies)[0]).toMatchObject({ kind: "color" });
+  });
+});
+
+describe("onderdeel suggestions", () => {
+  it("come from the types the buggies have, also ones an admin added", () => {
+    const own = [buggy({}), buggy({ id: 2, type: "Voetenzak" })];
+    expect(buildSuggestions("voetenz", own)[0]).toMatchObject({ kind: "type", label: "Voetenzak", to: "/catalogus?onderdeel=Voetenzak" });
+    expect(buildSuggestions("complete", own)[0]).toMatchObject({ kind: "type", to: "/catalogus?onderdeel=plooibuggy" });
   });
 });
 

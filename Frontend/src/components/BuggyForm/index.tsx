@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { assetUrl } from "@/api/client";
 import {
@@ -7,6 +7,7 @@ import {
   deleteBuggy,
   deleteBuggyImage,
   getBrands,
+  getBuggyCategories,
   getBuggyTypes,
   getSettings,
   updateBuggy,
@@ -59,6 +60,7 @@ const EMPTY_INPUT: BuggyInput = {
   intakeId: "",
   name: "",
   type: "plooibuggy",
+  categories: [],
   brand: "",
   model: "",
   color: null,
@@ -109,6 +111,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
   );
   const { data: brandList } = useApi(getBrands, []);
   const { data: typeList } = useApi(getBuggyTypes, []);
+  const { data: categoryList, error: categoryError } = useApi(getBuggyCategories, []);
   const { data: settings } = useApi(getSettings, []);
   const [addedBrands, setAddedBrands] = useState<string[]>([]);
   const [newBrand, setNewBrand] = useState("");
@@ -156,6 +159,16 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
       compatibleWith: checked
         ? [...input.compatibleWith, id]
         : input.compatibleWith.filter((other) => other !== id),
+    });
+  };
+
+  // "Type buggy", oldest first like the backend returns them, so ticking something off and on again is no change
+  const categories = [...(categoryList ?? [])].sort((a, b) => a.id - b.id);
+  const toggleCategory = (key: string, checked: boolean): void => {
+    set({
+      categories: categories
+        .map((c) => c.key)
+        .filter((k) => (k === key ? checked : input.categories.includes(k))),
     });
   };
 
@@ -478,6 +491,26 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
           </div>
 
           <div className={s.column}>
+            <fieldset className={s.section}>
+              <legend>Type buggy</legend>
+              <p className={s.albumNote}>Vink alles aan waaronder deze buggy te vinden moet zijn in de filter “Type buggy”.</p>
+              <div className={s.pills}>
+                {categories.map(({ key, name }) => (
+                  <Fragment key={key}>
+                    <input
+                      id={`category-${key}`}
+                      className="visuallyHidden"
+                      type="checkbox"
+                      checked={input.categories.includes(key)}
+                      onChange={(e) => toggleCategory(key, e.target.checked)}
+                    />
+                    <label htmlFor={`category-${key}`}>{name}</label>
+                  </Fragment>
+                ))}
+              </div>
+              <ErrorText className={s.fieldError}>{categoryError ?? fieldErrors.categories}</ErrorText>
+            </fieldset>
+
             <fieldset className={s.section}>
               <legend>Past met</legend>
               {others.length === 0 ? (

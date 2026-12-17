@@ -12,22 +12,27 @@ const SELECT = `
 const MAX_SEARCH_WORDS = 10;
 const list = (ids) => ids.map(() => '?').join(', ');
 
-// Adds each buggy's "past met" ids, then serializes
-async function withCompatible(rows) {
+// Adds each buggy's "past met" ids and "type buggy" keys, then serializes
+async function withLinks(rows) {
   if (!rows.length) return [];
   const ids = rows.map((r) => r.id);
   const compatible = await db.all(
     `SELECT buggy_id, other_id FROM buggy_compatibility WHERE buggy_id IN (${list(ids)}) ORDER BY other_id`, ...ids,
   );
+  const categories = await db.all(`
+    SELECT l.buggy_id, c.filter_key FROM buggy_category_links l JOIN buggy_categories c ON c.id = l.category_id
+    WHERE l.buggy_id IN (${list(ids)}) ORDER BY c.id
+  `, ...ids);
   return rows.map((row) => serializeBuggy({
     ...row,
+    categories: categories.filter((l) => l.buggy_id === row.id).map((l) => l.filter_key),
     compatibleWith: compatible.filter((l) => l.buggy_id === row.id).map((l) => l.other_id),
   }));
 }
 
 export async function findBuggy(id) {
   const row = await db.get(`${SELECT} WHERE b.id = ?`, id);
-  return row && (await withCompatible([row]))[0];
+  return row && (await withLinks([row]))[0];
 }
 
 export async function listBuggies({ q, statuses, zone } = {}) {
@@ -51,13 +56,13 @@ export async function listBuggies({ q, statuses, zone } = {}) {
   }
 
   const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
-  return withCompatible(await db.all(`${SELECT} ${clause} ORDER BY b.created_at DESC, b.id DESC`, ...params));
+  return withLinks(await db.all(`${SELECT} ${clause} ORDER BY b.created_at DESC, b.id DESC`, ...params));
 }
 
 /** Buggies listed in `ids`, in id order. */
 export async function findBuggies(ids) {
   if (!ids.length) return [];
-  return withCompatible(await db.all(`${SELECT} WHERE b.id IN (${list(ids)}) ORDER BY b.id`, ...ids));
+  return withLinks(await db.all(`${SELECT} WHERE b.id IN (${list(ids)}) ORDER BY b.id`, ...ids));
 }
 
 export async function existingIds(ids) {
@@ -86,6 +91,7 @@ export const createBuggy = (input) => db.transaction(async () => {
       @maxWeightKg, @maxRentalMonths, @pricePerDay, @description)
   `, { ...toRow(input), code });
   await setCompatible(id, input.compatibleWith);
+  await setCategories(id, input.categories);
   return findBuggy(id);
 });
 
@@ -98,8 +104,20 @@ export const updateBuggy = (id, input) => db.transaction(async () => {
     WHERE id = @id
   `, { ...toRow(input), id });
   await setCompatible(id, input.compatibleWith);
+  await setCategories(id, input.categories);
   return findBuggy(id);
 });
+
+// "Type buggy": replaces the buggy's categories; not given = unchanged
+async function setCategories(id, keys) {
+  if (!keys) return;
+  await db.run('DELETE FROM buggy_category_links WHERE buggy_id = ?', id);
+  for (const key of new Set(keys)) {
+    await db.run(
+      'INSERT INTO buggy_category_links (buggy_id, category_id) SELECT ?, id FROM buggy_categories WHERE filter_key = ?', id, key,
+    );
+  }
+}
 
 // "Past met" is mutual: stored in both directions
 async function setCompatible(id, ids) {

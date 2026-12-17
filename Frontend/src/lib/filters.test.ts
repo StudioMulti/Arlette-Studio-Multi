@@ -72,13 +72,13 @@ describe("countActiveFilters", () => {
 describe("browser-side list filters", () => {
   it("round-trips and drops unknown option ids", () => {
     const params = encodeFilters({ brands: ["Joolz"], colors: ["groen"], parts: ["zitje"], ages: ["0-8m"] });
-    params.append("type", "bestaat_niet");
+    params.append("kinderen", "9");
     params.append("kleur", "paars");
     expect(parseFilters(params)).toEqual({ brands: ["Joolz"], colors: ["groen"], parts: ["zitje"], ages: ["0-8m"] });
   });
 
   it("ORs within a section and ANDs across sections", () => {
-    const buggy = { brand: "Joolz", color: "groen", type: "onderstel", maxWeightKg: 22 } as Buggy;
+    const buggy = { brand: "Joolz", color: "groen", type: "onderstel", categories: [] as string[], maxWeightKg: 22 } as Buggy;
     expect(matchesListFilters(buggy, { brands: ["Joolz", "Thule"] })).toBe(true);
     expect(matchesListFilters(buggy, { brands: ["Joolz"], parts: ["zitje"] })).toBe(false);
     expect(matchesListFilters(buggy, { parts: ["zitje", "onderstel"], ages: ["8-18m"] })).toBe(true);
@@ -98,8 +98,29 @@ describe("colour filter", () => {
   });
 });
 
+describe("type buggy and aantal kinderen", () => {
+  const withKeys = (...categories: string[]) => ({ type: "onderstel", categories }) as unknown as Buggy;
+
+  it("matches any of the buggy's categories, also ones an admin added", () => {
+    const buggy = withKeys("zitje_onderstel", "drieling");
+    expect(matchesListFilters(buggy, { types: ["drieling", "duo_tandem"] })).toBe(true);
+    expect(matchesListFilters(buggy, { types: ["plooibuggy"] })).toBe(false);
+    expect(matchesListFilters(withKeys(), { types: ["plooibuggy"] })).toBe(false);
+    expect(parseFilters(new URLSearchParams("type=drieling")).types).toEqual(["drieling"]);
+  });
+
+  it("counts a duo for 2 children, and a buggy that is both for either", () => {
+    const fits = (buggy: Buggy) => ["1", "2"].filter((n) => matchesListFilters(buggy, { children: [n] }));
+    expect(fits(withKeys())).toEqual(["1"]);
+    expect(fits(withKeys("plooibuggy"))).toEqual(["1"]);
+    expect(fits(withKeys("duo_tandem"))).toEqual(["2"]);
+    expect(fits(withKeys("duobuggy_xl"))).toEqual(["2"]);
+    expect(fits(withKeys("zitje_onderstel", "duo_zitjes"))).toEqual(["1", "2"]);
+  });
+});
+
 describe("failedListFilters", () => {
-  const buggy = { brand: "Joolz", color: "grijs", type: "plooibuggy", maxWeightKg: 22 } as Buggy;
+  const buggy = { brand: "Joolz", color: "grijs", type: "plooibuggy", categories: ["plooibuggy"], maxWeightKg: 22 } as Buggy;
 
   it("counts the set sections the buggy misses", () => {
     expect(failedListFilters(buggy, {})).toBe(0);

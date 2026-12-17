@@ -34,6 +34,7 @@ export function serializeBuggy(row) {
     intakeId: row.intake_id,
     name: row.name,
     type: row.type,
+    categories: row.categories,
     brand: row.brand,
     model: row.model,
     color: row.color,

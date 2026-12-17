@@ -24,6 +24,7 @@ import { useOnChange } from "@/hooks/useOnChange";
 import UnsavedChangesProvider from "@/components/UnsavedChangesProvider";
 import BrandManager from "./BrandManager";
 import TypeManager from "./TypeManager";
+import CategoryManager from "./CategoryManager";
 import BabytheekManager from "./BabytheekManager";
 import MailTemplateManager from "./MailTemplateManager";
 import PromiseManager from "./PromiseManager";
@@ -55,6 +56,7 @@ const SECTIONS: { id: string; label: string }[] = [
   { id: "beloftes", label: "Beloftes" },
   { id: "merken", label: "Merken" },
   { id: "types", label: "Types" },
+  { id: "type-buggy", label: "Type buggy" },
   { id: "babytheken", label: "Babytheken" },
   { id: "emails", label: "E-mails" },
 ];
@@ -353,6 +355,7 @@ export default function AdminWebsite() {
         <div className={s.block} id="beloftes"><PromiseManager /></div>
         <div className={s.block} id="merken"><BrandManager /></div>
         <div className={s.block} id="types"><TypeManager /></div>
+        <div className={s.block} id="type-buggy"><CategoryManager /></div>
         <div className={s.block} id="babytheken"><BabytheekManager /></div>
         <div className={s.block} id="emails"><MailTemplateManager /></div>
         </div>
