@@ -8,8 +8,9 @@ import { DISCARD } from "./useConfirm";
  * dialog; reloading or closing the tab gets the browser's own warning (browsers allow no custom text there).
  * Render `dialog`. Call `leave()` right before navigating away on purpose (e.g. after saving, while state still
  * says dirty): that one navigation is let through.
+ * `changes` names what is unsaved, one line each, for the dialog.
  */
-export function useLeaveGuard(dirty: boolean): { dialog: ReactElement | null; leave: () => void } {
+export function useLeaveGuard(dirty: boolean, changes: string[] = []): { dialog: ReactElement | null; leave: () => void } {
   const skipNext = useRef(false);
 
   const blocker = useBlocker(({ currentLocation, nextLocation }) => {
@@ -31,7 +32,7 @@ export function useLeaveGuard(dirty: boolean): { dialog: ReactElement | null; le
 
   const dialog =
     blocker.state === "blocked" ? (
-      <ConfirmDialog {...DISCARD} onConfirm={() => blocker.proceed()} onCancel={() => blocker.reset()} />
+      <ConfirmDialog {...DISCARD} text={unsavedText(changes)} onConfirm={() => blocker.proceed()} onCancel={() => blocker.reset()} />
     ) : null;
 
   const leave = useCallback(() => {
@@ -41,25 +42,30 @@ export function useLeaveGuard(dirty: boolean): { dialog: ReactElement | null; le
   return { dialog, leave };
 }
 
-/** `keys` with `key` in or out; the same set when nothing changes (no re-render). */
-export function withKey(keys: ReadonlySet<string>, key: string, dirty: boolean): ReadonlySet<string> {
-  if (keys.has(key) === dirty) return keys;
-  const next = new Set(keys);
-  if (dirty) next.add(key);
-  else next.delete(key);
+/** The dialog's text, with what is unsaved when that is known. */
+export function unsavedText(changes: string[]): string {
+  return changes.length ? `Dit is nog niet opgeslagen:\n\n${changes.join("\n")}` : DISCARD.text;
+}
+
+/** `blocks` with the block's unsaved label set, or gone when null; the same map when nothing changes (no re-render). */
+export function withLabel(blocks: ReadonlyMap<string, string>, key: string, label: string | null): ReadonlyMap<string, string> {
+  if ((blocks.get(key) ?? null) === label) return blocks;
+  const next = new Map(blocks);
+  if (label === null) next.delete(key);
+  else next.set(key, label);
   return next;
 }
 
 /** Set by UnsavedChangesProvider (components/UnsavedChangesProvider): where blocks report their unsaved edits. */
-export const UnsavedReportContext = createContext<((key: string, dirty: boolean) => void) | null>(null);
+export const UnsavedReportContext = createContext<((key: string, label: string | null) => void) | null>(null);
 
-/** A block inside UnsavedChangesProvider says whether it holds unsaved edits. No-op outside one. */
-export function useReportUnsaved(dirty: boolean): void {
+/** A block inside UnsavedChangesProvider says whether it holds unsaved edits; `name` is shown in the popup. No-op outside one. */
+export function useReportUnsaved(dirty: boolean, name: string): void {
   const report = useContext(UnsavedReportContext);
   const key = useId();
   useEffect(() => {
-    report?.(key, dirty);
-  }, [report, key, dirty]);
+    report?.(key, dirty ? name : null);
+  }, [report, key, dirty, name]);
   // Gone from the page = nothing left to lose
-  useEffect(() => () => report?.(key, false), [report, key]);
+  useEffect(() => () => report?.(key, null), [report, key]);
 }

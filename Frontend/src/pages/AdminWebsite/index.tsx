@@ -27,20 +27,21 @@ import TypeManager from "./TypeManager";
 import BabytheekManager from "./BabytheekManager";
 import MailTemplateManager from "./MailTemplateManager";
 import PromiseManager from "./PromiseManager";
+import { SETTING_LABELS, THEME_LABELS, websiteChanges } from "./changes";
 import s from "./style.module.css";
 
 const formatDay = (iso: string): string => new Date(`${iso.slice(0, 10)}T00:00:00`).toLocaleDateString("nl-BE");
 
-// The seven "Website-Kleuren" (order = Figma order): name after what the colour is used for,
-// plus where it shows up. Keep in sync with THEME_VAR_MAP (ThemeProvider) and css/consts/colours.css.
-const THEME_FIELDS: [keyof Theme, string, string][] = [
-  ["background1", "Paginakleur", "De achtergrond van elke pagina, ook van invulvelden. Ook de tekstkleur in de voettekst."],
-  ["background2", "Donkere vlakken", "Donkere vlakken, zoals de teller in het fotoalbum."],
-  ["textOnBackground1", "Tekstkleur", "De gewone tekst op de pagina, iconen en de achtergrond van de voettekst."],
-  ["textOnBackground2", "Tekst op donkere vlakken", "Tekst op de donkere vlakken (zie \"Donkere vlakken\")."],
-  ["textOnButton", "Tekst op knoppen", "Tekst op knoppen en op de tellers (winkelwagen, actieve filters)."],
-  ["accent1", "Knoppen en accenten", "Knoppen, badges (tellers), aangevinkte vakjes, schuifbalken en foutmeldingen."],
-  ["accent2", "Randen en keuzes", "Randen van invulvelden, gekozen keuzeknoppen, statuslabels en de banner \"Klaar voor het volgende avontuur?\"."],
+// The seven "Website-Kleuren" (order = Figma order): where each colour shows up
+// (names: THEME_LABELS). Keep in sync with THEME_VAR_MAP (ThemeProvider) and css/consts/colours.css.
+const THEME_FIELDS: [keyof Theme, string][] = [
+  ["background1", "De achtergrond van elke pagina, ook van invulvelden. Ook de tekstkleur in de voettekst."],
+  ["background2", "Donkere vlakken, zoals de teller in het fotoalbum."],
+  ["textOnBackground1", "De gewone tekst op de pagina, iconen en de achtergrond van de voettekst."],
+  ["textOnBackground2", "Tekst op de donkere vlakken (zie \"Donkere vlakken\")."],
+  ["textOnButton", "Tekst op knoppen en op de tellers (winkelwagen, actieve filters)."],
+  ["accent1", "Knoppen, badges (tellers), aangevinkte vakjes, schuifbalken en foutmeldingen."],
+  ["accent2", "Randen van invulvelden, gekozen keuzeknoppen, statuslabels en de banner \"Klaar voor het volgende avontuur?\"."],
 ];
 
 // Empty input is kept as NaN; required blocks saving
@@ -105,18 +106,29 @@ export default function AdminWebsite() {
 
   const [settings, setSettings] = useState<Settings | null>(null);
   const [theme, setTheme] = useState<Theme | null>(null);
+  // What the server holds now: loaded first, then replaced by every save
+  const [storedSettings, setStoredSettings] = useState<Settings | null>(null);
+  const [storedTheme, setStoredTheme] = useState<Theme | null>(null);
   const { saving, generalError, submit: run } = useFormSubmit();
   const [saved, setSaved] = useState(false);
 
   // Sync local form state when the server data arrives (state adjustment
   // during render, per react.dev/learn/you-might-not-need-an-effect).
-  useOnChange(loadedSettings, (next) => next && setSettings(next));
-  useOnChange(loadedTheme, (next) => next && setTheme(next));
+  const applySettings = (next: Settings): void => {
+    setSettings(next);
+    setStoredSettings(next);
+  };
+  const applyTheme = (next: Theme): void => {
+    setTheme(next);
+    setStoredTheme(next);
+  };
+  useOnChange(loadedSettings, (next) => next && applySettings(next));
+  useOnChange(loadedTheme, (next) => next && applyTheme(next));
 
   // Buggies that saving would raise to the new minimum
   const pendingMinimum = settings?.minimumPrice ?? 0;
   const priceChanged =
-    settings !== null && loadedSettings !== null && pendingMinimum > (loadedSettings.minimumPrice ?? 0);
+    settings !== null && storedSettings !== null && pendingMinimum > (storedSettings.minimumPrice ?? 0);
   const { data: belowMinimum } = useApi<BelowMinimumBuggy[]>(
     () => (priceChanged ? getBuggiesBelowMinimum(pendingMinimum) : Promise.resolve([])),
     [priceChanged, pendingMinimum],
@@ -126,24 +138,15 @@ export default function AdminWebsite() {
   // Running rentals longer than a shorter new term: they keep their period, only new orders are limited
   const pendingTerm = settings?.maxRentalDays ?? 0;
   const termShortened =
-    settings !== null && loadedSettings !== null && Number.isInteger(pendingTerm) && pendingTerm < loadedSettings.maxRentalDays;
+    settings !== null && storedSettings !== null && Number.isInteger(pendingTerm) && pendingTerm < storedSettings.maxRentalDays;
   const { data: overTerm } = useApi<RentalOverTerm[]>(
     () => (termShortened ? getRentalsOverTerm(pendingTerm) : Promise.resolve([])),
     [termShortened, pendingTerm],
   );
   const longRentals = termShortened ? (overTerm ?? []) : [];
 
-  const dirty =
-    (settings !== null &&
-      loadedSettings !== null &&
-      (settings.bufferDays !== loadedSettings.bufferDays ||
-        settings.maxBufferDays !== loadedSettings.maxBufferDays ||
-        settings.maxRentalDays !== loadedSettings.maxRentalDays ||
-        settings.minimumPrice !== loadedSettings.minimumPrice ||
-        settings.arletteEmail !== loadedSettings.arletteEmail)) ||
-    (theme !== null &&
-      loadedTheme !== null &&
-      JSON.stringify(theme) !== JSON.stringify(loadedTheme));
+  const changes = websiteChanges(settings, storedSettings, theme, storedTheme);
+  const dirty = changes.length > 0;
 
   const [confirming, setConfirming] = useState(false);
 
@@ -158,13 +161,14 @@ export default function AdminWebsite() {
     if (!settings || !theme) return;
     setSaved(false);
     await run(async () => {
-      const [newSettings, newTheme] = await Promise.all([
-        updateSettings(settings),
-        updateTheme(theme),
+      // Each applied on its own: if one fails, the other no longer counts as unsaved
+      await Promise.all([
+        updateSettings(settings).then(applySettings),
+        updateTheme(theme).then((next) => {
+          applyTheme(next);
+          refreshTheme(); // apply the new colours to the whole site immediately
+        }),
       ]);
-      setSettings(newSettings);
-      setTheme(newTheme);
-      refreshTheme(); // apply the new colours to the whole site immediately
       setSaved(true);
     });
   };
@@ -175,7 +179,7 @@ export default function AdminWebsite() {
   };
 
   return (
-    <UnsavedChangesProvider dirty={dirty}>
+    <UnsavedChangesProvider changes={changes}>
       <Container>
         <div className={s.layout}>
         {/* Title in line with the content column; "Terug" lives in the sticky menu (here only on small screens) */}
@@ -215,7 +219,7 @@ export default function AdminWebsite() {
             <fieldset className={s.section} id="instellingen">
               <legend>Instellingen</legend>
               <FormField
-                label="Minimum buffer (dagen)"
+                label={SETTING_LABELS.bufferDays}
                 hint="Hoeveel dagen er minstens zitten tussen vandaag en de eerste dag dat een buggy kan starten. Zo is er tijd om hem klaar te zetten."
                 type="number"
                 min={0}
@@ -224,7 +228,7 @@ export default function AdminWebsite() {
                 onChange={(e) => setSettings({ ...settings, bufferDays: parseNumber(e.target.value) })}
               />
               <FormField
-                label="Maximum buffer (dagen)"
+                label={SETTING_LABELS.maxBufferDays}
                 hint="Hoe ver vooruit een huur mag starten, gerekend vanaf vandaag. Moet minstens even groot zijn als de minimum buffer."
                 type="number"
                 min={0}
@@ -233,7 +237,7 @@ export default function AdminWebsite() {
                 onChange={(e) => setSettings({ ...settings, maxBufferDays: parseNumber(e.target.value) })}
               />
               <FormField
-                label="Minimumprijs per dag (€)"
+                label={SETTING_LABELS.minimumPrice}
                 hint="De laagste dagprijs die een buggy mag hebben. Verhoog je hem, dan worden buggy’s die goedkoper zijn mee verhoogd (je krijgt eerst een lijst te zien)."
                 type="number"
                 min={0}
@@ -243,7 +247,7 @@ export default function AdminWebsite() {
                 onChange={(e) => setSettings({ ...settings, minimumPrice: parseNumber(e.target.value) })}
               />
               <FormField
-                label="Max. huurtermijn (dagen)"
+                label={SETTING_LABELS.maxRentalDays}
                 hint="De langste huurperiode in dagen. In de winkelwagen kun je enkel een aantal maanden kiezen dat hierin past."
                 type="number"
                 min={0}
@@ -252,7 +256,7 @@ export default function AdminWebsite() {
                 onChange={(e) => setSettings({ ...settings, maxRentalDays: parseNumber(e.target.value) })}
               />
               <FormField
-                label="E-mailadres Arlette"
+                label={SETTING_LABELS.arletteEmail}
                 hint="Krijgt samen met de babytheek de e-mails over elke reservatie: nieuw, opgehaald, terug en geannuleerd. Leeg laten = Arlette krijgt geen e-mails."
                 type="email"
                 value={settings.arletteEmail ?? ""}
@@ -263,11 +267,11 @@ export default function AdminWebsite() {
             <fieldset className={s.section} id="kleuren">
               <legend>Kleuren</legend>
               <div className={s.colours}>
-                {THEME_FIELDS.map(([key, label, hint]) => (
+                {THEME_FIELDS.map(([key, hint]) => (
                   <div className={s.colour} key={key}>
                     <span className={s.colourLabel}>
-                      <label htmlFor={`colour-${key}`}>{label}</label>
-                      <InfoTip text={hint} label={label} />
+                      <label htmlFor={`colour-${key}`}>{THEME_LABELS[key]}</label>
+                      <InfoTip text={hint} label={THEME_LABELS[key]} />
                     </span>
                     <input
                       id={`colour-${key}`}
@@ -282,7 +286,7 @@ export default function AdminWebsite() {
 
             <ErrorText className={s.message}>{generalError}</ErrorText>
             <div className={s.status} role="status">
-              {saved && !generalError && <p className={s.saved}>Opgeslagen.</p>}
+              {saved && !dirty && !generalError && <p className={s.saved}>Opgeslagen.</p>}
             </div>
 
             <div className={s.actions}>

@@ -40,7 +40,7 @@ export default function PromiseManager() {
   });
 
   const dirty = texts !== null && saved !== null && texts.join("\n") !== saved.join("\n");
-  useReportUnsaved(dirty);
+  useReportUnsaved(dirty, "Beloftes");
 
   const edit = (next: string[]): void => {
     setTexts(next);

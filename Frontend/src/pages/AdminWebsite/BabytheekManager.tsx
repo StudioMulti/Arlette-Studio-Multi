@@ -32,6 +32,7 @@ export default function BabytheekManager() {
   const stored = editing && list?.find((b) => b.id === editing.id);
   useReportUnsaved(
     !!editing && (!stored || stored.name !== editing.name || stored.email !== editing.email || stored.address !== editing.address),
+    `Babytheken: ${stored?.name ?? editing?.name ?? ""}`,
   );
 
   const complete = (b: BabytheekInput) => b.name.trim() !== "" && b.email.trim() !== "";

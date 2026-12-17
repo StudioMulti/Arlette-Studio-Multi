@@ -64,7 +64,7 @@ export default function ChecklistEditor() {
 
   const current = types?.find((t) => t.id === draft?.typeId);
   const dirty = isDirty(draft, current);
-  useReportUnsaved(dirty);
+  useReportUnsaved(dirty, `Checklist paspoort: ${current ? typeLabel(current.name) : ""}`);
 
   // (Re)loaded list: keep the chosen type and any unsaved edits, else start at the first type.
   useOnChange(loaded, (next) => {

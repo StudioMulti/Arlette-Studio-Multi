@@ -246,11 +246,13 @@
   }
 }
 
+/* Centred under both columns: the buttons save "Instellingen" and "Kleuren" together */
 .actions {
-  grid-column: 2;
+  grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   flex-direction: row-reverse;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 0.75rem;
 }
 
@@ -261,6 +263,11 @@
 
 .saved {
   font-weight: 600;
+}
+
+.form .message,
+.form .saved {
+  text-align: center;
 }
 
 /* Live region around the save message; no box of its own */
@@ -302,10 +309,6 @@
 @media (max-width: 800px) {
   .form {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .actions {
-    grid-column: 1;
   }
 }
 

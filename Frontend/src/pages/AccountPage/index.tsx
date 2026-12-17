@@ -297,12 +297,13 @@ function PasswordForm({ me, onSaved, onDirty }: { me: Me; onSaved: (me: Me) => v
 export default function AccountPage() {
   const { user, setMe } = useAuth();
   const [dirty, setDirty] = useState<Record<string, boolean>>({});
-  const { dialog } = useLeaveGuard(Object.values(dirty).some(Boolean));
+  const changes = Object.keys(dirty).filter((name) => dirty[name]);
+  const { dialog } = useLeaveGuard(changes.length > 0, changes);
   // Stable per section, so each form's effect only fires when its own dirty flag changes
   const [reporters] = useState(() => {
     const make = (key: string) => (value: boolean) =>
       setDirty((prev) => (prev[key] === value ? prev : { ...prev, [key]: value }));
-    return { profile: make("profile"), email: make("email"), password: make("password") };
+    return { profile: make("Profiel"), email: make("E-mailadres"), password: make("Wachtwoord") };
   });
 
   // RequireRole renders this page only for a logged-in user

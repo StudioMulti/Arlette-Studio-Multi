@@ -95,6 +95,7 @@ export default function NamedListManager<T extends Item>({
   useReportUnsaved(
     !!editing && !!editedItem &&
       (editing.name !== editedItem.name || (!!code?.editable && editing.short !== code.read(editedItem))),
+    `${title}: ${editedItem ? format(editedItem.name) : ""}`,
   );
 
   const { run, error } = useRun((err) => {

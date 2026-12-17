@@ -68,7 +68,7 @@ function TemplateEditor({ template, onSaved }: { template: MailTemplate; onSaved
   const lastField = useRef<"subject" | "body">("body");
 
   const dirty = to.join() !== template.to.join() || subject !== template.subject || body !== template.body;
-  useReportUnsaved(dirty);
+  useReportUnsaved(dirty, `E-mails: ${template.moment} (aan ${template.to.map((who) => WHO[who]).join(", ") || "niemand"})`);
   const id = `mail-${template.key}`;
   const bodyId = useId();
 
