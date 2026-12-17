@@ -4,6 +4,36 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - 2026-12-17
+
+### Added
+
+- Admins manage the options of the "Type buggy" filter in "Overzicht website" (add, rename, delete). In the buggy form you tick every type that applies to a buggy. Until now only "Plooibuggy" ever matched a buggy.
+- The Excel export of the buggies has a "Type buggy" column.
+- Buggy page: click a small photo to swap it with the big one.
+
+### Changed
+
+- The "Onderdeel" filter follows the list under "Types", so added and renamed types show up in it. Until now its four options were fixed.
+- The warning about unsaved changes names what is not saved yet, in "Overzicht website" and "Mijn account".
+- "Overzicht website": the save and cancel buttons are centred below "Instellingen" and "Kleuren", because they apply to both.
+
+### Fixed
+
+- "Overzicht website" no longer warns about unsaved changes after saving the settings or colours.
+
+### Deployment
+
+- **Deploy the backend before the frontend.** Without the new backend, the buggy filters and the buggy form of the new frontend break. A push to `main` that changes `Frontend/` deploys the frontend automatically.
+- The backend runs one new migration when it starts: it creates the "Type buggy" list and ticks "Plooibuggy" on every existing plooibuggy. The MySQL version of this migration has not been run yet; SQLite is tested.
+- After the update, tick "Type buggy" on the other buggies. Until then they only show up without that filter.
+
+### Known limitations
+
+- The root `serve` script still runs the seed, which **clears the database at every start**. It must be changed before real data is kept.
+- Some buggies in the seed data have the colour "zwart" or "rood", which the app does not accept. Saving such a buggy only works after picking another colour.
+- "Bouw je buggy" always shows the same six types; types an admin adds are only in the catalogue filter.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added

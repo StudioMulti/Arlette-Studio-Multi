@@ -124,7 +124,7 @@ Zet het `.env`-bestand **nooit** op GitHub.
 
 ![Ingevuld .env-bestand](docs/overdracht/env-bestand.png)
 
-**Zonder code aan te passen** kan een admin in de app zelf: mailteksten, algemene instellingen, kleuren van de website, accounts, buggy's, merken, types en babytheken beheren.
+**Zonder code aan te passen** kan een admin in de app zelf: mailteksten, algemene instellingen, kleuren van de website, accounts, buggy's, merken, types, de filter "Type buggy" en babytheken beheren.
 
 ![Admin-dashboard](docs/overdracht/admin-dashboard.png)
 
