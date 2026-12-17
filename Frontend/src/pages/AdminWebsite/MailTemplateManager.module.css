@@ -201,7 +201,10 @@
   gap: 0.75rem;
   margin-top: 0.75rem;
 
+  /* Long labels: grow past the fixed .btn width */
   button {
+    width: auto;
+    min-width: 160px;
     white-space: nowrap;
   }
 }
