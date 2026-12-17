@@ -115,8 +115,8 @@ export default function AdminBuggies() {
                 <input
                   className={s.search}
                   type="search"
-                  aria-label="Buggy’s opzoeken"
-                  placeholder="Buggy’s opzoeken"
+                  aria-label="Buggy’s opzoeken op ID, naam of merk"
+                  placeholder="ID, naam of merk"
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value);

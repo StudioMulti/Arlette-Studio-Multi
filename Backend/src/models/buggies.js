@@ -9,6 +9,7 @@ const SELECT = `
   SELECT b.*, t.name AS type, br.name AS brand FROM buggies b
   JOIN buggy_types t ON t.id = b.type_id JOIN brands br ON br.id = b.brand_id
 `;
+const MAX_SEARCH_WORDS = 10;
 const list = (ids) => ids.map(() => '?').join(', ');
 
 // Adds each buggy's "past met" ids, then serializes
@@ -33,11 +34,12 @@ export async function listBuggies({ q, statuses, zone } = {}) {
   const where = [];
   const params = [];
 
-  if (q) {
+  // Every word must match some field, so "bugaboo ONBUG001" finds that buggy
+  for (const word of (q ?? '').split(/\s+/).filter(Boolean).slice(0, MAX_SEARCH_WORDS)) {
     // "#12" or "12" also matches buggy id 12
-    const id = /^#?\d+$/.test(q) ? Number(q.replace('#', '')) : -1;
+    const id = /^#?\d+$/.test(word) ? Number(word.replace('#', '')) : -1;
     where.push('(b.name LIKE ? OR br.name LIKE ? OR b.model LIKE ? OR b.code LIKE ? OR b.intake_id LIKE ? OR b.id = ?)');
-    params.push(`%${q}%`, `%${q}%`, `%${q}%`, `%${q}%`, `%${q}%`, id);
+    params.push(`%${word}%`, `%${word}%`, `%${word}%`, `%${word}%`, `%${word}%`, id);
   }
   if (statuses?.length) {
     where.push(`b.status IN (${list(statuses)})`);
