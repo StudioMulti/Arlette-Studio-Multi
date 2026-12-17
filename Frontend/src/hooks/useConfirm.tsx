@@ -9,7 +9,7 @@ interface ConfirmOptions {
 
 /** Leaving a dirty form. */
 export const DISCARD: ConfirmOptions = {
-  text: "Uw wijzigingen zijn nog niet opgeslagen.",
+  text: "Je wijzigingen zijn nog niet opgeslagen.",
   confirmLabel: "Wijzigingen negeren",
 };
 

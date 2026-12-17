@@ -107,7 +107,7 @@ export default function CartPage() {
 
         {cart.items.length === 0 ? (
           <div className={s.empty}>
-            <p>Uw winkelwagen is leeg.</p>
+            <p>Je winkelwagen is leeg.</p>
             <Link className="btn" to="/catalogus">Naar catalogus</Link>
           </div>
         ) : (
@@ -217,7 +217,7 @@ export default function CartPage() {
         {confirming && (
           <ConfirmDialog
             icon={false}
-            text={"U staat op het punt een bestelling te plaatsen.\nWeet u zeker dat u wilt doorgaan?"}
+            text={"Je staat op het punt een bestelling te plaatsen.\nWeet je zeker dat je wilt doorgaan?"}
             confirmLabel="Bestelling afronden"
             onConfirm={() => void placeOrder()}
             onCancel={() => setConfirming(false)}

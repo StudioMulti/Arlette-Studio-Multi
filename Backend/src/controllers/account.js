@@ -37,7 +37,7 @@ export async function setMyPhoto(req, res) {
   const current = await findMe(req.user.id);
   if (!current) {
     removeImageFile(req.file.filename);
-    throw new ApiError('UNAUTHENTICATED', 'U bent niet ingelogd');
+    throw new ApiError('UNAUTHENTICATED', 'Je bent niet ingelogd');
   }
   await db.run('UPDATE users SET photo = ? WHERE id = ?', imageUrl(req.file.filename), current.id);
   if (current.photo) removeImageFile(current.photo);

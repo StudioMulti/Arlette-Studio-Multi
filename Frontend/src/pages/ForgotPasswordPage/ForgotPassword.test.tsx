@@ -67,12 +67,12 @@ describe("forgot password", () => {
     expect(html).toContain("1 uur geldig");
     expect(html).toContain("ongewenste e-mail");
     expect(html).toMatch(/href="\/login"[^>]*>Terug naar inloggen/);
-    expect(pageTitle("/wachtwoord-vergeten/verzonden")).toBe("Controleer uw e-mail – Arlette");
+    expect(pageTitle("/wachtwoord-vergeten/verzonden")).toBe("Controleer je e-mail – Arlette");
   });
 
   it("the form itself shows no confirmation", () => {
     const html = render("/wachtwoord-vergeten");
     expect(html).toContain("Stuur herstellink");
-    expect(html).not.toContain("Controleer uw e-mail");
+    expect(html).not.toContain("Controleer je e-mail");
   });
 });

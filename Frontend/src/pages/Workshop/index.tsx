@@ -203,7 +203,7 @@ export default function Workshop() {
                     )}
                     {tab.id === "intake" && buggies.data && (
                         <BuggyTable buggies={found(["intake"])} detail="Te doen" extra="Paspoort"
-                                    empty={noHits ?? "Geen nieuwe buggy’s in intake. Elke buggy die u toevoegt (een donatie of een aankoop, via Catalogusbeheer → Nieuwe buggy toevoegen) komt eerst hier, voor de eerste inspectie."}>
+                                    empty={noHits ?? "Geen nieuwe buggy’s in intake. Elke buggy die je toevoegt (een donatie of een aankoop, via Catalogusbeheer → Nieuwe buggy toevoegen) komt eerst hier, voor de eerste inspectie."}>
                             {(b) => <Inspection key={b.id} buggy={b} busy={busy} act={act} askScrap={setScrapProposal}/>}
                         </BuggyTable>
                     )}

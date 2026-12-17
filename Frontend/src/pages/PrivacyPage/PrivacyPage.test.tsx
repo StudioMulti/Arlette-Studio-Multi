@@ -19,17 +19,17 @@ describe("PrivacyPage", () => {
     expect(split).toBeGreaterThan(0);
     expect(families).toContain("de periode en de prijs");
     expect(families).toContain("in de browser van die persoon");
-    expect(families).toMatch(/Technici.*niet uw e-mailadres of de prijs/);
+    expect(families).toMatch(/Technici.*niet je e-mailadres of de prijs/);
     expect(families).toContain(organisation.retention);
     expect(families).toContain("er een kopie van krijgen");
-    expect(families).toContain("halen we uw naam, e-mailadres en telefoonnummer weg");
+    expect(families).toContain("halen we je naam, e-mailadres en telefoonnummer weg");
     expect(families).toContain("E-mails die al verstuurd zijn, kunnen we niet terughalen");
   });
 
   it("keeps the account details in the staff part", () => {
     expect(staff).toContain("Voor medewerkers (vrijwilligers, technici en beheerders)");
     expect(staff).toContain("profielfoto");
-    expect(staff).toContain("uw babytheek");
+    expect(staff).toContain("je babytheek");
     expect(staff).toContain("Beheerders kunnen die code lezen");
     expect(staff).toContain("een link die 1 uur geldig is");
     expect(staff).toContain("Cookie sid");

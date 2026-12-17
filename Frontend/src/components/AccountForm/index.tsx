@@ -221,7 +221,7 @@ export default function AccountForm({ volunteer, staff, onSaved }: Props) {
                     </label>
                   ),
                 )}
-                {isMe && <p className={s.note}>U kunt uw eigen rol niet wijzigen.</p>}
+                {isMe && <p className={s.note}>Je kunt je eigen rol niet wijzigen.</p>}
               </fieldset>
             )}
             <FormField

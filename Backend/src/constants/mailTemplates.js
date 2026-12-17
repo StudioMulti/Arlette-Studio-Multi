@@ -40,8 +40,8 @@ export const MAIL_TEMPLATES = [
   {
     key: 'order_klant', group: 'order', moment: 'Reservatie gemaakt', to: ['klant'],
     subject: 'Bevestiging reservatie #{reservering}',
-    body: 'Beste {klant},\n\nWe hebben uw reservatie goed ontvangen. Hieronder vindt u een overzicht.\n\n{bon}\n\n'
-      + 'Dit overzicht is geen factuur. U hoort van {babytheek} wanneer u de buggy kunt ophalen.\n\nArlette',
+    body: 'Beste {klant},\n\nWe hebben je reservatie goed ontvangen. Hieronder vind je een overzicht.\n\n{bon}\n\n'
+      + 'Dit overzicht is geen factuur. Je hoort van {babytheek} wanneer je de buggy kunt ophalen.\n\nArlette',
   },
   {
     key: 'order_staff', group: 'order', moment: 'Reservatie gemaakt', to: ['babytheek', 'arlette'],
@@ -50,9 +50,9 @@ export const MAIL_TEMPLATES = [
   },
   {
     key: 'klaar_klant', group: 'rental', moment: 'Klaar om opgehaald te worden', to: ['klant'],
-    subject: 'Uw buggy wordt klaargezet',
+    subject: 'Je buggy wordt klaargezet',
     body: 'Beste {klant},\n\nDe buggy {buggy} ({code}) is klaargemaakt en gaat binnenkort naar {babytheek}. '
-      + 'U hoort van de babytheek wanneer u hem kunt ophalen.\n\nArlette',
+      + 'Je hoort van de babytheek wanneer je hem kunt ophalen.\n\nArlette',
   },
   {
     key: 'klaar_babytheek', group: 'rental', moment: 'Klaar om opgehaald te worden', to: ['babytheek'],
@@ -61,9 +61,9 @@ export const MAIL_TEMPLATES = [
   },
   {
     key: 'opgehaald_klant', group: 'rental', moment: 'Opgehaald', to: ['klant'],
-    subject: 'Uw buggy is onderweg naar {babytheek}',
+    subject: 'Je buggy is onderweg naar {babytheek}',
     body: 'Beste {klant},\n\nDe buggy {buggy} ({code}) is opgehaald bij Arlette en gaat naar {babytheek} ({babytheekAdres}). '
-      + 'Uw huurperiode loopt van {startdatum} tot {einddatum}.\n\nVeel plezier!\nArlette',
+      + 'Je huurperiode loopt van {startdatum} tot {einddatum}.\n\nVeel plezier!\nArlette',
   },
   {
     key: 'opgehaald_staff', group: 'rental', moment: 'Opgehaald', to: ['babytheek', 'arlette'],
@@ -72,7 +72,7 @@ export const MAIL_TEMPLATES = [
   },
   {
     key: 'terug_klant', group: 'rental', moment: 'Terug bij Arlette', to: ['klant'],
-    subject: 'Uw buggy is terug bij Arlette',
+    subject: 'Je buggy is terug bij Arlette',
     body: 'Beste {klant},\n\nDe buggy {buggy} ({code}) is goed terug bij Arlette. Bedankt om hem te gebruiken!\n\nArlette',
   },
   {
@@ -87,7 +87,7 @@ export const MAIL_TEMPLATES = [
   },
   {
     key: 'geannuleerd_klant', group: 'rental', moment: 'Geannuleerd', to: ['klant'],
-    subject: 'Uw reservatie van buggy {code} is geannuleerd',
+    subject: 'Je reservatie van buggy {code} is geannuleerd',
     body: 'Beste {klant},\n\nDe reservatie van de buggy {buggy} ({code}) van {startdatum} tot {einddatum} is geannuleerd. '
       + 'Vragen? Neem contact op met {babytheek}.\n\nArlette',
   },

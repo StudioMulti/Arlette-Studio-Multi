@@ -56,7 +56,7 @@ export default function AdminCustomers() {
               <p>{[c.email, formatPhone(c.phone)].filter(Boolean).join(" · ")}</p>
               {c.otherNames.length > 0 && (
                 <p className={s.warning}>
-                  Ook besteld als {c.otherNames.join(", ")}. De export bevat ook die gegevens: kijk dit na voor u ze doorgeeft.
+                  Ook besteld als {c.otherNames.join(", ")}. De export bevat ook die gegevens: kijk dit na voor je ze doorgeeft.
                 </p>
               )}
               <p>

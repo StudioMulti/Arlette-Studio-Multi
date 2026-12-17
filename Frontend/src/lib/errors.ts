@@ -1,7 +1,7 @@
 import { ApiError, NetworkError, type ApiErrorCode } from "@/api/client";
 
 export const GENERIC_ERROR = "Er ging iets mis. Probeer het opnieuw.";
-export const OFFLINE_ERROR = "Geen verbinding met de server. Controleer uw internetverbinding en probeer het opnieuw.";
+export const OFFLINE_ERROR = "Geen verbinding met de server. Controleer je internetverbinding en probeer het opnieuw.";
 
 /** Codes whose message the backend writes for users. INTERNAL never is. */
 const USER_FACING: ReadonlySet<ApiErrorCode> = new Set([

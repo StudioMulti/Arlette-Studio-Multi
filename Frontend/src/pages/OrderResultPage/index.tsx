@@ -33,9 +33,9 @@ function Success({ order, names }: { order: Order; names: Record<number, string>
       </svg>
       <h1>Hoera!!!</h1>
       <p>
-        Uw reservatie is succesvol geregistreerd<br/>en wordt zo snel mogelijk verwerkt.</p>
+        Je reservatie is succesvol geregistreerd<br/>en wordt zo snel mogelijk verwerkt.</p>
         <p>
-          Er is een bevestiging verstuurd naar <strong>{order.email}</strong>. Zodra de buggy klaar staat, krijgt u een e-mail.
+          Er is een bevestiging verstuurd naar <strong>{order.email}</strong>. Zodra de buggy klaar staat, krijg je een e-mail.
       </p>
       <ul className={s.items}>
         {order.items.map((item) => (
@@ -58,7 +58,7 @@ function Failure({ error }: { error: string }) {
         <path d="M22 22l20 20M42 22L22 42" />
       </svg>
       <h1>Oeps…</h1>
-      <p>Uw reservatie kon niet geplaatst worden. Uw winkelwagen is bewaard, dus u kunt het meteen opnieuw proberen.</p>
+      <p>Je reservatie kon niet geplaatst worden. Je winkelwagen is bewaard, dus je kunt het meteen opnieuw proberen.</p>
       <p className={s.detail}>{error}</p>
       <div className={s.actions}>
         <Link className={`btn ${s.wide}`} to="/winkelwagen">Naar winkelwagen</Link>

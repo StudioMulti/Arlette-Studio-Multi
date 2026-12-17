@@ -95,7 +95,7 @@ export function PeriodPanel({
       <ErrorText className={s.formError}>{errors.startDate}</ErrorText>
 
       <p className={s.notice} role="note">
-        <strong>Opgelet:</strong> U kunt alleen een startdatum kiezen die{" "}
+        <strong>Opgelet:</strong> Je kunt alleen een startdatum kiezen die{" "}
         {bufferDays} {bufferDays === 1 ? "dag" : "dagen"} vanaf vandaag ligt.
         Deze marge zorgt ervoor dat alles soepel verloopt.
       </p>
@@ -117,7 +117,7 @@ export function PeriodPanel({
       <div className={s.addedRegion} role="status">
         {added && (
           <p className={s.added}>
-            Toegevoegd aan uw winkelwagen.{" "}
+            Toegevoegd aan je winkelwagen.{" "}
             <Link to="/winkelwagen">Bekijk winkelwagen</Link>
           </p>
         )}

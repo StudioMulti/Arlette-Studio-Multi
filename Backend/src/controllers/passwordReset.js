@@ -27,12 +27,12 @@ async function sendResetMail(email) {
     text: [
       'Hallo,',
       '',
-      'Er werd gevraagd om het wachtwoord van uw account opnieuw in te stellen. Kies een nieuw wachtwoord via deze link:',
+      'Er werd gevraagd om het wachtwoord van je account opnieuw in te stellen. Kies een nieuw wachtwoord via deze link:',
       '',
       link,
       '',
       `De link is ${RESET_HOURS} uur geldig en werkt maar één keer.`,
-      'Heeft u dit niet zelf gevraagd? Dan kunt u deze mail negeren; uw wachtwoord blijft ongewijzigd.',
+      'Heb je dit niet zelf gevraagd? Dan kun je deze mail negeren; je wachtwoord blijft ongewijzigd.',
     ].join('\n'),
   });
 }

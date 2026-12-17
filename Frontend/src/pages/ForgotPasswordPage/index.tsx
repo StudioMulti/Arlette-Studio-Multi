@@ -34,7 +34,7 @@ export default function ForgotPasswordPage() {
           <h1 id="vergeten-titel">Wachtwoord vergeten</h1>
         </div>
         <p className={s.intro}>
-          Vul het e-mailadres van uw account in. U ontvangt een e-mail met een link om een nieuw wachtwoord in te
+          Vul het e-mailadres van je account in. Je ontvangt een e-mail met een link om een nieuw wachtwoord in te
           stellen.
         </p>
         <div className={s.textInputs}>
@@ -54,7 +54,7 @@ export default function ForgotPasswordPage() {
         </div>
         <SubmitButton className={`btn ${s.loginBtn}`} busy={saving}>Stuur herstellink</SubmitButton>
         <p className={s.note}>
-          Bent u vrijwilliger? U logt in met uw code. Bent u die kwijt, vraag dan een beheerder om hulp.
+          Ben je vrijwilliger? Je logt in met je code. Ben je die kwijt, vraag dan een beheerder om hulp.
         </p>
         <Link className={s.backLink} to="/login">Terug naar inloggen</Link>
       </form>

@@ -104,7 +104,7 @@ function TemplateEditor({ template, onSaved }: { template: MailTemplate; onSaved
   };
 
   const reset = async (): Promise<void> => {
-    const text = "De standaardtekst en -ontvangers van deze e-mail terugzetten? Uw aanpassingen gaan verloren.";
+    const text = "De standaardtekst en -ontvangers van deze e-mail terugzetten? Je aanpassingen gaan verloren.";
     if (!(await confirm({ text, confirmLabel: "Terugzetten" }))) return;
     void run(() => resetMailTemplate(template.key));
   };

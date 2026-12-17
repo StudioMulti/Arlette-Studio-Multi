@@ -21,12 +21,12 @@ const COPY: Record<ErrorKind, Copy> = {
   forbidden: {
     tag: "Geen toegang",
     title: "Geen toegang",
-    text: "U heeft geen rechten voor deze pagina. Denkt u dat dit niet klopt? Vraag het een beheerder.",
+    text: "Je hebt geen rechten voor deze pagina. Denk je dat dit niet klopt? Vraag het een beheerder.",
   },
   offline: {
     tag: "Geen verbinding",
     title: "Geen verbinding",
-    text: "We kunnen de server niet bereiken. Controleer uw internetverbinding en probeer het opnieuw.",
+    text: "We kunnen de server niet bereiken. Controleer je internetverbinding en probeer het opnieuw.",
   },
   crash: {
     tag: "Er ging iets mis",

@@ -234,7 +234,7 @@ export default function AdminWebsite() {
               />
               <FormField
                 label="Minimumprijs per dag (€)"
-                hint="De laagste dagprijs die een buggy mag hebben. Verhoogt u hem, dan worden buggy’s die goedkoper zijn mee verhoogd (u krijgt eerst een lijst te zien)."
+                hint="De laagste dagprijs die een buggy mag hebben. Verhoog je hem, dan worden buggy’s die goedkoper zijn mee verhoogd (je krijgt eerst een lijst te zien)."
                 type="number"
                 min={0}
                 step="0.01"
@@ -244,7 +244,7 @@ export default function AdminWebsite() {
               />
               <FormField
                 label="Max. huurtermijn (dagen)"
-                hint="De langste huurperiode in dagen. In de winkelwagen kunt u enkel een aantal maanden kiezen dat hierin past."
+                hint="De langste huurperiode in dagen. In de winkelwagen kun je enkel een aantal maanden kiezen dat hierin past."
                 type="number"
                 min={0}
                 required

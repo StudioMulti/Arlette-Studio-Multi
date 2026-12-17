@@ -53,9 +53,9 @@ export default function AdminDashboard() {
         <div className={s.heading}>
           <h1>Welkom{user ? `, ${user.firstName}` : ""}</h1>
           <p>
-            Hieronder vindt u een overzicht van alles
+            Hieronder vind je een overzicht van alles
             <br />
-            wat u moet weten als {isAdmin ? "admin" : "technieker"}.
+            wat je moet weten als {isAdmin ? "admin" : "technieker"}.
           </p>
           {/* A technieker has no prices, so no catalogue */}
           {isAdmin && (

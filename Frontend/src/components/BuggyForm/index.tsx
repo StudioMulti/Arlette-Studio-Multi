@@ -581,7 +581,7 @@ export default function BuggyForm({ mode, buggy, allBuggies = [], onSaved }: Pro
         )}
         {confirmingDelete && (
           <ConfirmDialog
-            text="Weet u zeker dat u wilt doorgaan? Deze handeling kan niet ongedaan worden gemaakt en zal dit item definitief verwijderen."
+            text="Weet je zeker dat je wilt doorgaan? Deze handeling kan niet ongedaan worden gemaakt en zal dit item definitief verwijderen."
             confirmLabel="Buggy verwijderen"
             onConfirm={() => void remove()}
             onCancel={() => setConfirmingDelete(false)}

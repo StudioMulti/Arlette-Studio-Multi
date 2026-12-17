@@ -75,7 +75,7 @@ export default function ResetPasswordPage() {
       return (
         <MessageCard title="Ongeldige link">
           <p className={s.message}>
-            Deze link om uw wachtwoord te herstellen is ongeldig of onvolledig. Vraag een nieuwe link aan.
+            Deze link om je wachtwoord te herstellen is ongeldig of onvolledig. Vraag een nieuwe link aan.
           </p>
           <Link className={`btn ${s.loginBtn}`} to="/wachtwoord-vergeten">Nieuwe link aanvragen</Link>
           <Link className={s.backLink} to="/login">Terug naar inloggen</Link>
@@ -86,7 +86,7 @@ export default function ResetPasswordPage() {
       return (
         <MessageCard title="Wachtwoord gewijzigd">
           <p className={s.message} role="status">
-            Uw wachtwoord is gewijzigd. U kunt nu inloggen met uw nieuwe wachtwoord.
+            Je wachtwoord is gewijzigd. Je kunt nu inloggen met je nieuwe wachtwoord.
           </p>
           <Link className={`btn ${s.loginBtn}`} to="/login">Inloggen</Link>
         </MessageCard>
@@ -97,7 +97,7 @@ export default function ResetPasswordPage() {
         <div className={s.marketingText}>
           <h1 id="herstellen-titel">Nieuw wachtwoord instellen</h1>
         </div>
-        <p className={s.intro}>Kies een nieuw wachtwoord. Daarna wordt u op alle toestellen uitgelogd.</p>
+        <p className={s.intro}>Kies een nieuw wachtwoord. Daarna word je op alle toestellen uitgelogd.</p>
         <div className={s.textInputs}>
           <FormField
             label={`Nieuw wachtwoord (minstens ${PASSWORD_MIN} tekens)`}

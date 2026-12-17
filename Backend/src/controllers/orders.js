@@ -15,7 +15,7 @@ import { orderPlaced } from '../services/notify.js';
 // Checks every cart item; errors are keyed "items.<i>.<field>" so the UI can mark the row
 async function checkItems(items, user) {
   if (!Array.isArray(items) || items.length === 0) {
-    throw ApiError.validation({ items: 'Uw winkelwagen is leeg' });
+    throw ApiError.validation({ items: 'Je winkelwagen is leeg' });
   }
 
   const fields = {};
@@ -31,7 +31,7 @@ async function checkItems(items, user) {
     } else if (!isLendable(buggy)) {
       fields[key('buggyId')] = 'Deze buggy is niet beschikbaar';
     } else if (seen.has(buggy.id)) {
-      fields[key('buggyId')] = 'Deze buggy staat al in uw winkelwagen';
+      fields[key('buggyId')] = 'Deze buggy staat al in je winkelwagen';
     }
     if (buggy) seen.add(buggy.id);
 

@@ -12,9 +12,9 @@ export const SETTING_DEFAULTS = {
 // "Waarom kiezen voor de Buggytheek": the selling points on every product page, editable by admins.
 // Stored as setting 'promises'; these are the design texts until an admin saves their own.
 export const PROMISE_DEFAULTS = [
-  'Een kinderwagen op maat van uw gezin',
+  'Een kinderwagen op maat van je gezin',
   'Veilig nagekeken en hersteld na elke huurperiode / Professioneel gereinigd & technisch gecontroleerd in eigen werkplaats',
-  'Een kinderwagen op maat van uw gezin',
+  'Een kinderwagen op maat van je gezin',
 ];
 export const MAX_PROMISES = 6;
 export const MAX_PROMISE_LENGTH = 200;

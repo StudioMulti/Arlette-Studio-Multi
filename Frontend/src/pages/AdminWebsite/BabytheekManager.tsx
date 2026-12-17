@@ -76,7 +76,7 @@ export default function BabytheekManager() {
       <h2 id="babytheken-title">E-mails babytheken</h2>
       <p className={s.hint}>
         Een babytheek krijgt de e-mails over de reservaties van haar vrijwilligers. Welke babytheek bij
-        een vrijwilliger hoort, kiest u bij het account van de vrijwilliger.
+        een vrijwilliger hoort, kies je bij het account van de vrijwilliger.
       </p>
       <ErrorText className={s.message}>{loadError ?? error}</ErrorText>
 

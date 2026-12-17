@@ -60,7 +60,7 @@ function ProfileForm({ me, onSaved, onDirty }: { me: Me; onSaved: (me: Me) => vo
       else if (photo) saved = await uploadMyPhoto(photo.file);
       setPhoto(null);
       onSaved(saved);
-      setDone("Uw profiel is opgeslagen.");
+      setDone("Je profiel is opgeslagen.");
     });
   };
 
@@ -88,7 +88,7 @@ function ProfileForm({ me, onSaved, onDirty }: { me: Me; onSaved: (me: Me) => vo
               </button>
             )}
           </div>
-          {photo !== null && <p className={s.note}>De foto wordt bewaard wanneer u op Opslaan klikt.</p>}
+          {photo !== null && <p className={s.note}>De foto wordt bewaard wanneer je op Opslaan klikt.</p>}
           <ErrorText className={s.error}>{fieldErrors.image}</ErrorText>
         </div>
         <div className={s.fields}>
@@ -147,14 +147,14 @@ function EmailForm({ me, onSaved, onDirty }: { me: Me; onSaved: (me: Me) => void
       setEmail(saved.email ?? "");
       setCurrentPassword("");
       onSaved(saved);
-      setDone(`Uw e-mailadres is gewijzigd. U logt voortaan in met ${saved.email ?? email.trim()}.`);
+      setDone(`Je e-mailadres is gewijzigd. Je logt voortaan in met ${saved.email ?? email.trim()}.`);
     });
   };
 
   return (
     <form className={`card ${s.section}`} onSubmit={(e) => void save(e)} aria-labelledby="account-email">
       <h2 id="account-email">E-mailadres</h2>
-      <p className={s.intro}>Met dit e-mailadres logt u in.</p>
+      <p className={s.intro}>Met dit e-mailadres log je in.</p>
       <div className={s.fields}>
         <FormField
           label="E-mailadres"
@@ -229,14 +229,14 @@ function PasswordForm({ me, onSaved, onDirty }: { me: Me; onSaved: (me: Me) => v
       setNewPassword("");
       setRepeatPassword("");
       onSaved(saved);
-      setDone("Uw wachtwoord is gewijzigd. Op andere toestellen bent u nu uitgelogd; hier blijft u ingelogd.");
+      setDone("Je wachtwoord is gewijzigd. Op andere toestellen ben je nu uitgelogd; hier blijf je ingelogd.");
     });
   };
 
   return (
     <form className={`card ${s.section}`} onSubmit={(e) => void save(e)} aria-labelledby="account-wachtwoord">
       <h2 id="account-wachtwoord">Wachtwoord</h2>
-      <p className={s.intro}>Na het wijzigen wordt u op andere toestellen uitgelogd.</p>
+      <p className={s.intro}>Na het wijzigen word je op andere toestellen uitgelogd.</p>
       {/* lets password managers link the new password to this account */}
       <input type="email" name="username" autoComplete="username" hidden readOnly value={me.email ?? ""} />
       <div className={s.fields}>
@@ -324,8 +324,8 @@ export default function AccountPage() {
           <section className={`card ${s.section}`} aria-labelledby="account-inloggen">
             <h2 id="account-inloggen">Inloggen</h2>
             <p className={s.intro}>
-              U logt in met uw persoonlijke code, zonder e-mailadres of wachtwoord. Bent u uw code kwijt of
-              wilt u een andere? Vraag het aan een beheerder.
+              Je logt in met je persoonlijke code, zonder e-mailadres of wachtwoord. Ben je je code kwijt of
+              wil je een andere? Vraag het aan een beheerder.
             </p>
           </section>
         )}

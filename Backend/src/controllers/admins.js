@@ -68,7 +68,7 @@ export async function update(req, res) {
 
   // Also keeps the last admin: only an admin can get here, so a sole admin is always editing themself
   if (current.id === req.user.id && role !== current.role) {
-    throw new ApiError('CONFLICT', 'U kunt uw eigen rol niet wijzigen');
+    throw new ApiError('CONFLICT', 'Je kunt je eigen rol niet wijzigen');
   }
   const taken = await db.get('SELECT id FROM users WHERE email = ? AND id <> ?', email, current.id);
   if (taken) throw new ApiError('CONFLICT', 'Dit e-mailadres is al in gebruik');
@@ -87,7 +87,7 @@ export async function update(req, res) {
 // Sessions go by ON DELETE CASCADE; rentals and orders they placed keep volunteer_id = NULL
 export async function remove(req, res) {
   const current = await findStaffOrFail(req.params.id);
-  if (current.id === req.user.id) throw new ApiError('CONFLICT', 'U kunt uw eigen account niet verwijderen');
+  if (current.id === req.user.id) throw new ApiError('CONFLICT', 'Je kunt je eigen account niet verwijderen');
   await db.run('DELETE FROM users WHERE id = ?', current.id);
   if (current.photo) removeImageFile(current.photo);
   res.status(204).end();
