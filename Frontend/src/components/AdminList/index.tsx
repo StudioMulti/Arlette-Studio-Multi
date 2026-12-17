@@ -4,7 +4,8 @@ import s from "./style.module.css";
 import ErrorText from "@/components/ErrorText";
 
 interface Props {
-  title: string;
+  /** Omit when the page heading already says it. */
+  title?: string;
   /** Route of the "+" tile. Omit for a read-only list. */
   addTo?: string;
   addLabel?: string;
@@ -39,7 +40,7 @@ export default function AdminList({
 }: Props) {
   return (
     <section className={className ? `${s.list} ${className}` : s.list}>
-      <h2>{title}</h2>
+      {title && <h2>{title}</h2>}
       {toolbar}
       {addTo && !grid && (
         <Link className={`addTile ${s.add} ${addClassName ?? ""}`} to={addTo} aria-label={addLabel}>

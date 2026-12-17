@@ -107,7 +107,6 @@ export default function AdminBuggies() {
 
           <AdminList
             className={s.results}
-            title="Bestaande buggy’s"
             addTo="/admin/buggies/nieuw"
             addLabel="Nieuwe buggy toevoegen"
             grid={view === "grid"}
