@@ -124,3 +124,7 @@ Arlette supplies the buggy to the babytheek; the klant gets it there. Payment is
 Texts are templates with `{placeholders}` and simple formatting (`src/utils/mailFormat.js`), sent as HTML plus plain text. Defaults: `src/constants/mailTemplates.js`. Admins edit them, and who receives each mail (none = not sent; the table above shows the defaults), in "Overzicht Website" → E-mails (`/api/mail-templates`); edits are stored in the `mailTemplates` setting, a template never edited follows its default.
 
 The babytheek is the one of the volunteer who placed the order (copied onto the order). Arlette's address is the `arletteEmail` setting ("Overzicht Website"). Babytheken are managed at `/api/babytheken` (admin). Mails go out after the commit; a failed mail is logged and never fails the request.
+
+## Warning
+
+Combell clears the data folder the backend uses when the backend is restarted; this does not cause data loss apart from any images that were uploaded
