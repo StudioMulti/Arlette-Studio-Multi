@@ -1,3 +1,4 @@
+import {useState} from "react";
 import {Link, useParams} from "react-router-dom";
 import {getBuggy, getCompatibleBuggies, getRelatedBuggies, getSettings} from "@/api";
 import type {Buggy, Settings} from "@/api/types";
@@ -86,6 +87,10 @@ interface DetailProps {
 function BuggyDetail({buggy, settings, compatible, related}: DetailProps) {
     const bufferDays = settings?.bufferDays ?? 0;
     const form = useRentalForm(buggy, settings);
+    // The first photo is shown big; clicking a small one swaps the two
+    const [photos, setPhotos] = useState(buggy.images);
+    const showBig = (index: number) =>
+        setPhotos((prev) => prev.map((src, i) => (i === 0 ? prev[index] : i === index ? prev[0] : src)));
 
     // The page's <main> comes from AppShell (App.tsx)
     return (
@@ -107,8 +112,10 @@ function BuggyDetail({buggy, settings, compatible, related}: DetailProps) {
                     </header>
 
                     <section className={s.details} aria-label={`${buggy.name} foto’s`}>
-                        <BuggyFrame src={buggy.images[0]} alt={buggy.name}/>
-                        {buggy.images.length > 1 && <ImageAlbum images={buggy.images.slice(1)} alt={buggy.name}/>}
+                        <BuggyFrame src={photos[0]} alt={buggy.name}/>
+                        {photos.length > 1 && (
+                            <ImageAlbum images={photos.slice(1)} alt={buggy.name} onSelect={(i) => showBig(i + 1)}/>
+                        )}
                     </section>
 
                     <section className={s.info} aria-label={`${buggy.name} details`}>
