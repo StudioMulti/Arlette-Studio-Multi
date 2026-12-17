@@ -30,36 +30,55 @@ const volunteers = [
   ['Mohamed', 'El Amrani', '552013', 'Anderlecht', 0],
 ];
 
-// [name, type, brand, model, color, seatType, status, zone, kg, months, price, compatible (indexes)]
+// [name, type, brand, model, color, seatType, status, zone, kg, months, price, compatible (indexes), image]
+// 0-25 each play a werkplaats/dashboard scenario (see `states` and `rentals` below), 26+ are simply available
 const buggies = [
-  ['Nexo', 'plooibuggy', 'Mutsy', 'Nexo', 'grijs', 'met_rijrichting', 'gereserveerd', '1A', 15, 12, 1.2, []],
-  ['Oxford Cabin Lightweight Travel Stroller', 'plooibuggy', 'Maxi-Cosi', 'Oxford Cabin', 'beige', 'met_rijrichting', 'beschikbaar', '1B', 22, 12, 1.0, []],
-  ['Lara 2', 'plooibuggy', 'Maxi-Cosi', 'Lara2', 'blauw', 'met_rijrichting', 'uitgeleend', '1A', 22, 6, 0.9, []],
-  ['Geo3', 'onderstel', 'Joolz', 'Geo3 Mono', 'groen', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.5, []],
-  ['Aer2', 'onderstel', 'Joolz', 'Aer+', 'bruin', 'omkeerbaar', 'uitgeleend', '2A', 22, 12, 1.4, []],
-  ['Fox 5', 'onderstel', 'Bugaboo', 'Fox 5', 'multi', 'omkeerbaar', 'gereserveerd', '2B', 22, 24, 2.0, []],
-  ['Butterfly', 'plooibuggy', 'Bugaboo', 'Butterfly 2', 'oranje', 'met_rijrichting', 'te_herstellen', '3A', 22, 12, 1.1, []],
-  ['Balios S Lux', 'zitje', 'Cybex', 'Balios S Lux', 'grijs', 'omkeerbaar', 'te_inspecteren', '3A', 22, 12, 0.8, [3]],
-  ['Eezy S Twist+ 2', 'zitje', 'Cybex', 'Eezy S Twist+ 2', 'blauw', 'omkeerbaar', 'in_reparatie', '3B', 22, 6, 0.8, [4]],
-  ['Sleek Bassinet', 'draagmand', 'Thule', 'Sleek Bassinet', 'beige', 'tegen_rijrichting', 'beschikbaar', '3B', 9, 6, 0.7, [3, 5]],
-  // New, waiting for its intake in the werkplaats
-  ['Kite', 'plooibuggy', 'Joolz', 'Aer+ Kite', 'grijs', 'met_rijrichting', 'intake', '4A', 22, 12, 1.2, []],
-  // 11+: one per remaining werkplaats/dashboard scenario (see `states` and `rentals` below)
-  ['Dragonfly', 'onderstel', 'Bugaboo', 'Dragonfly', 'zwart', 'omkeerbaar', 'intake', '4A', 22, 12, 1.3, []],
-  ['Nio', 'plooibuggy', 'Mutsy', 'Nio', 'groen', 'met_rijrichting', 'uitgeleend', '1A', 15, 12, 1.0, []],
-  ['Lara Rood', 'plooibuggy', 'Maxi-Cosi', 'Lara2', 'rood', 'met_rijrichting', 'uitgeleend', '1B', 22, 6, 0.9, []],
-  ['Geo3 Zwart', 'onderstel', 'Joolz', 'Geo3 Mono', 'zwart', 'omkeerbaar', 'gereserveerd', '2A', 15, 12, 1.5, []],
-  ['Fox 3', 'onderstel', 'Bugaboo', 'Fox 3', 'grijs', 'omkeerbaar', 'gereserveerd', '2B', 22, 12, 1.8, []],
-  ['Fox 3 Zitje', 'zitje', 'Bugaboo', 'Fox 3 Seat', 'grijs', 'omkeerbaar', 'gereserveerd', '2B', 22, 12, 0.8, [15]],
-  ['Butterfly Blauw', 'plooibuggy', 'Bugaboo', 'Butterfly', 'blauw', 'met_rijrichting', 'te_inspecteren', '3A', 22, 12, 1.1, []],
-  ['Oxford Groen', 'plooibuggy', 'Maxi-Cosi', 'Oxford Cabin', 'groen', 'met_rijrichting', 'te_herstellen', '3A', 22, 12, 1.0, []],
-  ['Aer Grijs', 'onderstel', 'Joolz', 'Aer+', 'grijs', 'omkeerbaar', 'te_herstellen', '3B', 22, 12, 1.4, []],
-  ['Eezy Zwart', 'zitje', 'Cybex', 'Eezy S Twist+ 2', 'zwart', 'omkeerbaar', 'in_reparatie', '3B', 22, 6, 0.8, []],
-  ['Balios Rood', 'zitje', 'Cybex', 'Balios S Lux', 'rood', 'omkeerbaar', 'af_te_schrijven', '5A', 22, 12, 0.8, []],
-  ['Sleek Grijs', 'draagmand', 'Thule', 'Sleek Bassinet', 'grijs', 'tegen_rijrichting', 'af_te_schrijven', '5A', 9, 6, 0.7, []],
-  ['Kite Oud', 'plooibuggy', 'Joolz', 'Aer+ Kite', 'beige', 'met_rijrichting', 'af_te_schrijven', '5A', 22, 12, 1.0, []],
-  ['Evo Oud', 'plooibuggy', 'Mutsy', 'Evo', 'zwart', 'met_rijrichting', 'afgeschreven', '5B', 15, 12, 0.7, [], 0, []],
-  ['Geo2', 'onderstel', 'Joolz', 'Geo2', 'blauw', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.2, [], 0, []],
+  ['Zapp', 'plooibuggy', 'Quinny', 'Zapp', 'grijs', 'met_rijrichting', 'gereserveerd', '1A', 15, 12, 1.0, [], 'quinny-zapp'],
+  ['Buzz 3', 'onderstel', 'Quinny', 'Buzz 3', 'zwart', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.4, [], 'quinny-buzz-3'],
+  ['Orfeo', 'plooibuggy', 'Cybex', 'Orfeo', 'beige', 'met_rijrichting', 'uitgeleend', '1A', 22, 6, 1.1, [], 'cybex-orfeo'],
+  ['Sleek', 'onderstel', 'Thule', 'Sleek', 'grijs', 'omkeerbaar', 'beschikbaar', '2A', 22, 12, 1.8, [], 'thule-sleek'],
+  ['Day2', 'onderstel', 'Joolz', 'Day2', 'blauw', 'omkeerbaar', 'uitgeleend', '2A', 22, 12, 1.5, [], 'joolz-day2'],
+  ['Cameleon', 'onderstel', 'Bugaboo', 'Cameleon', 'zwart', 'omkeerbaar', 'gereserveerd', '2B', 17, 24, 1.6, [], 'bugaboo-cameleon'],
+  ['Quest', 'plooibuggy', 'Maclaren', 'Quest', 'zwart', 'met_rijrichting', 'te_herstellen', '3A', 25, 12, 0.9, [], 'maclaren-quest'],
+  ['Maxi-Cosi 1', 'zitje', 'Maxi-Cosi', 'Maxi-Cosi', 'grijs', 'tegen_rijrichting', 'te_inspecteren', '3A', 13, 12, 0.7, [3], 'maxi-cosi'],
+  ['Pebble Plus', 'zitje', 'Maxi-Cosi', 'Pebble Plus with Isofix', 'zwart', 'tegen_rijrichting', 'in_reparatie', '3B', 13, 12, 0.8, [4], 'maxi-cosi-pebble-plus'],
+  ['Dream', 'draagmand', 'Quinny', 'Dream 1', 'grijs', 'tegen_rijrichting', 'beschikbaar', '3B', 9, 6, 0.7, [1, 5], 'quinny-dream'],
+  ['Essential 1', 'plooibuggy', 'Dreambee', 'Essential', 'zwart', 'met_rijrichting', 'intake', '4A', 15, 12, 0.8, [], 'dreambee-essential'],
+  ['Runner', 'onderstel', 'Bugaboo', 'Runner', 'zwart', 'met_rijrichting', 'intake', '4A', 22, 12, 1.6, [], 'bugaboo-runner'],
+  ['City Sport', 'plooibuggy', 'Graco', 'City Sport', 'blauw', 'met_rijrichting', 'uitgeleend', '1A', 15, 12, 0.8, [], 'graco-city-sport'],
+  ['Stella 1', 'onderstel', 'Maxi-Cosi', 'Stella', 'grijs', 'omkeerbaar', 'uitgeleend', '1B', 22, 6, 1.1, [], 'maxi-cosi-stella'],
+  ['Mura 4 1', 'onderstel', 'Maxi-Cosi', 'Mura 4', 'zwart', 'omkeerbaar', 'gereserveerd', '2A', 15, 12, 1.3, [], 'maxi-cosi-mura-4'],
+  ['Urban Jungle 1', 'onderstel', 'Mountain Buggy', 'Urban Jungle', 'groen', 'omkeerbaar', 'gereserveerd', '2B', 20, 12, 1.5, [], 'mountain-buggy-urban-jungle'],
+  ['Maxi-Cosi 2', 'zitje', 'Maxi-Cosi', 'Maxi-Cosi', 'zwart', 'tegen_rijrichting', 'gereserveerd', '2B', 13, 12, 0.7, [15], 'maxi-cosi'],
+  ['Streety Plus 1', 'plooibuggy', 'Bébé Confort', 'Streety Plus', 'rood', 'met_rijrichting', 'te_inspecteren', '3A', 15, 12, 0.8, [], 'bebe-confort-streety-plus'],
+  ['Zoom', 'plooibuggy', 'ABC Design', 'Zoom', 'grijs', 'met_rijrichting', 'te_herstellen', '3A', 22, 12, 1.0, [], 'abc-design-zoom'],
+  ['Modes', 'onderstel', 'Graco', 'Modes', 'grijs', 'omkeerbaar', 'te_herstellen', '3B', 15, 12, 1.0, [], 'graco-modes'],
+  ['Maxi-Cosi 3', 'zitje', 'Maxi-Cosi', 'Maxi-Cosi', 'beige', 'tegen_rijrichting', 'in_reparatie', '3B', 13, 12, 0.7, [], 'maxi-cosi'],
+  ['Maxi-Cosi 4', 'zitje', 'Maxi-Cosi', 'Maxi-Cosi', 'rood', 'tegen_rijrichting', 'af_te_schrijven', '5A', 13, 12, 0.7, [], 'maxi-cosi'],
+  ['Macella', 'plooibuggy', 'Pericles', 'Macella', 'grijs', 'met_rijrichting', 'af_te_schrijven', '5A', 15, 6, 0.7, [], 'pericles-macella'],
+  ['Topmark', 'plooibuggy', 'Topmark', 'Topmark', 'blauw', 'met_rijrichting', 'af_te_schrijven', '5A', 15, 12, 0.7, [], 'topmark'],
+  ['Evo', 'onderstel', 'Mutsy', 'Evo', 'zwart', 'omkeerbaar', 'afgeschreven', '5B', 15, 12, 0.9, [], 'mutsy-evo'],
+  ['Nova', 'onderstel', 'Maxi-Cosi', 'Nova', 'grijs', 'omkeerbaar', 'beschikbaar', '2A', 22, 12, 1.2, [], 'maxi-cosi-nova'],
+  ['Buzz 3 Blauw', 'onderstel', 'Quinny', 'Buzz 3', 'blauw', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.4, [], 'quinny-buzz-3'],
+  ['Buzz 3 Rood', 'onderstel', 'Quinny', 'Buzz 3', 'rood', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.4, [], 'quinny-buzz-3'],
+  ['Balios S Lux 1', 'onderstel', 'Cybex', 'Gold Balios S Lux', 'grijs', 'omkeerbaar', 'beschikbaar', '2B', 22, 12, 1.5, [], 'cybex-balios-s-lux'],
+  ['Balios S Lux 2', 'onderstel', 'Cybex', 'Gold Balios S Lux', 'beige', 'omkeerbaar', 'beschikbaar', '2B', 22, 12, 1.5, [], 'cybex-balios-s-lux'],
+  ['Essential 2', 'plooibuggy', 'Dreambee', 'Essential', 'grijs', 'met_rijrichting', 'beschikbaar', '1A', 15, 12, 0.8, [], 'dreambee-essential'],
+  ['Essential 3', 'plooibuggy', 'Dreambee', 'Essential', 'blauw', 'met_rijrichting', 'beschikbaar', '1A', 15, 12, 0.8, [], 'dreambee-essential'],
+  ['Streety Plus 2', 'plooibuggy', 'Bébé Confort', 'Streety Plus', 'grijs', 'met_rijrichting', 'beschikbaar', '1A', 15, 12, 0.8, [], 'bebe-confort-streety-plus'],
+  ['Mura 4 2', 'onderstel', 'Maxi-Cosi', 'Mura 4', 'grijs', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.3, [], 'maxi-cosi-mura-4'],
+  ['Mura 4 3', 'onderstel', 'Maxi-Cosi', 'Mura 4', 'beige', 'omkeerbaar', 'beschikbaar', '2A', 15, 12, 1.3, [], 'maxi-cosi-mura-4'],
+  ['Stella 2', 'onderstel', 'Maxi-Cosi', 'Stella', 'zwart', 'omkeerbaar', 'beschikbaar', '1B', 22, 6, 1.1, [], 'maxi-cosi-stella'],
+  ['Maxi-Cosi 5', 'zitje', 'Maxi-Cosi', 'Maxi-Cosi', 'grijs', 'tegen_rijrichting', 'beschikbaar', '3B', 13, 12, 0.7, [33], 'maxi-cosi'],
+  ['Maxi-Cosi 6', 'zitje', 'Maxi-Cosi', 'Maxi-Cosi', 'zwart', 'tegen_rijrichting', 'beschikbaar', '3B', 13, 12, 0.7, [34], 'maxi-cosi'],
+  ['Maxi-Cosi 7', 'zitje', 'Maxi-Cosi', 'Maxi-Cosi', 'blauw', 'tegen_rijrichting', 'beschikbaar', '3B', 13, 12, 0.7, [], 'maxi-cosi'],
+  ['Bee', 'plooibuggy', 'Bugaboo', 'Bee', 'zwart', 'omkeerbaar', 'beschikbaar', '1B', 22, 12, 1.3, [], 'bugaboo-bee'],
+  ['Urban Jungle 2', 'onderstel', 'Mountain Buggy', 'Urban Jungle', 'zwart', 'omkeerbaar', 'beschikbaar', '2B', 20, 12, 1.5, [], 'mountain-buggy-urban-jungle'],
+  ['Little Dutch', 'plooibuggy', 'Little Dutch', 'Little Dutch', 'beige', 'met_rijrichting', 'beschikbaar', '1B', 22, 12, 1.0, [], 'little-dutch'],
+  ['Metro', 'plooibuggy', 'Ergobaby', 'Metro', 'grijs', 'met_rijrichting', 'beschikbaar', '1B', 22, 12, 1.1, [], 'ergobaby-metro'],
+  ['Baby Blue Jeans', 'plooibuggy', 'Pericles', 'Baby Blue Jeans black', 'zwart', 'met_rijrichting', 'beschikbaar', '1A', 15, 6, 0.7, [], 'pericles-baby-blue-jeans'],
+  ['Trike 1', 'plooibuggy', 'Chicco', 'Trike', 'rood', 'met_rijrichting', 'beschikbaar', '4B', 20, 12, 0.7, [], 'chicco-trike'],
+  ['Trike 2', 'plooibuggy', 'Chicco', 'Trike', 'blauw', 'met_rijrichting', 'beschikbaar', '4B', 20, 12, 0.7, [], 'chicco-trike'],
 ];
 
 // Werkplaats state beyond the status, by buggy index (applied after the generic needs_* defaults)
@@ -110,13 +129,13 @@ const rentals = [
   [21, 0, 'Kobe Jacobs', 'kobe.jacobs@example.com', '+32479001122', monthsAgo(4), 3, 'afgerond'],
 ];
 
-// Product photos of each buggy's real model (buggy-N matches the Nth buggy above), portraits from randomuser.me
+// Product photos per model (buggy-<image>.jpg), portraits from randomuser.me
 const SEED_IMAGES = path.join(import.meta.dirname, 'assets', 'seed');
 
 // Own copy per record, deletes remove files
-function seedImage(name) {
+function seedImage(name, copy = '') {
   fs.mkdirSync(env.uploads.dir, { recursive: true });
-  const filename = `seed-${name}.jpg`;
+  const filename = `seed-${name}${copy && `-${copy}`}.jpg`;
   fs.copyFileSync(path.join(SEED_IMAGES, `${name}.jpg`), path.join(env.uploads.dir, filename));
   return imageUrl(filename);
 }
@@ -173,14 +192,15 @@ await db.transaction(async () => {
   await db.run('UPDATE brands SET last_number = 0');
   const buggyIds = [];
   for (const [i, [name, type, brand, model, color, seatType, status, zone, maxWeightKg, maxRentalMonths,
-    pricePerDay, compatible]] of buggies.entries()) {
+    pricePerDay, compatible, image]] of buggies.entries()) {
     const { id } = await createBuggy({
       intakeId: `INT-${String(i + 1).padStart(3, '0')}`,
       name, type, brand, model, color, seatType, status, zone, maxWeightKg, maxRentalMonths, pricePerDay,
       description: `${brand} ${model}.`,
       compatibleWith: compatible.map((j) => buggyIds[j]),
     });
-    await setBuggyImages(id, [seedImage(`buggy-${i + 1}`)]);
+    // Not every model has a photo (yet)
+    if (fs.existsSync(path.join(SEED_IMAGES, `buggy-${image}.jpg`))) await setBuggyImages(id, [seedImage(`buggy-${image}`, `${i + 1}`)]);
     buggyIds.push(id);
   }
 

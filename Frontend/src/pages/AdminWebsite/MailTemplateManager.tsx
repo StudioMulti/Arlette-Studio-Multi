@@ -10,6 +10,7 @@ import s from "./MailTemplateManager.module.css";
 import page from "./style.module.css";
 import ErrorText from "@/components/ErrorText";
 import SubmitButton from "@/components/SubmitButton";
+import RichTextEditor, { type RichTextEditorHandle } from "@/components/RichTextEditor";
 
 type Recipient = MailTemplate["to"][number];
 
@@ -34,7 +35,8 @@ export default function MailTemplateManager() {
     <section className={page.brands} aria-labelledby="emails-title">
       <h2 id="emails-title">E-mails</h2>
       <p className={page.hint}>
-        De e-mails die automatisch vertrekken bij elke stap van een reservatie. Woorden tussen
+        De e-mails die automatisch vertrekken bij elke stap van een reservatie. Maak tekst vet, schuin of
+        een titel met de knoppen boven de tekst. Woorden tussen
         accolades, zoals {"{klant}"}, worden bij het versturen ingevuld; klik op een woord onder de tekst om
         het in te voegen. Betalingen staan in geen enkele e-mail: die regelen Arlette en de babytheek samen.
       </p>
@@ -62,7 +64,7 @@ function TemplateEditor({ template, onSaved }: { template: MailTemplate; onSaved
   const [open, setOpen] = useState(false);
   // Where a clicked placeholder goes: the field last focused (default: the body)
   const subjectRef = useRef<HTMLInputElement>(null);
-  const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const bodyRef = useRef<RichTextEditorHandle>(null);
   const lastField = useRef<"subject" | "body">("body");
 
   const dirty = to.join() !== template.to.join() || subject !== template.subject || body !== template.body;
@@ -115,14 +117,14 @@ function TemplateEditor({ template, onSaved }: { template: MailTemplate; onSaved
 
   const insert = (name: string): void => {
     const token = `{${name}}`;
-    const isSubject = lastField.current === "subject";
-    const el = isSubject ? subjectRef.current : bodyRef.current;
-    const value = isSubject ? subject : body;
-    const start = el?.selectionStart ?? value.length;
-    const end = el?.selectionEnd ?? value.length;
-    const next = value.slice(0, start) + token + value.slice(end);
-    if (isSubject) setSubject(next);
-    else setBody(next);
+    if (lastField.current === "body") {
+      bodyRef.current?.insertText(token);
+      return;
+    }
+    const el = subjectRef.current;
+    const start = el?.selectionStart ?? subject.length;
+    const end = el?.selectionEnd ?? subject.length;
+    setSubject(subject.slice(0, start) + token + subject.slice(end));
     requestAnimationFrame(() => {
       el?.focus();
       el?.setSelectionRange(start + token.length, start + token.length);
@@ -170,17 +172,16 @@ function TemplateEditor({ template, onSaved }: { template: MailTemplate; onSaved
         />
         {fields.subject && <p className={s.fieldError} id={`${id}-subject-error`} role="alert">{fields.subject}</p>}
 
-        <label htmlFor={`${id}-body`}>Tekst</label>
-        <textarea
+        <span className={s.label} id={`${id}-body-label`}>Tekst</span>
+        <RichTextEditor
           id={`${id}-body`}
           ref={bodyRef}
           value={body}
-          rows={Math.min(16, Math.max(6, body.split("\n").length + 1))}
-          required
-          aria-invalid={Boolean(fields.body)}
-          aria-describedby={fields.body ? `${id}-body-error` : undefined}
+          labelledBy={`${id}-body-label`}
+          invalid={Boolean(fields.body)}
+          describedBy={fields.body ? `${id}-body-error` : undefined}
           onFocus={() => (lastField.current = "body")}
-          onChange={(e) => setBody(e.target.value)}
+          onChange={setBody}
         />
         {fields.body && <p className={s.fieldError} id={`${id}-body-error`} role="alert">{fields.body}</p>}
 

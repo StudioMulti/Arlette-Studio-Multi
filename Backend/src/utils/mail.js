@@ -12,10 +12,10 @@ const transport = env.mail.host && nodemailer.createTransport({
 export const outbox = [];
 
 /** Sends one mail; never throws, a failed mail is logged and must not fail the request. */
-export async function sendMail({ to, subject, text }) {
+export async function sendMail({ to, subject, text, html }) {
   const recipients = [...new Set(to.filter(Boolean))];
   if (!recipients.length) return;
-  const mail = { from: env.mail.from || env.mail.user, to: recipients.join(', '), subject, text };
+  const mail = { from: env.mail.from || env.mail.user, to: recipients.join(', '), subject, text, ...(html && { html }) };
   if (!transport) {
     outbox.push(mail);
     if (env.server.environment !== 'test') console.log(`[mail] to ${mail.to}: ${subject}\n${text}\n`);

@@ -106,11 +106,11 @@ test('mail templates: admin only, edited text is used, reset restores the defaul
   assert.equal((await tech.get('/api/mail-templates')).status, 403);
   const list = (await admin.get('/api/mail-templates')).body;
   assert.ok(list.some((t) => t.key === 'geannuleerd_klant'));
-  assert.ok(list.find((t) => t.key === 'order_klant').placeholders.bon);
+  assert.ok(list.find((t) => t.key === 'order_klant').placeholders.buggies);
 
-  const bad = await admin.put('/api/mail-templates/klaar_klant').send({ to: ['buurman'], subject: 'Hoi {bon}', body: '' });
+  const bad = await admin.put('/api/mail-templates/klaar_klant').send({ to: ['buurman'], subject: 'Hoi {buggies}', body: '' });
   assert.equal(bad.status, 400);
-  assert.match(bad.body.error.fields.subject, /\{bon\}/);
+  assert.match(bad.body.error.fields.subject, /\{buggies\}/);
   assert.ok(bad.body.error.fields.body);
   assert.ok(bad.body.error.fields.to);
   assert.equal((await admin.put('/api/mail-templates/nope').send({ to: [], subject: 'a', body: 'b' })).status, 404);
