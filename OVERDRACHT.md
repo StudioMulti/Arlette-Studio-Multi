@@ -156,7 +156,9 @@ Meer technische details: [`README.md`](README.md), [`Backend/README.md`](Backend
 
 ### 2.3. Back-ups
 
-De app maakt zelf **geen** back-ups. Deze drie zaken moeten erin:
+**Combell**, waar de live versie draait, maakt back-ups. De app zelf doet dat niet: verhuizen jullie naar een andere hosting, regel het daar dan opnieuw.
+
+Controleer één keer in het controlepaneel van Combell of deze drie zaken in de back-up zitten, en hoe lang back-ups bewaard blijven:
 
 | Wat | Waar |
 |---|---|
@@ -164,17 +166,15 @@ De app maakt zelf **geen** back-ups. Deze drie zaken moeten erin:
 | Foto's | de map `UPLOAD_DIR` (standaard `Backend/data/uploads/`) |
 | Instellingen van de server | `Backend/.env`. Bevat wachtwoorden, bewaar die dus veilig. |
 
-- **Back-up maken (SQLite)**: stop de server, kopieer de bestanden en start de server opnieuw. Kopiëren terwijl de server draait, kan een onvolledige back-up geven.
+- **Zelf een extra back-up maken (SQLite)**, bv. vóór een nieuwe versie: stop de server, kopieer de bestanden en start de server opnieuw. Kopiëren terwijl de server draait, kan een onvolledige back-up geven.
 - **Terugzetten (SQLite)**: stop de server, verwijder `data.db*`, zet de bestanden en de foto's uit de back-up terug en start de server.
-- Bewaar back-ups ook buiten de server en test het terugzetten één keer.
+- Test het terugzetten één keer, vóór het echt nodig is.
 - Zijn er na de back-up gegevens van een gezin gewist op hun vraag? Wis die na het terugzetten opnieuw.
-
-Wie maakt de back-ups, en hoe vaak: **[in te vullen]**
 
 ### 2.4. Een nieuwe versie online zetten
 
 1. Lees in [`CHANGELOG.md`](CHANGELOG.md) het stuk *Deployment* van de nieuwe versie.
-2. Maak een back-up (zie 2.3).
+2. Maak zelf een extra back-up (zie 2.3).
 3. **Eerst de backend**: zet de nieuwe code op de server, voer `npm run build` uit in de hoofdmap en herstart de server (`node src/server.js` in `Backend/`, **niet** `npm run serve`).
 4. Controleer of `https://api.buggytheek.brussels/api/health` het antwoord `{"status":"ok"}` geeft.
 5. **Daarna de frontend**: zet de code op de branch `main`. GitHub zet de website dan zelf online. Op het tabblad *Actions* zie je of dat gelukt is.
